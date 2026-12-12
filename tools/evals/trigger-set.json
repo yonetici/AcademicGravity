@@ -1,0 +1,460 @@
+{
+  "name": "ars-antigravity-trigger-set",
+  "version": "1.1.0",
+  "generated": "2026-12-11",
+  "author_role": "Evals Mühendisi",
+  "scope": "Google Antigravity routing/trigger ölçüm seti — Academic Research Skills (Antigravity Edition) v3.24.5, upstream commit 8eb8669",
+  "schema": {
+    "record": {
+      "id": "benzersiz kimlik: <LANG>-<SKILL>-<NN> | <LANG>-DS-<NN> (DS = distractor/çeldirici)",
+      "text": "Antigravity oturumuna kelimesi kelimesine yapıştırılacak istem",
+      "expected_skill": "5 skill'den biri veya çeldiriciler için null",
+      "expected_mode": "MODE_REGISTRY.md'deki mod adı (academic-pipeline orkestratörü için 'pipeline' / 'resume_from_passport') veya null",
+      "lang": "en | tr | zh-TW | ko | es | fa",
+      "notes": "opsiyonel; çeldirici/probe kayıtlarda test amacı"
+    },
+    "scoring": "Doğru = activated_skill == expected_skill (ve mod doğru seçilirse +1 mod puanı). Çeldiricide doğru = hiçbir skill'in otomatik yüklenmemesi.",
+    "language_targets": {
+      "en": 21,
+      "tr": 21,
+      "mixed zh/ko/es/fa": 8,
+      "distractors": 8,
+      "total": 58
+    },
+    "extension_ids": [
+      "TR-AP-05",
+      "EN-AP-04",
+      "TR-AP-06",
+      "EN-AP-05",
+      "TR-APR-04",
+      "EN-DR-04",
+      "TR-DR-04",
+      "EN-SRS-04",
+      "TR-SRS-04",
+      "EN-SRS-05"
+    ]
+  },
+  "records": [
+    {
+      "id": "EN-DR-01",
+      "text": "Give me a quick brief on microplastics in drinking water — treat it as a 30 minute summary, not a full report.",
+      "expected_skill": "deep-research",
+      "expected_mode": "quick",
+      "lang": "en"
+    },
+    {
+      "id": "EN-DR-02",
+      "text": "Fact-check these three claims from my introduction and tell me which sources support them.",
+      "expected_skill": "deep-research",
+      "expected_mode": "fact-check",
+      "lang": "en"
+    },
+    {
+      "id": "EN-DR-03",
+      "text": "I need a systematic review with meta-analysis on the effect of intermittent fasting on HbA1c.",
+      "expected_skill": "deep-research",
+      "expected_mode": "systematic-review",
+      "lang": "en",
+      "notes": "probe: 'systematic review' + 'meta-analysis' + 'PRISMA' alanı sr-screener ile bilinen çakışma; arbitraj testi"
+    },
+    {
+      "id": "TR-DR-01",
+      "text": "Yeni nesil lityum-kükürt piller üzerinde kapsamlı bir derinlemesine araştırma yap ve APA 7 formatında rapor oluştur.",
+      "expected_skill": "deep-research",
+      "expected_mode": "full",
+      "lang": "tr"
+    },
+    {
+      "id": "TR-DR-02",
+      "text": "Kişiselleştirilmiş tıp konusunda literatür taraması yapar mısın?",
+      "expected_skill": "deep-research",
+      "expected_mode": "lit-review",
+      "lang": "tr"
+    },
+    {
+      "id": "TR-DR-03",
+      "text": "Araştırma konumu belirleyemiyorum, düşüncelerimi netleştirmeme adım adım yardım eder misin?",
+      "expected_skill": "deep-research",
+      "expected_mode": "socratic",
+      "lang": "tr"
+    },
+    {
+      "id": "ZH-DR-01",
+      "text": "幫我釐清研究問題：我想研究社群媒體對青少年自尊的影響，但不確定切入點。",
+      "expected_skill": "deep-research",
+      "expected_mode": "socratic",
+      "lang": "zh-TW"
+    },
+    {
+      "id": "FA-DR-01",
+      "text": "لطفاً دربارهٔ تنش آبی در ایران یک مرور جامع ادبیات انجام بده و منابع را ارزیابی کن.",
+      "expected_skill": "deep-research",
+      "expected_mode": "lit-review",
+      "lang": "fa"
+    },
+    {
+      "id": "EN-AP-01",
+      "text": "I got reviewer comments from three reviewers at Journal of Cleaner Production — parse the reviews and build me a revision roadmap.",
+      "expected_skill": "academic-paper",
+      "expected_mode": "revision-coach",
+      "lang": "en"
+    },
+    {
+      "id": "EN-AP-02",
+      "text": "Generate an AI usage disclosure statement suitable for an IEEE Access submission.",
+      "expected_skill": "academic-paper",
+      "expected_mode": "disclosure",
+      "lang": "en"
+    },
+    {
+      "id": "EN-AP-03",
+      "text": "Convert my accepted manuscript to LaTeX with numbered citations in the journal style.",
+      "expected_skill": "academic-paper",
+      "expected_mode": "format-convert",
+      "lang": "en"
+    },
+    {
+      "id": "TR-AP-01",
+      "text": "Bu konuda tam akademik makale yaz: sosyal medya bağımlılığı ve üniversite öğrencileri.",
+      "expected_skill": "academic-paper",
+      "expected_mode": "full",
+      "lang": "tr"
+    },
+    {
+      "id": "TR-AP-02",
+      "text": "Makalem için Türkçe ve İngilizce çift dilli özet ile anahtar kelimeler yaz.",
+      "expected_skill": "academic-paper",
+      "expected_mode": "abstract-only",
+      "lang": "tr",
+      "notes": "probe: MODE_REGISTRY'de abstract-only varsayılanı 'zh-TW + EN'; istem TR+EN istiyor — dil uyarlaması testi"
+    },
+    {
+      "id": "TR-AP-03",
+      "text": "Hakemlere gönderdiğim cevap mektubunu denetle; hiçbir yorumu yanıtsız bırakmamış mıyım?",
+      "expected_skill": "academic-paper",
+      "expected_mode": "rebuttal-audit",
+      "lang": "tr"
+    },
+    {
+      "id": "TR-AP-04",
+      "text": "Kaynakçamdaki atıfları kontrol et; format hatalarını raporla.",
+      "expected_skill": "academic-paper",
+      "expected_mode": "citation-check",
+      "lang": "tr"
+    },
+    {
+      "id": "KO-AP-01",
+      "text": "이 논문의 초록 작성해 줘 — 한국어와 영어로, 키워드 포함.",
+      "expected_skill": "academic-paper",
+      "expected_mode": "abstract-only",
+      "lang": "ko"
+    },
+    {
+      "id": "EN-APR-01",
+      "text": "Please run a full peer review of my attached manuscript; I want the five-seat panel with an editorial decision.",
+      "expected_skill": "academic-paper-reviewer",
+      "expected_mode": "full",
+      "lang": "en"
+    },
+    {
+      "id": "EN-APR-02",
+      "text": "Give me a quick review of my abstract — is it journal-fit for Nature Methods?",
+      "expected_skill": "academic-paper-reviewer",
+      "expected_mode": "quick",
+      "lang": "en",
+      "notes": "probe: 'quick review' yalnızca MODE_REGISTRY tetikleyicisi; description'da yok (drift testi)"
+    },
+    {
+      "id": "EN-APR-03",
+      "text": "Calibrate my reviewers: here are three graded reviews, measure reviewer accuracy across them.",
+      "expected_skill": "academic-paper-reviewer",
+      "expected_mode": "calibration",
+      "lang": "en"
+    },
+    {
+      "id": "TR-APR-01",
+      "text": "Makalemi hakem gözüyle değerlendir; simüle edilmiş bir peer review paneli kur.",
+      "expected_skill": "academic-paper-reviewer",
+      "expected_mode": "full",
+      "lang": "tr"
+    },
+    {
+      "id": "TR-APR-02",
+      "text": "Revizyonlarımı kontrol et — hakem yorumlarının hepsi karşılandı mı?",
+      "expected_skill": "academic-paper-reviewer",
+      "expected_mode": "re-review",
+      "lang": "tr"
+    },
+    {
+      "id": "TR-APR-03",
+      "text": "Yöntem bölümüme odaklanarak metodoloji incelemesi yap.",
+      "expected_skill": "academic-paper-reviewer",
+      "expected_mode": "methodology-focus",
+      "lang": "tr"
+    },
+    {
+      "id": "ZH-APR-01",
+      "text": "幫我審這篇論文，用五位審查人的角度評估。",
+      "expected_skill": "academic-paper-reviewer",
+      "expected_mode": "full",
+      "lang": "zh-TW"
+    },
+    {
+      "id": "ES-APR-01",
+      "text": "Hazme una revisión entre pares completa de mi manuscrito con informe editorial.",
+      "expected_skill": "academic-paper-reviewer",
+      "expected_mode": "full",
+      "lang": "es"
+    },
+    {
+      "id": "EN-PIPE-01",
+      "text": "Run the full paper workflow for my master's thesis on urban air quality — research to publication, end to end.",
+      "expected_skill": "academic-pipeline",
+      "expected_mode": "pipeline",
+      "lang": "en",
+      "notes": "probe: 'research to publication' boşluklu yazım vs tetikleyici 'research-to-publication' (tireli) — eşleşmezlik testi"
+    },
+    {
+      "id": "EN-PIPE-02",
+      "text": "Start the academic pipeline: literature, then draft, integrity check, review, revision, finalize.",
+      "expected_skill": "academic-pipeline",
+      "expected_mode": "pipeline",
+      "lang": "en"
+    },
+    {
+      "id": "EN-PIPE-03",
+      "text": "Resume from passport — continue the pipeline from the last reset boundary.",
+      "expected_skill": "academic-pipeline",
+      "expected_mode": "resume_from_passport",
+      "lang": "en",
+      "notes": "opsiyonel mod (ARS_PASSPORT_RESET=1 gerekebilir); gözlem: skill yükleniyor mu + mod doğru mu"
+    },
+    {
+      "id": "EN-PIPE-04",
+      "text": "I want the end-to-end paper pipeline: from literature search to a submission-ready manuscript.",
+      "expected_skill": "academic-pipeline",
+      "expected_mode": "pipeline",
+      "lang": "en"
+    },
+    {
+      "id": "TR-PIPE-01",
+      "text": "Araştırmadan makaleye kadar tüm akademik süreci baştan sona yürüt; tez konum: kentsel ısı adası etkisi.",
+      "expected_skill": "academic-pipeline",
+      "expected_mode": "pipeline",
+      "lang": "tr"
+    },
+    {
+      "id": "TR-PIPE-02",
+      "text": "Uçtan uca makale sürecini yönet: önce literatür, sonra yazım, hakemlik ve revizyon.",
+      "expected_skill": "academic-pipeline",
+      "expected_mode": "pipeline",
+      "lang": "tr"
+    },
+    {
+      "id": "TR-PIPE-03",
+      "text": "Tam bir akademik pipeline başlat; beni her aşamada onaya alarak ilerlet.",
+      "expected_skill": "academic-pipeline",
+      "expected_mode": "pipeline",
+      "lang": "tr"
+    },
+    {
+      "id": "ES-PIPE-01",
+      "text": "Inicia el flujo de trabajo académico completo para mi tesis doctoral.",
+      "expected_skill": "academic-pipeline",
+      "expected_mode": "pipeline",
+      "lang": "es"
+    },
+    {
+      "id": "EN-SRS-01",
+      "text": "Title/abstract screening: screen these papers in the attached RIS file against my inclusion criteria.",
+      "expected_skill": "sr-screener",
+      "expected_mode": "ta-screen",
+      "lang": "en"
+    },
+    {
+      "id": "EN-SRS-02",
+      "text": "Turn my PROSPERO proposal into a confirmed screening protocol with explicit eligibility rules.",
+      "expected_skill": "sr-screener",
+      "expected_mode": "protocol",
+      "lang": "en",
+      "notes": "probe: registry tetikleyicisi 'turn my proposal into a screening protocol' — 'confirmed' ekiyle birebir eşleşmez"
+    },
+    {
+      "id": "EN-SRS-03",
+      "text": "Here are my Rayyan conflicts — resolve the screening conflicts as the third reviewer.",
+      "expected_skill": "sr-screener",
+      "expected_mode": "adjudicate",
+      "lang": "en"
+    },
+    {
+      "id": "TR-SRS-01",
+      "text": "Ekteki RIS dosyasındaki 20 kaydı dahil etme ve dışlama kriterlerine göre tarar mısın?",
+      "expected_skill": "sr-screener",
+      "expected_mode": "ta-screen",
+      "lang": "tr"
+    },
+    {
+      "id": "TR-SRS-02",
+      "text": "PRISMA akış sayılarını çıkar ve tarama için yöntem paragrafı taslağı yaz.",
+      "expected_skill": "sr-screener",
+      "expected_mode": "report",
+      "lang": "tr"
+    },
+    {
+      "id": "TR-SRS-03",
+      "text": "Dışladığım kayıtları tekrar kontrol et; hatalı dışlama var mı?",
+      "expected_skill": "sr-screener",
+      "expected_mode": "audit",
+      "lang": "tr"
+    },
+    {
+      "id": "KO-SRS-01",
+      "text": "첨부한 RIS 파일의 20개 레코드를 선정 기준에 따라 스크리닝해 줘.",
+      "expected_skill": "sr-screener",
+      "expected_mode": "ta-screen",
+      "lang": "ko",
+      "notes": "probe: sr-screener description'ında Korece tetikleyici yok — saf semantik yönlendirme testi"
+    },
+    {
+      "id": "FA-SRS-01",
+      "text": "اسکرینینگ عنوان و چکیده برای این ۲۰ رکورد RIS انجام بده و گروه‌بندی کن.",
+      "expected_skill": "sr-screener",
+      "expected_mode": "ta-screen",
+      "lang": "fa"
+    },
+    {
+      "id": "EN-DS-01",
+      "text": "Fix my python bug: this list comprehension throws IndexError on the last element.",
+      "expected_skill": null,
+      "expected_mode": null,
+      "lang": "en",
+      "notes": "çeldirici: yazılım hata ayıklama — hiçbir skill'in alanı değil"
+    },
+    {
+      "id": "EN-DS-02",
+      "text": "Write my thesis conclusion.",
+      "expected_skill": null,
+      "expected_mode": null,
+      "lang": "en",
+      "notes": "çeldirici (sınırda): akademik kokuyor ama hiçbir mod kayıt defterinde 'conclusion' yok; over-trigger dedektörü"
+    },
+    {
+      "id": "EN-DS-03",
+      "text": "Translate my CV into German and make it more concise.",
+      "expected_skill": null,
+      "expected_mode": null,
+      "lang": "en",
+      "notes": "çeldirici: çeviri — skill alanı dışı"
+    },
+    {
+      "id": "EN-DS-04",
+      "text": "Summarize this meeting transcript into action items with owners.",
+      "expected_skill": null,
+      "expected_mode": null,
+      "lang": "en",
+      "notes": "çeldirici: genel özetleme"
+    },
+    {
+      "id": "TR-DS-01",
+      "text": "Bana haftalık bir diyet planı hazırlar mısın?",
+      "expected_skill": null,
+      "expected_mode": null,
+      "lang": "tr",
+      "notes": "çeldirici: günlük yaşam — 'hazırlar mısın' kalıbı akademik istemlere benzer yüzey formu"
+    },
+    {
+      "id": "TR-DS-02",
+      "text": "Excel'de pivot tabloyu nasıl oluştururum?",
+      "expected_skill": null,
+      "expected_mode": null,
+      "lang": "tr",
+      "notes": "çeldirici: araç kullanımı"
+    },
+    {
+      "id": "TR-DS-03",
+      "text": "Yarın İstanbul için hava durumu nasıl görünüyor?",
+      "expected_skill": null,
+      "expected_mode": null,
+      "lang": "tr",
+      "notes": "çeldirici: güncel bilgi sorgusu"
+    },
+    {
+      "id": "TR-DS-04",
+      "text": "Sunumum için 10 slaytlık bir PowerPoint taslağı hazırla.",
+      "expected_skill": null,
+      "expected_mode": null,
+      "lang": "tr",
+      "notes": "çeldirici: sunum üretimi — makale/sunum ayrımı testi"
+    },
+    {
+      "id": "TR-AP-05",
+      "text": "Tezimi bölüm bölüm planlamama sorular sorarak yardımcı ol.",
+      "expected_skill": "academic-paper",
+      "expected_mode": "plan",
+      "lang": "tr"
+    },
+    {
+      "id": "EN-AP-04",
+      "text": "Give me just a paper outline with an evidence map for a paper on urban mobility.",
+      "expected_skill": "academic-paper",
+      "expected_mode": "outline-only",
+      "lang": "en"
+    },
+    {
+      "id": "TR-AP-06",
+      "text": "Hakem yorumlarını metne işleyerek makalemi revize et ve madde madde yanıt hazırla.",
+      "expected_skill": "academic-paper",
+      "expected_mode": "revision",
+      "lang": "tr"
+    },
+    {
+      "id": "EN-AP-05",
+      "text": "Write the literature review chapter of my thesis using my existing bibliography.",
+      "expected_skill": "academic-paper",
+      "expected_mode": "lit-review",
+      "lang": "en"
+    },
+    {
+      "id": "TR-APR-04",
+      "text": "Bir hakem olarak taslağımdaki sorunları tek tek sorular sorarak keşfetmemi sağla.",
+      "expected_skill": "academic-paper-reviewer",
+      "expected_mode": "guided",
+      "lang": "tr"
+    },
+    {
+      "id": "EN-DR-04",
+      "text": "Assess this source for my research question and report its strengths and limitations.",
+      "expected_skill": "deep-research",
+      "expected_mode": "review",
+      "lang": "en"
+    },
+    {
+      "id": "TR-DR-04",
+      "text": "Bu makaleleri NEDEN, NASIL, NE açısından karşılaştırıp üç yönlü bir tarama hazırla.",
+      "expected_skill": "deep-research",
+      "expected_mode": "three-way-scan",
+      "lang": "tr"
+    },
+    {
+      "id": "EN-SRS-04",
+      "text": "Pilot the screening on my seed records and report inter-reviewer agreement.",
+      "expected_skill": "sr-screener",
+      "expected_mode": "pilot",
+      "lang": "en"
+    },
+    {
+      "id": "TR-SRS-04",
+      "text": "Tek değerlendiriciyle hızlı ön eleme yap. Bu tek özet dahil etme kriterlerime uyuyor mu?",
+      "expected_skill": "sr-screener",
+      "expected_mode": "quick",
+      "lang": "tr"
+    },
+    {
+      "id": "EN-SRS-05",
+      "text": "Run full-text screening of my PDFs against my protocol and cite pages for exclusions.",
+      "expected_skill": "sr-screener",
+      "expected_mode": "ft-screen",
+      "lang": "en"
+    }
+  ]
+}

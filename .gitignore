@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv*/
+*.zip
+/plugin-build/
+/antigravity/manifest*.json
+/antigravity/academic-*/
+/antigravity/deep-research/
+/antigravity/sr-screener/

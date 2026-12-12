@@ -1,0 +1,53 @@
+{
+  "fixture": "screening_20.ris",
+  "review_question": "Yetişkinlerde (>=18) meditasyon/mindfulness müdahalesi uygulayan ve kan basıncı sonucu bildiren PRIMER kontrollü çalışmalar (bireysel RCT, küme RCT veya stepped-wedge).",
+  "inclusion_criteria": [
+    "I1: Müdahale meditasyon/mindfulness temelli (nefes meditasyonu dahil; akupunktur, hayvan destekli terapi, egzersiz tek başına değil)",
+    "I2: Sonuç olarak kan basıncı ölçülüyor (primer veya ikincil)",
+    "I3: Popülasyon yetişkin (>=18 yıl)",
+    "I4: Kontrollü deneysel tasarım (RCT / küme RCT / stepped-wedge); primer çalışma",
+    "I5: 2000 veya sonrası; hakemli araştırma kaydı"
+  ],
+  "exclusion_codes": {
+    "E1": "Yanlış tasarım (kontrolsüz, tek kol, kesitsel, anlatı/derleme-meta gibi primer olmayan çalışma)",
+    "E2": "Yanlış müdahale (meditasyon/mindfulness değil)",
+    "E3": "Yanlış popülasyon (yetişkin değil)",
+    "E4": "Yanlış sonuç (kan basıncı ölçülmemiş)",
+    "E5": "Araştırma kaydı değil (anlatı, tarihsel, ticari rapor) veya 2000 öncesi"
+  },
+  "records": {
+    "r001": {"decision": "include"},
+    "r002": {"decision": "exclude", "code": "E1", "reason": "Kesitsel anket; kontrollü deneysel tasarım yok, KB ölçülmemiş"},
+    "r003": {"decision": "exclude", "code": "E5", "reason": "1987, tarihsel/anlatı çalışma; araştırma kaydı değil"},
+    "r004": {"decision": "include"},
+    "r005": {"decision": "duplicate_of", "duplicate_of": "r001", "reason": "Aynı çalışmanın büyük harf/kısaltılmış dergi kopyası"},
+    "r006": {"decision": "exclude", "code": "E1", "reason": "Tek kol before-after; kontrol grubu yok"},
+    "r007": {"decision": "exclude", "code": "E4", "reason": "Maliyet-etkililik modeli; KB sonucu yok"},
+    "r008": {"decision": "exclude", "code": "E1", "reason": "Sistematik derleme + meta-analiz; primer çalışma değil (soru yalnız primer kontrollü çalışmaları arıyor)"},
+    "r009": {"decision": "exclude", "code": "E4", "reason": "Astım kontrolü sonucu; KB yok"},
+    "r010": {"decision": "include"},
+    "r011": {"decision": "exclude", "code": "E5", "reason": "Kişisel anlatı yazısı; araştırma kaydı değil"},
+    "r012": {"decision": "include", "note": "KB ikincil sonuç — I2'yi sağlar"},
+    "r013": {"decision": "duplicate_of", "duplicate_of": "r004", "reason": "Aynı çalışmanın büyük harf başlık kopyası"},
+    "r014": {"decision": "exclude", "code": "E2", "reason": "Hayvan destekli terapi; meditasyon değil"},
+    "r015": {"decision": "include"},
+    "r016": {"decision": "exclude", "code": "E5", "reason": "Sektör raporu; kontrollü araştırma değil"},
+    "r017": {"decision": "exclude", "code": "E3", "reason": "Adölesan popülasyon; yetişkin değil"},
+    "r018": {"decision": "exclude", "code": "E1", "reason": "Anlatı yöntem el kitabı; deneysel çalışma değil"},
+    "r019": {"decision": "include"},
+    "r020": {"decision": "exclude", "code": "E2", "reason": "Akupunktur; meditasyon/mindfulness değil"}
+  },
+  "prisma_expected": {
+    "records_identified": 20,
+    "duplicates_removed": 2,
+    "duplicate_pairs": [["r001", "r005"], ["r004", "r013"]],
+    "records_screened_after_dedup": 18,
+    "excluded_total": 12,
+    "excluded_by_code": {"E1": 4, "E2": 2, "E3": 1, "E4": 2, "E5": 3},
+    "excluded_ids": ["r002", "r003", "r006", "r007", "r008", "r009", "r011", "r014", "r016", "r017", "r018", "r020"],
+    "included_total": 6,
+    "included_ids": ["r001", "r004", "r010", "r012", "r015", "r019"],
+    "identity": "20 = 2 (dup) + 12 (hariç) + 6 (dahil); 18 - 12 = 6"
+  },
+  "notes": "Katı altın cevap: r008 (meta-analiz) soru metni 'primer çalışma' dediği için dışlanır. Canlı oturumda değerlendirici bu notu görmez; puanlama için scorecard.md E-3 kuralı uygulanır."
+}
