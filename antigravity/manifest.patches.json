@@ -1,0 +1,1285 @@
+{
+  "variant": "patched",
+  "port_version": "1.2.0",
+  "upstream_version": "3.24.5",
+  "note": "files here intentionally differ from upstream; validator checks patched_md5",
+  "patches": {
+    "M1-robins-i-overall": "ROBINS-I overall judgment must follow the official Table 3 threshold rules across all domains (Sterne 2016, BMJ i4919), not a mechanical 'most severe domain' rule.",
+    "M2-few-studies-model": "Few-study meta-analyses should use random-effects (REML/PM) with Hartung-Knapp intervals; M8 refines model selection by estimand and assumptions (IntHout 2014; Cochrane Handbook 10.10.4).",
+    "M3-zero-cell-correction": "Unconditional 0.5 continuity correction biases sparse-data ORs toward the null (BMJ EBM 2018;21:72; Tsujimoto 2024); prefer correction-free methods.",
+    "M5-grade-rate-up-scope": "GRADE rate-up reasons apply to observational evidence only; RCT evidence starts at HIGH and can only be rated down (GRADE; suite's own systematic_review_toolkit.md).",
+    "PD1": "academic-paper: v3.6.6 Generator-Evaluator Contract Protocol body section (~1.9k words) relocated byte-for-byte to references/generator_evaluator_contract_overview.md; SKILL.md keeps a <=6-line summary + pointer (audit/2-prompt-auditor.md §1.3 item 1).",
+    "PD2": "academic-paper: Revision Mode Patch Protocol mechanism copy relocated to references/revision_patch_protocol.md; SKILL.md keeps heading + pointer; #1068/#936 delivery paragraphs stay in the body (audit item 2).",
+    "PD3": "review-form-note (#921) body copies removed from academic-paper + deep-research SKILL.md; canonical shared/references/review_form_note.md remains the single source; check_review_form_note_sync.py ported to PORT-MODE (audit item 3).",
+    "PD4": "academic-paper: mode output & dispatch details around the Operational Modes table (disclosure contract, acronym check #849, committee routing, citation-check output rules, rebuttal-audit output list) relocated to references/mode_selection_guide.md; mode tables and IRON RULEs stay in the body (audit item 4).",
+    "PD5": "academic-paper-reviewer: 4 decision-letter attachment protocols + author letter (~1.7k words) relocated byte-for-byte to references/decision_letter_attachments.md; body keeps a pointer summary (audit item 5).",
+    "PD6": "academic-paper-reviewer: #684 criteria-binding detail, Cross-Model Reviewer Track paragraphs, and Sprint Contract Hard Gate bullets replaced by pointers to shared/references/review_criteria_consumer_protocol.md, shared/cross_model_verification.md and references/sprint_contract_protocol.md (audit item 5).",
+    "PD7": "academic-pipeline: opt-in flag paragraphs, Inquiry Branch Ledger (#743), #660/#672 advisory detail, and Cross-run Adjudication (#673) relocated byte-for-byte to references/opt_in_flags.md; bodies keep pointer summaries with the lint-pinned advisory invariants (audit item 6).",
+    "PD8": "deep-research: #916 per-source method-weaknesses block relocated byte-for-byte to references/per_source_method_weaknesses.md (packaged canonical copy; upstream keeps shared/references/) (audit item 7).",
+    "PD9": "scripts/check_review_form_note_sync.py (5 skill copies) ported to PORT-MODE: a surface without the inline marker pair passes when the canonical file exists and passes RF-1/RF-3; canonical resolution falls back to the skill folder for dist-root invocations.",
+    "AG12": "Antigravity entry budget, ethics gates and local attribution",
+    "M6": "PRISMA 2020 item 7 covers every search source in the final report (BMJ n160).",
+    "M7": "Restrict ROBINS-I 2016 to intervention results and handle critical bias (Cochrane ch. 25).",
+    "M8": "Prevent double counting in GRADE and unsupported synthesis decisions (Cochrane chs. 6, 10, 13, 14)."
+  },
+  "files": {
+    "academic-paper/deep-research/agents/meta_analysis_agent.md": {
+      "upstream_md5": "a73e119bb3a6c7e156724eacc254f142",
+      "patched_md5": "1fa1dd78e61aff2ab67876371f78d76d",
+      "patches": [
+        "M2-few-studies-model",
+        "M3-zero-cell-correction",
+        "M5-grade-rate-up-scope",
+        "M8"
+      ]
+    },
+    "academic-paper/deep-research/agents/risk_of_bias_agent.md": {
+      "upstream_md5": "8ad241c3175f350ac55152b1a72c206e",
+      "patched_md5": "9efdd193dd0f6fc71ccf708e1d093d9b",
+      "patches": [
+        "M1-robins-i-overall",
+        "M7"
+      ]
+    },
+    "academic-paper-reviewer/deep-research/agents/meta_analysis_agent.md": {
+      "upstream_md5": "a73e119bb3a6c7e156724eacc254f142",
+      "patched_md5": "1fa1dd78e61aff2ab67876371f78d76d",
+      "patches": [
+        "M2-few-studies-model",
+        "M3-zero-cell-correction",
+        "M5-grade-rate-up-scope",
+        "M8"
+      ]
+    },
+    "academic-paper-reviewer/deep-research/agents/risk_of_bias_agent.md": {
+      "upstream_md5": "8ad241c3175f350ac55152b1a72c206e",
+      "patched_md5": "9efdd193dd0f6fc71ccf708e1d093d9b",
+      "patches": [
+        "M1-robins-i-overall",
+        "M7"
+      ]
+    },
+    "academic-pipeline/deep-research/agents/meta_analysis_agent.md": {
+      "upstream_md5": "a73e119bb3a6c7e156724eacc254f142",
+      "patched_md5": "1fa1dd78e61aff2ab67876371f78d76d",
+      "patches": [
+        "M2-few-studies-model",
+        "M3-zero-cell-correction",
+        "M5-grade-rate-up-scope",
+        "M8"
+      ]
+    },
+    "academic-pipeline/deep-research/agents/risk_of_bias_agent.md": {
+      "upstream_md5": "8ad241c3175f350ac55152b1a72c206e",
+      "patched_md5": "9efdd193dd0f6fc71ccf708e1d093d9b",
+      "patches": [
+        "M1-robins-i-overall",
+        "M7"
+      ]
+    },
+    "deep-research/agents/meta_analysis_agent.md": {
+      "upstream_md5": "a73e119bb3a6c7e156724eacc254f142",
+      "patched_md5": "1fa1dd78e61aff2ab67876371f78d76d",
+      "patches": [
+        "M2-few-studies-model",
+        "M3-zero-cell-correction",
+        "M5-grade-rate-up-scope",
+        "M8"
+      ]
+    },
+    "deep-research/agents/risk_of_bias_agent.md": {
+      "upstream_md5": "8ad241c3175f350ac55152b1a72c206e",
+      "patched_md5": "9efdd193dd0f6fc71ccf708e1d093d9b",
+      "patches": [
+        "M1-robins-i-overall",
+        "M7"
+      ]
+    },
+    "deep-research/deep-research/agents/meta_analysis_agent.md": {
+      "upstream_md5": "a73e119bb3a6c7e156724eacc254f142",
+      "patched_md5": "1fa1dd78e61aff2ab67876371f78d76d",
+      "patches": [
+        "M2-few-studies-model",
+        "M3-zero-cell-correction",
+        "M5-grade-rate-up-scope",
+        "M8"
+      ]
+    },
+    "deep-research/deep-research/agents/risk_of_bias_agent.md": {
+      "upstream_md5": "8ad241c3175f350ac55152b1a72c206e",
+      "patched_md5": "9efdd193dd0f6fc71ccf708e1d093d9b",
+      "patches": [
+        "M1-robins-i-overall",
+        "M7"
+      ]
+    },
+    "sr-screener/deep-research/agents/meta_analysis_agent.md": {
+      "upstream_md5": "a73e119bb3a6c7e156724eacc254f142",
+      "patched_md5": "1fa1dd78e61aff2ab67876371f78d76d",
+      "patches": [
+        "M2-few-studies-model",
+        "M3-zero-cell-correction",
+        "M5-grade-rate-up-scope",
+        "M8"
+      ]
+    },
+    "sr-screener/deep-research/agents/risk_of_bias_agent.md": {
+      "upstream_md5": "8ad241c3175f350ac55152b1a72c206e",
+      "patched_md5": "9efdd193dd0f6fc71ccf708e1d093d9b",
+      "patches": [
+        "M1-robins-i-overall",
+        "M7"
+      ]
+    },
+    "academic-paper-reviewer/SKILL.md": {
+      "upstream_md5": "25b18468c70b6fe20cb2c1593a454d64",
+      "patched_md5": "62d6c2439233c2f86215e0f66e5d7998",
+      "patches": [
+        "AG12",
+        "PD5",
+        "PD6"
+      ]
+    },
+    "academic-paper-reviewer/references/decision_letter_attachments.md": {
+      "upstream_md5": null,
+      "patched_md5": "c978f9423af71ae71ffb6c30d1c4d33a",
+      "patches": [
+        "PD5"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/scripts/check_review_form_note_sync.py": {
+      "upstream_md5": "c00a924f98488266f7b4e5ef0c73c983",
+      "patched_md5": "56cb172f2e40d546a9766f2859eb535e",
+      "patches": [
+        "PD3",
+        "PD9"
+      ]
+    },
+    "academic-paper/SKILL.md": {
+      "upstream_md5": "d5dab879178ae79226199925ba38ec2a",
+      "patched_md5": "5b6436df51c06df901a27e50ac9b9f76",
+      "patches": [
+        "AG12",
+        "PD1",
+        "PD2",
+        "PD3",
+        "PD4"
+      ]
+    },
+    "academic-paper/references/generator_evaluator_contract_overview.md": {
+      "upstream_md5": null,
+      "patched_md5": "49bc1b9a8c1b360e7c1699b550f61d26",
+      "patches": [
+        "PD1"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/mode_selection_guide.md": {
+      "upstream_md5": "73aff6f21c965567cc5046e7ca0ff57c",
+      "patched_md5": "e00f52298cfee2ddacc4cb4bbd7a0416",
+      "patches": [
+        "PD4"
+      ]
+    },
+    "academic-paper/references/revision_patch_protocol.md": {
+      "upstream_md5": "491aa6506e2ae22a16b329157cd3ae11",
+      "patched_md5": "2f538ddc6824eea094692fb3a1915834",
+      "patches": [
+        "PD2"
+      ]
+    },
+    "academic-paper/scripts/check_review_form_note_sync.py": {
+      "upstream_md5": "c00a924f98488266f7b4e5ef0c73c983",
+      "patched_md5": "56cb172f2e40d546a9766f2859eb535e",
+      "patches": [
+        "PD3",
+        "PD9"
+      ]
+    },
+    "academic-pipeline/SKILL.md": {
+      "upstream_md5": "24b6779101987a2fe1d18baecef571a7",
+      "patched_md5": "fc4ddfdb4163f5b57036a4224677c1d9",
+      "patches": [
+        "AG12",
+        "PD7"
+      ]
+    },
+    "academic-pipeline/references/opt_in_flags.md": {
+      "upstream_md5": null,
+      "patched_md5": "75ffe9823998980f0354e2f633d2ca94",
+      "patches": [
+        "PD7"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/scripts/check_review_form_note_sync.py": {
+      "upstream_md5": "c00a924f98488266f7b4e5ef0c73c983",
+      "patched_md5": "56cb172f2e40d546a9766f2859eb535e",
+      "patches": [
+        "PD3",
+        "PD9"
+      ]
+    },
+    "deep-research/SKILL.md": {
+      "upstream_md5": "8e6d386e58e3b7a45e841d69170cd277",
+      "patched_md5": "b4d928274a8de886aec15481a5993a36",
+      "patches": [
+        "AG12",
+        "PD3",
+        "PD8"
+      ]
+    },
+    "deep-research/references/per_source_method_weaknesses.md": {
+      "upstream_md5": null,
+      "patched_md5": "9ec044931e967c4075f2f73c684e75fd",
+      "patches": [
+        "PD8"
+      ],
+      "new_file": true
+    },
+    "deep-research/scripts/check_review_form_note_sync.py": {
+      "upstream_md5": "c00a924f98488266f7b4e5ef0c73c983",
+      "patched_md5": "56cb172f2e40d546a9766f2859eb535e",
+      "patches": [
+        "PD3",
+        "PD9"
+      ]
+    },
+    "sr-screener/scripts/check_review_form_note_sync.py": {
+      "upstream_md5": "c00a924f98488266f7b4e5ef0c73c983",
+      "patched_md5": "56cb172f2e40d546a9766f2859eb535e",
+      "patches": [
+        "PD3",
+        "PD9"
+      ]
+    },
+    "academic-paper-reviewer/GOVERNANCE.md": {
+      "upstream_md5": "d3e22b3df61c42449101c6619a58129e",
+      "patched_md5": "d3e22b3df61c42449101c6619a58129e",
+      "patches": [
+        "AG12"
+      ]
+    },
+    "academic-paper-reviewer/LICENSE": {
+      "upstream_md5": "0fb73a98830f504799779eac12a57a16",
+      "patched_md5": "0fb73a98830f504799779eac12a57a16",
+      "patches": [
+        "AG12"
+      ]
+    },
+    "academic-paper-reviewer/NOTICE.md": {
+      "upstream_md5": "8e03412bf4a8e6fb63be76d1774ca4f9",
+      "patched_md5": "8e03412bf4a8e6fb63be76d1774ca4f9",
+      "patches": [
+        "AG12"
+      ]
+    },
+    "academic-paper-reviewer/deep-research/references/systematic_review_toolkit.md": {
+      "upstream_md5": "9664e22e8f0a390c4752d4ecc3306577",
+      "patched_md5": "ab3782bbf8aeeef85794c6c5dbf9b9ae",
+      "patches": [
+        "M6",
+        "M7",
+        "M8"
+      ]
+    },
+    "academic-paper-reviewer/deep-research/templates/prisma_protocol_template.md": {
+      "upstream_md5": "695a53c162a51458c04f5e898d3fa26c",
+      "patched_md5": "81bd569850aeda54861e6f3b533d19e6",
+      "patches": [
+        "M7",
+        "M8"
+      ]
+    },
+    "academic-paper-reviewer/deep-research/templates/prisma_report_template.md": {
+      "upstream_md5": "1f9603edd33cbdfcb224d788675095e2",
+      "patched_md5": "e5529a87826e03f93ab75479805090c3",
+      "patches": [
+        "M6",
+        "M7",
+        "M8"
+      ]
+    },
+    "academic-paper-reviewer/references/ag-agent-file-references.md": {
+      "upstream_md5": null,
+      "patched_md5": "e319f93d95c920417b30cd539aec4245",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-agent-team-7-agents.md": {
+      "upstream_md5": null,
+      "patched_md5": "3a56184e822ce1abb6e015b4b5271cf6",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-calibration-mode-v3-2.md": {
+      "upstream_md5": null,
+      "patched_md5": "b97834626e133ff99e1f7a9b591ad33d",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-changelog.md": {
+      "upstream_md5": null,
+      "patched_md5": "e1be0bfb834846d85631297ca5fbd1ab",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-cross-model-reviewer-track-540.md": {
+      "upstream_md5": null,
+      "patched_md5": "0da40bfcb5ccab4c1c5857bdb0f855be",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-editorial-decision-format.md": {
+      "upstream_md5": null,
+      "patched_md5": "ced8cab78f8341a6fa1589b785666d0f",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-examples.md": {
+      "upstream_md5": null,
+      "patched_md5": "9475e1306e7d93b8601f51985a1a119d",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-guided-mode-socratic-guided-review.md": {
+      "upstream_md5": null,
+      "patched_md5": "e27ccabbdfe09116b3a947a65e5fa7eb",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-integration.md": {
+      "upstream_md5": null,
+      "patched_md5": "fc6c56295c84fc1a6f7e7b6ebc0a0f29",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-model-tiering-517-optional.md": {
+      "upstream_md5": null,
+      "patched_md5": "737ef858e8b2a00510254f8e56ae69f4",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-orchestration-workflow-3-phases.md": {
+      "upstream_md5": null,
+      "patched_md5": "917ec6bb4cc76402c9454c63531c43fa",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-phase-by-phase-invocation-contract-v3-9-2.md": {
+      "upstream_md5": null,
+      "patched_md5": "8df103bacac7716f18ce4497feb33ba7",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-quality-standards.md": {
+      "upstream_md5": null,
+      "patched_md5": "5bb877206c75a4e2ab848c4f8fa3e326",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-re-review-mode-verification-review.md": {
+      "upstream_md5": null,
+      "patched_md5": "c246be5465d9e9f205de65e3fa8c4cbe",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-reference-files.md": {
+      "upstream_md5": null,
+      "patched_md5": "47f1238dfd74deecaef08a49b4b666f7",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-related-skills.md": {
+      "upstream_md5": null,
+      "patched_md5": "7fb49b05d8d16854e35dcc5341e08c16",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-review-output-format.md": {
+      "upstream_md5": null,
+      "patched_md5": "42415b1373abe68327b119a8545c9ab0",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-templates.md": {
+      "upstream_md5": null,
+      "patched_md5": "c792b6150b16814d3ea142063abcfa57",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-version-info.md": {
+      "upstream_md5": null,
+      "patched_md5": "4cabe9f75f7091ce0b3ec124f7025a48",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/GOVERNANCE.md": {
+      "upstream_md5": "d3e22b3df61c42449101c6619a58129e",
+      "patched_md5": "d3e22b3df61c42449101c6619a58129e",
+      "patches": [
+        "AG12"
+      ]
+    },
+    "academic-paper/LICENSE": {
+      "upstream_md5": "0fb73a98830f504799779eac12a57a16",
+      "patched_md5": "0fb73a98830f504799779eac12a57a16",
+      "patches": [
+        "AG12"
+      ]
+    },
+    "academic-paper/NOTICE.md": {
+      "upstream_md5": "8e03412bf4a8e6fb63be76d1774ca4f9",
+      "patched_md5": "8e03412bf4a8e6fb63be76d1774ca4f9",
+      "patches": [
+        "AG12"
+      ]
+    },
+    "academic-paper/deep-research/references/systematic_review_toolkit.md": {
+      "upstream_md5": "9664e22e8f0a390c4752d4ecc3306577",
+      "patched_md5": "ab3782bbf8aeeef85794c6c5dbf9b9ae",
+      "patches": [
+        "M6",
+        "M7",
+        "M8"
+      ]
+    },
+    "academic-paper/deep-research/templates/prisma_protocol_template.md": {
+      "upstream_md5": "695a53c162a51458c04f5e898d3fa26c",
+      "patched_md5": "81bd569850aeda54861e6f3b533d19e6",
+      "patches": [
+        "M7",
+        "M8"
+      ]
+    },
+    "academic-paper/deep-research/templates/prisma_report_template.md": {
+      "upstream_md5": "1f9603edd33cbdfcb224d788675095e2",
+      "patched_md5": "e5529a87826e03f93ab75479805090c3",
+      "patches": [
+        "M6",
+        "M7",
+        "M8"
+      ]
+    },
+    "academic-paper/references/ag-agent-team-12-agents.md": {
+      "upstream_md5": null,
+      "patched_md5": "7bb507b9c5b041379f0098d8b38c92d8",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-citation-check-mode.md": {
+      "upstream_md5": null,
+      "patched_md5": "ad1d90ea43fc126a9578c93c1b15c077",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-file-structure.md": {
+      "upstream_md5": null,
+      "patched_md5": "a88e3a281d0b823a0be7cc8db234b84e",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-full-academic-pipeline.md": {
+      "upstream_md5": null,
+      "patched_md5": "5a49197ab7c4fc2cfb91841c61637b43",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-handoff-protocol-deep-research-academic-paper.md": {
+      "upstream_md5": null,
+      "patched_md5": "be0d9d0134ebaff6ce9f90b426eaaaf7",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-integration-with-other-skills.md": {
+      "upstream_md5": null,
+      "patched_md5": "a98e74adc6762729eedfe4e2e76f8d59",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-known-limitations.md": {
+      "upstream_md5": null,
+      "patched_md5": "bd1ebe61d50d2d1521535b0cf1ce85fc",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-model-tiering-517-optional.md": {
+      "upstream_md5": null,
+      "patched_md5": "74fdb5703981c6caee711670575f275b",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-orchestration-workflow-8-phases.md": {
+      "upstream_md5": null,
+      "patched_md5": "3e4634ade068be7e47e2bf39596837e1",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-output-formats.md": {
+      "upstream_md5": null,
+      "patched_md5": "4cd16b7cd40c0150150bd7be3008bffe",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-phase-0-configuration-interview.md": {
+      "upstream_md5": null,
+      "patched_md5": "06244bd524886df74540b2528cf06d6f",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-phase-by-phase-invocation-contract-v3-9-2.md": {
+      "upstream_md5": null,
+      "patched_md5": "88c8dab5160da2b0551409ec3505aee8",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-plan-mode-chapter-by-chapter-guided-planning.md": {
+      "upstream_md5": null,
+      "patched_md5": "74070ba58914783b0bf4f6bfe7d15a0f",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-quality-standards.md": {
+      "upstream_md5": null,
+      "patched_md5": "c96c578c14642613063e59c60fae5219",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-rebuttal-audit-mode.md": {
+      "upstream_md5": null,
+      "patched_md5": "5df682a381e20d14b4cc59958eb5d575",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-revision-mode-patch-protocol-390.md": {
+      "upstream_md5": null,
+      "patched_md5": "38691ac228a460f13c65dc24baaa46ff",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-version-history.md": {
+      "upstream_md5": null,
+      "patched_md5": "bb1d898ea0b239d5cb901bea06220c56",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper/references/ag-version-info.md": {
+      "upstream_md5": null,
+      "patched_md5": "fb23499ee4e2a976aef413a81a42b97e",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/GOVERNANCE.md": {
+      "upstream_md5": "d3e22b3df61c42449101c6619a58129e",
+      "patched_md5": "d3e22b3df61c42449101c6619a58129e",
+      "patches": [
+        "AG12"
+      ]
+    },
+    "academic-pipeline/LICENSE": {
+      "upstream_md5": "0fb73a98830f504799779eac12a57a16",
+      "patched_md5": "0fb73a98830f504799779eac12a57a16",
+      "patches": [
+        "AG12"
+      ]
+    },
+    "academic-pipeline/NOTICE.md": {
+      "upstream_md5": "8e03412bf4a8e6fb63be76d1774ca4f9",
+      "patched_md5": "8e03412bf4a8e6fb63be76d1774ca4f9",
+      "patches": [
+        "AG12"
+      ]
+    },
+    "academic-pipeline/deep-research/references/systematic_review_toolkit.md": {
+      "upstream_md5": "9664e22e8f0a390c4752d4ecc3306577",
+      "patched_md5": "ab3782bbf8aeeef85794c6c5dbf9b9ae",
+      "patches": [
+        "M6",
+        "M7",
+        "M8"
+      ]
+    },
+    "academic-pipeline/deep-research/templates/prisma_protocol_template.md": {
+      "upstream_md5": "695a53c162a51458c04f5e898d3fa26c",
+      "patched_md5": "81bd569850aeda54861e6f3b533d19e6",
+      "patches": [
+        "M7",
+        "M8"
+      ]
+    },
+    "academic-pipeline/deep-research/templates/prisma_report_template.md": {
+      "upstream_md5": "1f9603edd33cbdfcb224d788675095e2",
+      "patched_md5": "e5529a87826e03f93ab75479805090c3",
+      "patches": [
+        "M6",
+        "M7",
+        "M8"
+      ]
+    },
+    "academic-pipeline/references/ag-adaptive-checkpoint-system.md": {
+      "upstream_md5": null,
+      "patched_md5": "5af2b1fcdcbd9b2bb058340d0b1cf846",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-agent-file-references.md": {
+      "upstream_md5": null,
+      "patched_md5": "5640cf9cbd18c78ab550e578ae044e5a",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-agent-team-5-agents.md": {
+      "upstream_md5": null,
+      "patched_md5": "c2f1f995220c8b26398ca5a6134fed79",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-auditability-and-replay-boundaries.md": {
+      "upstream_md5": null,
+      "patched_md5": "a5723386fd9b7ba80f813740a5cb09d9",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-changelog.md": {
+      "upstream_md5": null,
+      "patched_md5": "e1be0bfb834846d85631297ca5fbd1ab",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-collaboration-depth-observer-v3-5-0-advisory-only-never-bloc.md": {
+      "upstream_md5": null,
+      "patched_md5": "49117b53b2a1596db59d75e3f06e01fc",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-cross-run-adjudication-activity-673-opt-in-advisory-side-cha.md": {
+      "upstream_md5": null,
+      "patched_md5": "392278752498d5286ad6be92362f8b20",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-examples.md": {
+      "upstream_md5": null,
+      "patched_md5": "271ed3d0db7a7a9119f25e3e7c03a27a",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-external-review-protocol.md": {
+      "upstream_md5": null,
+      "patched_md5": "40ac1d912b1e6636a0045f326896f494",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-integration-with-other-skills.md": {
+      "upstream_md5": null,
+      "patched_md5": "66b804094814973266ad2085512f5909",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-integrity-review-protocol.md": {
+      "upstream_md5": null,
+      "patched_md5": "c1988068b3f9825cb1215d07792e83cc",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-mid-entry-protocol.md": {
+      "upstream_md5": null,
+      "patched_md5": "b04412802ae3b23c5d6d8d663a924ec5",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-model-tiering-517-optional.md": {
+      "upstream_md5": null,
+      "patched_md5": "74fdb5703981c6caee711670575f275b",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-opt-in-inquiry-branch-ledger-743-alpha.md": {
+      "upstream_md5": null,
+      "patched_md5": "ee0afa23b4851b3c642427555ed6b64e",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-orchestrator-workflow.md": {
+      "upstream_md5": null,
+      "patched_md5": "700d67206c71b9e378f80625445dd9fe",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-phase-by-phase-invocation-contract-v3-9-2.md": {
+      "upstream_md5": null,
+      "patched_md5": "4ffeb40bbd1b69f37a7d8d4601cc68fc",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-progress-dashboard.md": {
+      "upstream_md5": null,
+      "patched_md5": "55a28a90c2ca260eb0753156f817c52a",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-quality-standards.md": {
+      "upstream_md5": null,
+      "patched_md5": "908569fd15f9aa785a485b59a9633af3",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-reference-files.md": {
+      "upstream_md5": null,
+      "patched_md5": "5283bc0a89e4621c74473884bb3b034c",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-related-skills.md": {
+      "upstream_md5": null,
+      "patched_md5": "00650aa4d0fcd05f6cfb2ecc75926056",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-revision-loop-management.md": {
+      "upstream_md5": null,
+      "patched_md5": "c427e82d76f27bd96f70f7772b430075",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-stage-6-process-summary-protocol.md": {
+      "upstream_md5": null,
+      "patched_md5": "229f55301959e3d2795e5f03c0d4425f",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-templates.md": {
+      "upstream_md5": null,
+      "patched_md5": "0cb7bcb4d3b64b0943dc067b82f52b44",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-two-stage-review-protocol.md": {
+      "upstream_md5": null,
+      "patched_md5": "2cf75924bcfa8935237074c58c518e2e",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-version-info.md": {
+      "upstream_md5": null,
+      "patched_md5": "5bb9a74fa505330095be4030e7146b64",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/GOVERNANCE.md": {
+      "upstream_md5": "d3e22b3df61c42449101c6619a58129e",
+      "patched_md5": "d3e22b3df61c42449101c6619a58129e",
+      "patches": [
+        "AG12"
+      ]
+    },
+    "deep-research/LICENSE": {
+      "upstream_md5": "0fb73a98830f504799779eac12a57a16",
+      "patched_md5": "0fb73a98830f504799779eac12a57a16",
+      "patches": [
+        "AG12"
+      ]
+    },
+    "deep-research/NOTICE.md": {
+      "upstream_md5": "8e03412bf4a8e6fb63be76d1774ca4f9",
+      "patched_md5": "8e03412bf4a8e6fb63be76d1774ca4f9",
+      "patches": [
+        "AG12"
+      ]
+    },
+    "deep-research/deep-research/references/systematic_review_toolkit.md": {
+      "upstream_md5": "9664e22e8f0a390c4752d4ecc3306577",
+      "patched_md5": "ab3782bbf8aeeef85794c6c5dbf9b9ae",
+      "patches": [
+        "M6",
+        "M7",
+        "M8"
+      ]
+    },
+    "deep-research/references/ag-agent-file-references.md": {
+      "upstream_md5": null,
+      "patched_md5": "5a05a29e8b0561c82c67b660950bee48",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-agent-team-13-agents.md": {
+      "upstream_md5": null,
+      "patched_md5": "deff5f8a767c01d22c16dc0ece80f492",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-cross-agent-quality-alignment.md": {
+      "upstream_md5": null,
+      "patched_md5": "4e406093b84aa3478ca33980ae412ae2",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-examples.md": {
+      "upstream_md5": null,
+      "patched_md5": "74d01c754fa3aa263537826ec28a5814",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-full-academic-pipeline.md": {
+      "upstream_md5": null,
+      "patched_md5": "5a49197ab7c4fc2cfb91841c61637b43",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-handoff-protocol-deep-research-academic-paper.md": {
+      "upstream_md5": null,
+      "patched_md5": "544f53427213167f21e46e3d47607826",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-integration-with-other-skills.md": {
+      "upstream_md5": null,
+      "patched_md5": "0afa4d09958bf9a71337dac9a1c90f0d",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-literature-monitoring-optional-post-pipeline.md": {
+      "upstream_md5": null,
+      "patched_md5": "ae1d1505f1a84506476bf7550a23dc59",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-model-tiering-517-optional.md": {
+      "upstream_md5": null,
+      "patched_md5": "737ef858e8b2a00510254f8e56ae69f4",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-orchestration-workflow-6-phases.md": {
+      "upstream_md5": null,
+      "patched_md5": "879b95bf33652b37b34541419c958c7a",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-phase-by-phase-invocation-contract-v3-9-2.md": {
+      "upstream_md5": null,
+      "patched_md5": "842a5e83c77f17a05067f6abc7876293",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-quality-standards.md": {
+      "upstream_md5": null,
+      "patched_md5": "0d35d2d6eeadaf46c56de71fe61ffdf7",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-reference-files.md": {
+      "upstream_md5": null,
+      "patched_md5": "1a33f15abbf0ee3c8230e5c1d1c86ad5",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-socratic-mode-guided-research-dialogue.md": {
+      "upstream_md5": null,
+      "patched_md5": "3a840764af875e8b2d2d30d9cfe291d5",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-systematic-review-mode.md": {
+      "upstream_md5": null,
+      "patched_md5": "c8513f7df4d9f6450637aa925c4d0f6f",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-templates.md": {
+      "upstream_md5": null,
+      "patched_md5": "43754d3d662b06dea3e6d389ec2a8686",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-three-way-scan-mode-why-how-what.md": {
+      "upstream_md5": null,
+      "patched_md5": "5f9af199af5372ec8607f5db049efc7c",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-version-history.md": {
+      "upstream_md5": null,
+      "patched_md5": "bb1d898ea0b239d5cb901bea06220c56",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-version-info.md": {
+      "upstream_md5": null,
+      "patched_md5": "d393e65b435196ba22c2cff2899f7ac0",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/systematic_review_toolkit.md": {
+      "upstream_md5": "9664e22e8f0a390c4752d4ecc3306577",
+      "patched_md5": "ab3782bbf8aeeef85794c6c5dbf9b9ae",
+      "patches": [
+        "M6",
+        "M7",
+        "M8"
+      ]
+    },
+    "deep-research/templates/prisma_protocol_template.md": {
+      "upstream_md5": "695a53c162a51458c04f5e898d3fa26c",
+      "patched_md5": "81bd569850aeda54861e6f3b533d19e6",
+      "patches": [
+        "M7",
+        "M8"
+      ]
+    },
+    "deep-research/templates/prisma_report_template.md": {
+      "upstream_md5": "1f9603edd33cbdfcb224d788675095e2",
+      "patched_md5": "e5529a87826e03f93ab75479805090c3",
+      "patches": [
+        "M6",
+        "M7",
+        "M8"
+      ]
+    },
+    "sr-screener/GOVERNANCE.md": {
+      "upstream_md5": "d3e22b3df61c42449101c6619a58129e",
+      "patched_md5": "d3e22b3df61c42449101c6619a58129e",
+      "patches": [
+        "AG12"
+      ]
+    },
+    "sr-screener/LICENSE": {
+      "upstream_md5": "0fb73a98830f504799779eac12a57a16",
+      "patched_md5": "0fb73a98830f504799779eac12a57a16",
+      "patches": [
+        "AG12"
+      ]
+    },
+    "sr-screener/NOTICE.md": {
+      "upstream_md5": "8e03412bf4a8e6fb63be76d1774ca4f9",
+      "patched_md5": "8e03412bf4a8e6fb63be76d1774ca4f9",
+      "patches": [
+        "AG12"
+      ]
+    },
+    "sr-screener/SKILL.md": {
+      "upstream_md5": "68c802abdcc346172760a7319f0a15d1",
+      "patched_md5": "d4d2a9efad1962913590ea722c8c0442",
+      "patches": [
+        "AG12"
+      ]
+    },
+    "sr-screener/deep-research/references/systematic_review_toolkit.md": {
+      "upstream_md5": "9664e22e8f0a390c4752d4ecc3306577",
+      "patched_md5": "ab3782bbf8aeeef85794c6c5dbf9b9ae",
+      "patches": [
+        "M6",
+        "M7",
+        "M8"
+      ]
+    },
+    "sr-screener/deep-research/templates/prisma_protocol_template.md": {
+      "upstream_md5": "695a53c162a51458c04f5e898d3fa26c",
+      "patched_md5": "81bd569850aeda54861e6f3b533d19e6",
+      "patches": [
+        "M7",
+        "M8"
+      ]
+    },
+    "sr-screener/deep-research/templates/prisma_report_template.md": {
+      "upstream_md5": "1f9603edd33cbdfcb224d788675095e2",
+      "patched_md5": "e5529a87826e03f93ab75479805090c3",
+      "patches": [
+        "M6",
+        "M7",
+        "M8"
+      ]
+    },
+    "sr-screener/references/ag-agent-file-references.md": {
+      "upstream_md5": null,
+      "patched_md5": "57e695ebc40020cca543a8da33ddc788",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "sr-screener/references/ag-agent-team-4-agents.md": {
+      "upstream_md5": null,
+      "patched_md5": "bea60d80410fc55f52898c99e6e783e4",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "sr-screener/references/ag-examples.md": {
+      "upstream_md5": null,
+      "patched_md5": "bce10767da842ad0fadadce9cfcbee48",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "sr-screener/references/ag-handoff-protocol-sr-screener-academic-paper-deep-research.md": {
+      "upstream_md5": null,
+      "patched_md5": "5a171cf4c355bdb02a3c9e99e6b279f4",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "sr-screener/references/ag-integration-with-other-skills.md": {
+      "upstream_md5": null,
+      "patched_md5": "7cbdfa125f390ff5085084ca19f49716",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "sr-screener/references/ag-model-tiering.md": {
+      "upstream_md5": null,
+      "patched_md5": "7b4cff32f78111595e88844d5dd81103",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "sr-screener/references/ag-orchestration-workflow-7-phases.md": {
+      "upstream_md5": null,
+      "patched_md5": "53679b16cd01d9174eff33d762ad6215",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "sr-screener/references/ag-outputs.md": {
+      "upstream_md5": null,
+      "patched_md5": "62f539c1bd775af15738d05e2346afd1",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "sr-screener/references/ag-quality-control.md": {
+      "upstream_md5": null,
+      "patched_md5": "3502b620f5cdc13a471770cfea0eac32",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "sr-screener/references/ag-quality-standards.md": {
+      "upstream_md5": null,
+      "patched_md5": "297308188a2db7f3db1a6935fafa1de6",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "sr-screener/references/ag-reference-files.md": {
+      "upstream_md5": null,
+      "patched_md5": "7e4f89791a5e04792de6466254c60916",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "sr-screener/references/ag-running-the-scripts.md": {
+      "upstream_md5": null,
+      "patched_md5": "acabc3848b57195c86514c95e5230c98",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "sr-screener/references/ag-scripts.md": {
+      "upstream_md5": null,
+      "patched_md5": "66bc445fe96f86df0b7b0056ef148ec5",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "sr-screener/references/ag-templates.md": {
+      "upstream_md5": null,
+      "patched_md5": "af8ab26f139fa943f7cdedd1f2556c0a",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "sr-screener/references/ag-version-history.md": {
+      "upstream_md5": null,
+      "patched_md5": "8705bd566cbf275f8c717992527dcb4c",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "sr-screener/references/ag-version-info.md": {
+      "upstream_md5": null,
+      "patched_md5": "b9a66c6ea12ede2b0dbc539a0ab90651",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    }
+  }
+}

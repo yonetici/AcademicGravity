@@ -1,21 +1,57 @@
 # AcademicGravity
 
-Google Antigravity için akademik araştırma, makale yazımı, hakem simülasyonu, kayıt eleme ve uçtan uca proje yönetimi. Paket beş beceri ve 35 mod içerir. Türkçe istekleri destekler.
+**English** · [Türkçe](README.tr.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Italiano](README.it.md)
 
-## İlk kullanım
+**Five skills for academic research in Google Antigravity**
 
-İki dağıtımdan birini seçin. Aynı becerileri iki kez kurmayın.
+Start with a research question, a set of records or a draft. Choose one task or follow the manuscript through revision with checkpoints at each stage.
 
-- **Plugin** ZIP dosyasını açın. Üst klasörde `agy plugin validate --strict ./academic-research-skills` ve ardından `agy plugin install ./academic-research-skills` çalıştırın. Bu seçenek oturum duyurusunu ve yazma denetimini içerir.
-- **Antigravity** ZIP dosyasını açın. Proje kökünde `/paketin/tam/yolu/install.sh --workspace` çalıştırın. Tüm projeler için `--global` seçeneğini kullanın. [Kurulum ve kaldırma](antigravity/INSTALL.md)
+[**v1.2.0**](https://github.com/yonetici/AcademicGravity/releases/tag/v1.2.0) · [Verification](audit/release-v12.md) · [Examples](antigravity/EXAMPLES-PROMPTS.md) · [Changes](antigravity/CHANGELOG-port.md) · [Contribute](CONTRIBUTING.md)
 
-Yeni bir oturumda `/skills` listesini kontrol edin. İlk deneme için “Tezimin literatür bölümünü yazmadan önce hangi kaynaklara ihtiyaç duyduğunu sor” yazın. Yazım becerisi kaynakları sormalıdır. [Diğer örnekler](antigravity/EXAMPLES-PROMPTS.md)
+| Skill|When to use it |
+|---|---|
+| `deep-research` | Compare evidence, check claims and plan a systematic review. |
+| `sr-screener` | Screen records against eligibility criteria and document exclusions. |
+| `academic-paper` | Outline a paper, check citations or draft a response to reviewers. |
+| `academic-paper-reviewer` | Simulate peer review and check whether revisions address each concern. |
+| `academic-pipeline` | Coordinate research, writing, review and revision. |
 
-Gizli makaleleri paylaşmadan önce dergi politikasını ve veri işleme iznini doğrulayın. Simüle edilmiş roller bağımsız insan hakemlerin yerini tutmaz. Kancalar ayrıştırma hatasında işleme izin verebilir.
+## Install one package
 
-## Kaynaktan üretim
+Download and extract one ZIP. The plugin includes a session announcement and a write guard. For a single project, use the standalone skills instead. Run the plugin commands from the directory containing the extracted folder.
 
-Python 3.13, Git, Bash, zip ve unzip gerekir. Kaynak depo büyük, tekrarlı dağıtım klasörlerini derleme sırasında oluşturur. Alt modül belirli bir kaynak commit’ine sabitlenmiştir.
+### [Plugin · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.2.0/academic-research-skills-plugin-v1.2.0.zip)
+
+```bash
+agy plugin validate --strict ./academic-research-skills
+agy plugin install ./academic-research-skills
+```
+
+### [Standalone skills · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.2.0/academic-research-skills-antigravity-v1.2.0.zip)
+
+From your project root, replace the example path with the actual installer path. Use `--global` for all projects.
+
+```bash
+bash /path/to/academicgravity/install.sh --workspace
+```
+
+## Try it
+
+Open a new session and check `/skills`. Try this with a fictional topic.
+
+> Use academic-paper to plan a literature review chapter on how students take notes. Ask which sources I have before drafting.
+
+Expect a question about sources. If another skill activates, name the skill and mode explicitly.
+
+## What was tested
+
+The package passed 172 checks before and after extraction and strict CLI validation. The 58 static prompts cover 35 modes. Live model accuracy remains unmeasured.
+
+Check every citation. Simulated reviewers cannot replace independent human review. Obtain permission before sharing confidential manuscripts. The write guard can allow operations on parsing errors.
+
+## Build from source
+
+In a clone, use Python 3.13, Git, Bash, zip, unzip and the Antigravity CLI.
 
 ```bash
 git submodule update --init
@@ -24,10 +60,6 @@ python3.13 -m venv .venv313
 REQUIRE_AGY=1 tools/run_all_tests.sh
 ```
 
-CLI bulunmayan CI ortamında `tools/run_all_tests.sh` platform doğrulamasını atladığını bildirir. Sürüm adayında katı doğrulama zorunlu tutulur. İsteğe bağlı kaynak testleri için aynı ortama `pytest` ve `upstream/requirements-dev.txt` bağımlılıklarını kurup `--with-upstream-pytest` ekleyin.
+## License and attribution
 
-[Denetim sonuçları](audit/release-v12.md) · [Canlı kabul protokolü](tools/evals/RUNBOOK.md) · [Değişiklikler](antigravity/CHANGELOG-port.md)
-
-## Kaynak ve lisans
-
-Cheng-I Wu'nun [academic-research-skills](https://github.com/Imbad0202/academic-research-skills) projesinin değiştirilmiş Antigravity uyarlaması. [CC BY-NC 4.0](LICENSE) kapsamında atıf ve ticari olmayan kullanım koşulları geçerlidir. [Kaynak beyanı](NOTICE.md)
+Adapted from Cheng-I Wu’s [academic-research-skills](https://github.com/Imbad0202/academic-research-skills). Attribution required. Noncommercial use only. [CC BY-NC 4.0](LICENSE) · [NOTICE](NOTICE.md)

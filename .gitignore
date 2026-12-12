@@ -1,10 +1,11 @@
+# upstream reference clone (contributors fetch it themselves — see CONTRIBUTING.md)
+upstream/
+# build artifacts & archives (attached to GitHub Releases instead)
+plugin-build/
+*.zip
+# python
 __pycache__/
 *.pyc
-.DS_Store
 .venv*/
-*.zip
-/plugin-build/
-/antigravity/manifest*.json
-/antigravity/academic-*/
-/antigravity/deep-research/
-/antigravity/sr-screener/
+# os
+.DS_Store
