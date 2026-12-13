@@ -10,7 +10,7 @@
 > **CC-BY-NC-4.0** license with attribution preserved.
 >
 > Upstream author: Cheng-I Wu. Distributed under CC-BY-NC-4.0 with attribution.
-> **Port v1.2.0 (patched variant)** — distribution with slimmed entry files.
+> **Port v1.3.0 (patched variant)** — distribution with slimmed entry files.
 > Change list: `CHANGELOG-port.md` · deviations from upstream: `PORT_PATCHES.md`.
 
 ---

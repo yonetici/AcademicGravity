@@ -1,6 +1,6 @@
 {
   "variant": "patched",
-  "port_version": "1.2.0",
+  "port_version": "1.3.0",
   "upstream_version": "3.24.5",
   "note": "files here intentionally differ from upstream; validator checks patched_md5",
   "patches": {
@@ -133,7 +133,7 @@
     },
     "academic-paper-reviewer/SKILL.md": {
       "upstream_md5": "25b18468c70b6fe20cb2c1593a454d64",
-      "patched_md5": "62d6c2439233c2f86215e0f66e5d7998",
+      "patched_md5": "68840133f6399ed87c2328369bfcaccd",
       "patches": [
         "AG12",
         "PD5",
@@ -157,8 +157,8 @@
       ]
     },
     "academic-paper/SKILL.md": {
-      "upstream_md5": "d5dab879178ae79226199925ba38ec2a",
-      "patched_md5": "5b6436df51c06df901a27e50ac9b9f76",
+      "upstream_md5": "beb319c28075a07e07f252b7472f93ea",
+      "patched_md5": "d908cccff27105dce40b6494d343f53e",
       "patches": [
         "AG12",
         "PD1",
@@ -176,8 +176,8 @@
       "new_file": true
     },
     "academic-paper/references/mode_selection_guide.md": {
-      "upstream_md5": "73aff6f21c965567cc5046e7ca0ff57c",
-      "patched_md5": "e00f52298cfee2ddacc4cb4bbd7a0416",
+      "upstream_md5": "32b82d240b6f7f971910b457fb32759c",
+      "patched_md5": "99a49ac7ad21be53373de4bdbbdbcd0d",
       "patches": [
         "PD4"
       ]
@@ -199,7 +199,7 @@
     },
     "academic-pipeline/SKILL.md": {
       "upstream_md5": "24b6779101987a2fe1d18baecef571a7",
-      "patched_md5": "fc4ddfdb4163f5b57036a4224677c1d9",
+      "patched_md5": "d6c71c69a0b0c36231526da3a8c8ab86",
       "patches": [
         "AG12",
         "PD7"
@@ -223,7 +223,7 @@
     },
     "deep-research/SKILL.md": {
       "upstream_md5": "8e6d386e58e3b7a45e841d69170cd277",
-      "patched_md5": "b4d928274a8de886aec15481a5993a36",
+      "patched_md5": "094184e035575a6a2146dde0cfac2cc1",
       "patches": [
         "AG12",
         "PD3",
@@ -1122,7 +1122,7 @@
     },
     "sr-screener/SKILL.md": {
       "upstream_md5": "68c802abdcc346172760a7319f0a15d1",
-      "patched_md5": "d4d2a9efad1962913590ea722c8c0442",
+      "patched_md5": "419abbc5da220e6602c12337a0fa5f59",
       "patches": [
         "AG12"
       ]

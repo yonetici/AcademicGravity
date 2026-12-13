@@ -177,7 +177,7 @@ User Input →
 - No existing citation list (→ full mode)
 - Need to modify paper content (→ revision mode)
 
-**Expected Output**: Citation error report + automatic correction suggestions
+**Expected Output**: Citation error report whose Summary starts with a Style row (the named or confirmed style, or `numbered, venue style unconfirmed: which style does the venue use?` when a numbered list's venue style is unconfirmed) + automatic correction suggestions
 **Expected Duration**: Short
 **Agents Used**: citation_compliance used standalone
 
@@ -415,6 +415,15 @@ corrected version and produce it only when the user asks. In this mode the
 agent's Auto-correct principle covers the reference list and the listed
 replacements. The agent produces a Corrected Draft at initial Phase 5a and at
 the pre-Phase 7 re-check in `full` mode (#1062, #1068, #1071). For Chicago 17th, MLA 9th, IEEE, and Vancouver, the agent's Other Citation Styles: Report Only rule replaces the citation-check deliverable: the report lists findings only, with no Corrected Reference List or replacement citations. A corrected version of the user's text still comes only when the user asks, and it begins with a note that a correction for another style may be wrong (#1093).
+
+The report's Summary starts with a Style row. When a style is named or
+confirmed, the row names that style (for example APA 7th or IEEE). When no
+citation format is specified and the citations are numbered `[N]` and the
+reference list is not in order of first appearance, the row reads
+`numbered, venue style unconfirmed: which style does the venue use?`,
+and the report says which checks were not run because the style is unconfirmed,
+for example layout, ordering, or name form. When the format cannot otherwise
+be determined, the row reads `unconfirmed: which citation style should be checked?`.
 
 <!-- Provenance: relocated byte-for-byte from academic-paper/SKILL.md § Rebuttal-Audit Mode — the "What it produces" output list (progressive-disclosure cut list, audit/2-prompt-auditor.md §1.3; Antigravity port v1.1.0, upstream v3.24.5). -->
 <!-- The SKILL.md body keeps the input gate, the integrity-boundary IRON RULE, and the re-review boundary; the relocated output list follows. -->

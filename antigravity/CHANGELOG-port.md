@@ -3,6 +3,17 @@
 Format: Keep-a-Changelog; port versions follow [SemVer]. Upstream mapping in every entry.
 Source: https://github.com/Imbad0202/academic-research-skills (CC-BY-NC-4.0, © Cheng-I Wu)
 
+## [1.3.0] — 2026-12-13 · upstream 8eb8669 + integrated PRs (integration branch `integration-1.3.0` @ `fb49022cfb37`)
+
+Integrated 4 of the 8 targeted upstream PRs (triage record: `audit/upstream-pr-triage.md`):
+
+- #1160 — a publisher-confirmed work whose DOI resolves elsewhere now ends in PLAUSIBLE (source-verification agent keeps both records and the Tier 0 `DOI_MISMATCH` flag).
+- #1242 — Tier 2 checks every mandatory reference (Tier 0 referrals, tier_3/tier_4, flagged) before random sampling; coverage counts distinct checked references.
+- #1020 — three socratic-mentor rules scoped to goal-oriented mode; exploratory mode gets its own non-prohibited stagnation message.
+- #1240 — a numbered `[N]` reference list that is not in first-appearance order is no longer auto-detected as IEEE; the agent asks which style to check and runs only style-independent checks meanwhile.
+
+Applied in a second pass with union-resolved upstream metadata files: #1004, #1205, #1236. Deferred: #1241 only (report-template region overlaps the applied #1240). Dismissed (port-level triage): #1264, #1262 (test-only), #1225 (SETUP docs), #1096, #1081.
+
 ## [1.2.0] — 2026-12-13 · upstream 8eb8669
 
 - Added 24,000-byte and 5,000-word limits to the five entry files. Details in the respective skill's references directory.

@@ -13,10 +13,10 @@ description: >-
   annotated bibliographies (deep-research) or simulated peer review (academic-paper-reviewer).
 metadata:
   port: antigravity
-  port_version: 1.2.0
+  port_version: 1.3.0
   port_variant: patched
   port_source: https://github.com/Imbad0202/academic-research-skills
-  port_source_commit: 8eb86695f62632743b369bca8857c5b69bf86ace
+  port_source_commit: fb49022cfb37f25466f05fb0ad4f04c7d52c2481
   version: "3.3.1"
   last_updated: "2026-08-15"
   status: active
@@ -28,9 +28,9 @@ license: CC-BY-NC-4.0
 
 # Academic Paper — Academic Paper Writing Agent Team
 
-> **Antigravity build (port v1.2.0, patched variant; upstream v3.24.5).**
+> **Antigravity build (port v1.3.0, patched variant; upstream v3.24.5).**
 > Self-contained Antigravity port of the upstream Claude Code plugin [academic-research-skills]
-> (commit `8eb86695f626`), CC-BY-NC-4.0 — upstream author: Cheng-I Wu. All resource paths
+> (commit `fb49022cfb37`), CC-BY-NC-4.0 — upstream author: Cheng-I Wu. All resource paths
 > (`agents/`, `references/`, `scripts/`, `shared/`, `examples/`, `templates/`) resolve **relative
 > to this skill's own folder**; the required files are bundled inside it. The authoritative mode &
 > trigger list is `MODE_REGISTRY.md` in this same folder. Upstream Claude Code surfaces (`/ars-*`
@@ -41,7 +41,7 @@ license: CC-BY-NC-4.0
 > **All modes, including direct and resume.** Before reading confidential submissions verify journal/editor permission for AI review, conflicts and approved processing. If uncertain, stop and offer a generic checklist. Minimize personal data in files, metadata, logs and searches. Pseudonymous data remains personal. Check applicable GDPR/KVKK grounds, sensitive data and transfer safeguards. No external sharing, cross-model review, calibration or delegation without authorization and approved tools. This overrides defaults below. Label simulated reviews and roles. Humans retain authorship and responsibility. Disclose actual AI use per venue. Never invent approvals, independent reviewers, tool runs or sources.
 > **Execution:** Use native skill names and plain questions. After routing, read the workflow, invocation contract, applicable checkpoints and mode instructions indexed below before acting. Read other sections when needed. Paths inside them are skill-root relative. Stop if a required protocol is unavailable. Never claim a skipped check passed.
 
-> Patched relative to upstream — see distribution changelog (port v1.2.0).
+> Patched relative to upstream — see distribution changelog (port v1.3.0).
 
 A general-purpose academic paper writing tool — 12-agent pipeline covering all disciplines, with higher education domain as the default reference.
 

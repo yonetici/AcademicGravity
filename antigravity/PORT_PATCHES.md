@@ -3,7 +3,7 @@
 *PORT_PATCHES.md — every point where the patched variant deliberately deviates from upstream.*
 *Machine-readable counterpart: `manifest.patches.json` (the validator verifies parity through it).*
 
-Upstream reference: v3.24.5, commit `8eb8669` · Port: **v1.2.0 (patched)** · License: CC-BY-NC-4.0 (© Cheng-I Wu)
+Upstream reference: v3.24.5, commit `8eb8669` + integration branch `integration-1.3.0` @ `fb49022cfb37` (PR merges below) · Port: **v1.3.0 (patched)** · License: CC-BY-NC-4.0 (© Cheng-I Wu)
 
 ## A. Methodology corrections (literature-backed; team methodology-reviewer findings M1–M3, M5)
 
@@ -58,3 +58,31 @@ Scripts put into port-mode: `check_review_form_note_sync.py` (5 copies). Because
 ## AG12 and M6–M8
 
 The execution and confidentiality rules in the entry files take precedence over older assumptions. M8 updates the M2 model-selection recommendation. Details are recorded in manifest.patches.json.
+
+## F. Upstream PR integrations (port v1.3.0)
+
+Selected upstream PRs merged onto base `8eb8669` via branch `integration-1.3.0` (merge commits in `upstream/`); full triage of all 13 open PRs in `audit/upstream-pr-triage.md`. These are upstream content integrations, not port-authored patches: the validator keeps verifying them against the recorded upstream md5 via the normal byte-parity path.
+
+### F.1 Applied
+
+| PR | Title | File sets | Why it fits the port |
+|---|---|---|---|
+| #1160 | fix(deep-research): a publisher-confirmed work whose DOI resolves elsewhere ends in PLAUSIBLE (#1159) | `deep-research/agents/source_verification_agent.md`; `scripts/_ci_pytest_manifest.toml`; `scripts/test_source_verification_outcomes.py` (new, port-ships); `CHANGELOG.md` | Closes a source-verification correctness gap in the deep-research skill the port ships; new sync test ships with the package as an upstream file. |
+| #1242 | fix(deep-research): Tier 2 checks every mandatory reference before sampling (#1149) | `deep-research/agents/source_verification_agent.md`; `deep-research/references/cross_agent_quality_definitions.md`; `deep-research/references/semantic_scholar_api_protocol.md`; `scripts/_ci_pytest_manifest.toml`; `scripts/test_tier2_sampling_prompt_sync.py` (new, port-ships); `CHANGELOG.md` | Fixes a sampling loophole (mandatory Tier 0 referrals could be skipped by the 50% sample); reference + protocol docs stay in closure sync. |
+| #1020 | fix(socratic): scope three unscoped rules to goal-oriented mode (#991) | `deep-research/agents/socratic_mentor_agent.md`; `evals/heldout/within_session_ideation_diversity/nonproduction_variant.json`; `CHANGELOG.md` | Removes mode-contradiction in the socratic mentor prompt (exploratory mode no longer auto-advances/auto-ends against its own rules). |
+| #1240 | fix(citation): don't treat out-of-order numbered [N] lists as IEEE | `academic-paper/SKILL.md`; `academic-paper/agents/citation_compliance_agent.md`; `academic-paper/references/citation_format_switcher.md`; `academic-paper/references/mode_selection_guide.md`; `plugin-evals-citation-check/09-numeric-authorsorted-unnamed/` (8 files); `plugin-evals-citation-check/README.md`; `scripts/_ci_pytest_manifest.toml`; `scripts/test_check_command_skill_dispatch.py`; `tests/test_citation_numbered_style_1239.py` (new, port-ships); `CHANGELOG.md` | Stops the citation gate from auditing author-sorted numbered styles against IEEE rules; numbered-style-unconfirmed path asks the user instead. |
+
+Merge commits: #1160 → `6bf45b18`, #1242 → `7319a721`, #1020 → `21132969`, #1240 → `8d93ea19`, #1004 → `761b4dd6`, #1205 → `dc07da8b`, #1236 → `fb49022c` (each `--no-ff`; #1004/#1205/#1236 union-resolved on upstream metadata files).
+
+### F.2 Deferred (merge conflicts against the applied set — recorded, not applied)
+
+| PR | Title | Blocking conflicts | Notes |
+|---|---|---|---|
+
+
+| #1241 | fix(citation): count claim-source findings in their own Attribution Errors section, not as format errors | `CHANGELOG.md`; `academic-paper/agents/citation_compliance_agent.md`; `plugin-evals-citation-check/README.md`; `scripts/_ci_pytest_manifest.toml`; `scripts/test_check_command_skill_dispatch.py` | Same report-template region as the applied #1240; needs a deliberate combined resolution, not an auto-merge. |
+
+
+### F.3 Dismissed (port-level triage; see audit/upstream-pr-triage.md for reasons)
+
+#1264, #1262 — test-only (the port ships no test suite). #1225 — SETUP docs out of runtime scope. #1096 — on-hold upstream and conflicts with the applied citation set (#1240). #1081 — draft Antigravity wrapper docs superseded by this port.
