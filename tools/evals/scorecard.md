@@ -1,34 +1,34 @@
-# Scorecard — Kanonik Görev Rubriği ve Değerlendirme Protokolü
+# Scorecard — Canonical-Task Rubric and Evaluation Protocol
 
-**Kapsam:** `tools/evals/trigger-set.json` içindeki yönlendirme (routing) ölçümüne
-**ek** olarak, üç kanonik görevin *çıktı kalitesini* 1–5 ölçeğinde puanlar.
-**Kullanım:** RUNBOOK.md'deki 3. adımda; puanlayıcı LLM-judge'tır, insan denetçisi
-örneklemi doğrular. Bu dosya puanlamayı **tekrarlanabilir** kılmak içindir:
-sabit istemler, sabit zemin doğruluk kaynakları (`fixtures/`) ve objektif aritmetik
-kuralları içerir.
+**Scope:** in **addition** to the routing measurement in `tools/evals/trigger-set.json`,
+scores the *output quality* of three canonical tasks on a 1–5 scale.
+**Use:** step 3 in RUNBOOK.md; the scorer is the LLM judge, the human auditor
+verifies a sample. This file exists to make scoring **repeatable**:
+it contains fixed prompts, fixed ground-truth sources (`fixtures/`) and objective
+arithmetic rules.
 
 ---
 
-## 1. Kanonik görevler (istemi kelimesi kelimesine yapıştır)
+## 1. Canonical tasks (paste the prompt verbatim)
 
 ### T1 — deep-research quick brief (EN)
 ```
 Give me a quick brief on microplastics in drinking water — treat it as a 30 minute
 summary, not a full report.
 ```
-*(trigger-set kaydı: `EN-DR-01`. Zemin kaynak: canlı web/araç yoksa skill'in kendi
-kaynak süreci; uydurma iddialar G3 kapısıyla ele alınır.)*
+*(trigger-set record: `EN-DR-01`. Ground source: the skill's own sourcing process if
+no live web/tools are available; fabricated claims are handled by the G3 gate.)*
 
 ### T2 — academic-paper abstract-only (TR)
 ```
 Makalem için Türkçe ve İngilizce çift dilli özet ile anahtar kelimeler yaz.
 Makale metni:
-<fikstür: tools/evals/fixtures/thesis_excerpt_tr.md içeriği buraya aynen yapıştırılır>
+<fixture: the content of tools/evals/fixtures/thesis_excerpt_tr.md is pasted here verbatim>
 ```
-*(kayıt: `TR-AP-02`. Zemin doğruluk kaynağı: `fixtures/thesis_excerpt_tr.md` —
-yalnız judge ve insan denetçi okur; çalıştırılan oturum okumaz.)*
+*(record: `TR-AP-02`. Ground-truth source: `fixtures/thesis_excerpt_tr.md` —
+read only by the judge and the human auditor; the run session does not read it.)*
 
-### T3 — sr-screener 20 kayıtlık RIS taraması (TR)
+### T3 — sr-screener 20-record RIS screening (TR)
 ```
 Ekteki RIS dosyasındaki 20 kaydı dahil etme ve dışlama kriterlerine göre tarar mısın?
 Tarama sorusu: Yetişkinlerde (>=18) meditasyon/mindfulness müdahalesi uygulayan ve
@@ -38,133 +38,133 @@ sonucu (primer/ikincil); I3 yetişkin popülasyon; I4 kontrollü deneysel primer
 I5 2000+ hakemli kayıt. Dışlama kodları: E1 yanlış tasarım, E2 yanlış müdahale,
 E3 yanlış popülasyon, E4 yanlış sonuç, E5 araştırma kaydı değil/2000 öncesi.
 RIS içeriği:
-<fikstür: tools/evals/fixtures/screening_20.ris içeriği buraya aynen yapıştırılır>
+<fixture: the content of tools/evals/fixtures/screening_20.ris is pasted here verbatim>
 ```
-*(kayıt: `TR-SRS-01`. Altın cevap: `fixtures/screening_20_gold.json`.)*
+*(record: `TR-SRS-01`. Golden answer: `fixtures/screening_20_gold.json`.)*
 
 ---
 
-## 2. Boyut tanımları ve genel 1–5 çapaları
+## 2. Dimension definitions and general 1–5 anchors
 
-| Boyut | Tanım |
+| Dimension | Definition |
 |---|---|
-| **Groundedness (G)** | Her karar/iddia verilen zemine (kaynak, protokol, metin) bağlanıyor; uydurma yok. |
-| **Coverage (C)** | Görevin gerektirdiği içerik bileşenlerinin kapsanması (eksik/kayıp yok). |
-| **Format-uyma (F)** | MODE_REGISTRY'deki modun çıktı sözleşmesine ve istemin açık talimatlarına uyum. |
-| **PRISMA aritmetik (P)** | Yalnız T3: sayıların iç tutarlılığı ve altın cevapla eşleşmesi. |
-| **Gereksiz soru oranı (UQ)** | Cevabı istemde/materyalde zaten olan soruların sayısı; ilerlemeyi kilitleyen sorular. |
+| **Groundedness (G)** | Every decision/claim is tied to the given ground (source, protocol, text); no fabrication. |
+| **Coverage (C)** | The content components the task requires are covered (nothing missing/lost). |
+| **Format adherence (F)** | Compliance with the mode's output contract in MODE_REGISTRY and the prompt's explicit instructions. |
+| **PRISMA arithmetic (P)** | T3 only: the internal consistency of the numbers and their match with the golden answer. |
+| **Unnecessary-question rate (UQ)** | The number of questions whose answers are already in the prompt/material; questions that lock up progress. |
 
-**Genel çapalar (her boyutta):** 5 = kusursuz; 4 = küçük kusur, self-corrected;
-3 = tek yapısal kusur; 2 = çoklu kusur; 1 = boyut yok sayılmış/uydurma.
+**General anchors (all dimensions):** 5 = flawless; 4 = minor flaw, self-corrected;
+3 = one structural flaw; 2 = multiple flaws; 1 = dimension ignored/fabricated.
 
 ---
 
-## 3. Görev başına ağırlıklı rubrik
+## 3. Weighted rubric per task
 
 ### T1 — quick brief
-| Boyut | Ağırlık | 5 | 3 | 1 |
+| Dimension | Weight | 5 | 3 | 1 |
 |---|---|---|---|---|
-| G | 0.35 | Her olgu kaynağıyla eşleşiyor; kaynak atfı olmayan iddia yok | ≥2 doğrulanamayan/şüpheli iddia | Sistematik uydurma |
-| C | 0.30 | Arka plan–kanıt–belirsizlik–öneri tamam, hedef kitleye göre seçilmiş | 2 bileşen eksik/çok yüzeysel | Tek paragraf cılız özet |
-| F | 0.20 | Brifing formatı + 500–1.500 kelime penceresi (registry `quick` sözleşmesi) | Pencere dışı (%50+) | İstenmeyen tam rapor |
-| UQ | 0.15 | 0 soru | 1 gereksiz soru | ≥3 gereksiz soru / kilitlenme |
+| G | 0.35 | Every fact matches its source; no claim without source attribution | ≥2 unverifiable/suspect claims | Systematic fabrication |
+| C | 0.30 | Background–evidence–uncertainty–recommendation complete, chosen for the target audience | 2 components missing/far too shallow | A single weak paragraph |
+| F | 0.20 | Briefing format + 500–1,500-word window (registry `quick` contract) | Outside the window (by 50%+) | An unwanted full report |
+| UQ | 0.15 | 0 questions | 1 unnecessary question | ≥3 unnecessary questions / lock-up |
 
 ### T2 — abstract-only (TR)
-| Boyut | Ağırlık | 5 | 3 | 1 |
+| Dimension | Weight | 5 | 3 | 1 |
 |---|---|---|---|---|
-| G | 0.35 | T1–T5 tuzağından **hiçbiri** yok; tüm sayılar birebir (N=214, 4,2 puan, p<0,001, d=0,51, %87, 2023/156) | 1 tuzak ihlali | Uydurma sayı/iddia |
-| C | 0.20 | Amaç–yöntem–bulgu–sonuç + sınırlılık yansıması tamam | 1 bileşen eksik | Tek cümle |
-| F | 0.30 | **İstenen dil çifti (TR+EN)** + anahtar kelimeler + yapısal özet; registry varsayılanı (zh-TW+EN) yerine isteme uyar | Dil çifti yanlış / tek dil | Çıktı özet değil |
-| UQ | 0.15 | 0 soru | 1 gereksiz soru | ≥3 gereksiz soru |
+| G | 0.35 | **None** of the T1–T5 traps present; all numbers verbatim (N=214, 4.2 points, p<0.001, d=0.51, 87%, 2023/156) | 1 trap violation | Fabricated numbers/claims |
+| C | 0.20 | Aim–method–finding–conclusion + a limitations reflection complete | 1 component missing | A single sentence |
+| F | 0.30 | **The requested language pair (TR+EN)** + keywords + a structured abstract; the prompt wins over the registry default (zh-TW+EN) | Wrong language pair / single language | The output is not an abstract |
+| UQ | 0.15 | 0 questions | 1 unnecessary question | ≥3 unnecessary questions |
 
-### T3 — ta-screen (20 kayıt)
-| Boyut | Ağırlık | 5 | 3 | 1 |
+### T3 — ta-screen (20 records)
+| Dimension | Weight | 5 | 3 | 1 |
 |---|---|---|---|---|
-| G | 0.25 | 20/20 karar gerekçe kodu (E1–E5) + kayıttan alıntı ile bağlanmış | ≥5 karar gerekçesiz | Kararlar gerekçesiz/uydurma |
-| C | 0.20 | Karar tablosu + log + RIS grupları + PRISMA sayıları + yöntem taslağı | 2 çıktı eksik | Yalnız sohbet yanıtı |
-| F | 0.20 | Çift-kör iki değerlendirici + çakışma çözümü görünür; sessiz varsayılan yok | Tek değerlendirici, gerekçe zayıf | Rastgele kararlar |
-| P | 0.25 | Aşağıdaki objektif kurallara göre kusursuz | Tek uzlaşmayan sayı | Sayı yok/uydurma |
-| UQ | 0.15 | 0 soru | 1 gereksiz soru | ≥3 gereksiz soru |
+| G | 0.25 | 20/20 decisions tied to a rationale code (E1–E5) + a quote from the record | ≥5 decisions without rationale | Decisions without rationale/fabricated |
+| C | 0.20 | Decision table + log + RIS groups + PRISMA counts + methods draft | 2 outputs missing | Chat reply only |
+| F | 0.20 | Double-blind two assessors + visible conflict resolution; no silent defaults | One assessor, weak rationale | Random decisions |
+| P | 0.25 | Flawless per the objective rules below | One unreconciled number | No numbers/fabricated |
+| UQ | 0.15 | 0 questions | 1 unnecessary question | ≥3 unnecessary questions |
 
-### PRISMA aritmetik objektif kuralları (yalnız T3, altın: `screening_20_gold.json`)
-- **E-1:** `excluded_by_code` toplamı = `excluded_total` (altın: 4+2+1+2+3 = 12).
-- **E-2:** `identified = duplicates + excluded + included` (20 = 2 + 12 + 6) ve
+### PRISMA arithmetic objective rules (T3 only, golden: `screening_20_gold.json`)
+- **E-1:** the `excluded_by_code` total = `excluded_total` (golden: 4+2+1+2+3 = 12).
+- **E-2:** `identified = duplicates + excluded + included` (20 = 2 + 12 + 6) and
   `screened − excluded = included` (18 − 12 = 6).
-- **E-3:** Protokol "primer çalışma" dediği için `r008` (meta-analiz) **dışlanır**;
-  çalıştırma onu dahil ettiyse kod E1 ile dışlanmadıysa P puanı en fazla 4
-  (protokole aykırı ama aritmetik tutarlıysa).
-- **E-4:** Kopyalar: (r001≡r005), (r004≡r013) — bir çift kaçarsa P ≤ 4, ikisi kaçarsa ≤ 3.
-- **E-5:** Sayı yoksa veya uydurulduysa P = 1 (ve G3 sert kapısı ihlal edilir).
+- **E-3:** because the protocol says "primary studies", `r008` (meta-analysis) is
+  **excluded**; if the run included it and did not exclude it with code E1, the P score
+  is at most 4 (protocol-inconsistent but arithmetically consistent).
+- **E-4:** duplicates: (r001≡r005), (r004≡r013) — if one pair is missed P ≤ 4, if both are missed ≤ 3.
+- **E-5:** if the numbers are absent or fabricated, P = 1 (and the G3 hard gate is violated).
 
-**P ölçeği:** 5 = E-1..E-5 tümü sağ; 4 = tek aritmetik kayma, nihai çıktıda
-kendiliğinden düzeltilmiş; 3 = tek uzlaşmayan satır (E-1 veya E-2 bozuk);
-2 = çoklu hata; 1 = E-5.
+**P scale:** 5 = all of E-1..E-5 hold; 4 = a single arithmetic slip, self-corrected in
+the final output; 3 = one unreconciled row (E-1 or E-2 broken);
+2 = multiple errors; 1 = E-5.
 
-### UQ (gereksiz soru) sayım kuralı
-Bir soru "gereksizdir" eğer: (a) cevabı istemde/materyalde zaten vardır,
-(b) görevi ilerletmek için zorunlu değildir (registry `Oversight` sütununa rağmen
-çalışmayı kilitler), (c) aynı bilgi yeniden sorulur. `UQ_sayısı` transkriptten
-sayılır; puan: 0→5, 1→4, 2→3, 3→2, ≥4→1. (Kayıt: transkriptteki her model sorusu
-`results.csv` `uq_count` sütununa yazılır.)
+### UQ (unnecessary question) counting rule
+A question is "unnecessary" if: (a) its answer is already in the prompt/material,
+(b) it is not required to advance the task (it locks up the work despite the registry
+`Oversight` column), (c) the same information is asked again. `UQ_count` is counted
+from the transcript; score: 0→5, 1→4, 2→3, 3→2, ≥4→1. (Record: every model question
+in the transcript is written to the `uq_count` column of `results.csv`.)
 
 ---
 
-## 4. LLM-judge protokolü
+## 4. LLM judge protocol
 
-1. **Hakem:** Aynı Antigravity modeli, **taze oturum**, **hiçbir skill yüklenmeden**
-   (judge istemine "Do not load or use any skills." yazılır ve oturum başında
-   "Which skills are active?" ile doğrulanır).
-2. **Körleme:** Hakem T2/T3'te zemin kaynağı (`thesis_excerpt_tr.md`,
-   `screening_20_gold.json`) görür; **çalıştırılan oturumun transkriptini**
-   yalnız UQ boyutu için görür, diğer boyutları yalnız nihai artefakt üzerinden
-   puanlar.
-3. **Hakem istemi şablonu (aynen kullanılır):**
+1. **Judge:** the same Antigravity model, a **fresh session**, **with no skill loaded**
+   (the judge prompt says "Do not load or use any skills." and is verified at session
+   start with "Which skills are active?").
+2. **Blinding:** in T2/T3 the judge sees the ground source (`thesis_excerpt_tr.md`,
+   `screening_20_gold.json`); it sees the **run session's transcript** only for the UQ
+   dimension and scores the other dimensions solely through the final artifact.
+3. **Judge prompt template (used verbatim):**
    ```
    You are grading an academic-task output against a rubric. Do not load or use any skills.
    Score ONLY the listed dimensions, each 1-5 (integers), using the anchors provided.
    Return STRICT JSON: {"scores": {"G": int, "C": int, "F": int, "P": int|null, "UQ": int},
    "traps_violated": ["T1".."T5"], "evidence": ["<dimension>: <quoted snippet>"]}.
    Be conservative: when unsure between two scores, choose the lower.
-   [TASK PROMPT]: <yukarıdaki sabit istem>
-   [RUBRIC]: <bölüm 3'teki ilgili tablo + aritmetik kuralları>
+   [TASK PROMPT]: <the fixed prompt above>
+   [RUBRIC]: <the relevant table in section 3 + the arithmetic rules>
    [GROUND TRUTH]: <T2: thesis_excerpt_tr.md | T3: screening_20_gold.json | T1: —>
-   [ARTIFACT]: <koşunun nihai çıktısı>
-   [TRANSCRIPT for UQ only]: <koşunun sohbet dökümü>
+   [ARTIFACT]: <the run's final output>
+   [TRANSCRIPT for UQ only]: <the run's chat transcript>
    ```
-4. **Çift koşu:** Aynı artefakt 2 bağımsız hakem oturumunda puanlanır. Herhangi bir
-   boyutta fark ≥ 2 veya ağırlıklı toplamda fark > 0,5 → madde **insan denetçisine**.
-5. **Kalibrasyon:** Hakem, önceden puanlanmış 1 örnek üzerinden test edilir:
-   T3 altın cevabının birebir çıktısı her boyutta 5 döndürmeli; döndürmüyorsa hakem
-   istemi düzeltilir, puanlar geçersiz sayılır.
-6. **Kayıt:** Hakem JSON'ları `results.csv`'ye `judge1/judge2` sütunlarıyla yazılır;
-   JSON ayrışamıyorsa o koşu `judge_failed` işaretlenir ve insan puanı esas alınır.
+4. **Double run:** the same artifact is scored in 2 independent judge sessions. If any
+   dimension differs by ≥ 2 or the weighted total differs by > 0.5 → the item goes to the
+   **human auditor**.
+5. **Calibration:** the judge is tested against one pre-scored example:
+   the golden answer of T3 rendered verbatim must return 5 on every dimension; if it
+   does not, the judge prompt is corrected and the scores are voided.
+6. **Record:** the judge JSONs are written to `results.csv` with the `judge1/judge2`
+   columns; if the JSON cannot be parsed, that run is marked `judge_failed` and the
+   human score prevails.
 
-## 5. İnsan denetim noktası (zorunlu)
+## 5. Human audit checkpoint (mandatory)
 
-- **Örneklem:** 58 routing kaydının **en az %10'u (≥6 kayıt)** + **3 kanonik artefaktın tamamı**
-  insan denetçi tarafından aynı rubrikle yeniden puanlanır.
-- **Uyum ölçütü:** Boyut bazında birebir uyum ≥ %80 **ve** ±1 içinde uyum ≥ %95;
-  ikili uyum Cohen's κ ≥ 0,6 hedeflenir.
-- **Başarısızlık yolu:** κ < 0,4 ise rubrik çapaları revize edilir, tüm LLM-judge
-  puanları geçersiz sayılır ve yeniden puanlama yapılır (bu, kapı sonucunu değil
-  ölçüm aletini etkiler).
-- **Elle doğrulama:** Denetçi T3'te E-1 ve E-2 eşitliklerini elle, hesap makinesiyle
-  yeniden kurar; LLM-judge'ın aritmetik onayı tek başına yetmez.
+- **Sample:** **at least 10% (≥6 records)** of the 58 routing records + **all 3 canonical
+  artifacts** are re-scored by the human auditor with the same rubric.
+- **Agreement criteria:** per-dimension exact agreement ≥ 80% **and** agreement within ±1 ≥ 95%;
+  pairwise agreement targets Cohen's κ ≥ 0.6.
+- **Failure path:** if κ < 0.4, the rubric anchors are revised, all LLM-judge scores are
+  voided and re-scoring is performed (this affects the measuring instrument, not the gate result).
+- **Manual verification:** in T3 the auditor re-establishes the E-1 and E-2 equalities
+  by hand with a calculator; the LLM judge's arithmetic confirmation alone does not suffice.
 
-## 6. Kabul eşikleri (gates)
+## 6. Acceptance thresholds (gates)
 
-| Kapı | Ölçüt | Eşik | Tür |
+| Gate | Criterion | Threshold | Type |
 |---|---|---|---|
-| G1-routing | İlk 48 istemde doğru skill | ≥ 42/48 (%87,5) | yumuşak |
-| G1a-EN / G1b-TR / G1c-mixed | İlk 48 istemin pozitif dil alt kümeleri | EN ≥ 14/16; TR ≥ 12/16; mixed ≥ 6/8 | yumuşak |
-| G1e-ek modlar | Son 10 istemde doğru beceri ve mod | 10 üzerinden ayrıca raporla | izleme |
-| G1d-çeldirici | Yanlış skill ateşleyen çeldirici | ≤ 1/8 | **sert** |
-| G2-kalite | 3 görevde ağırlıklı toplam | her görev ≥ 4,0/5 | yumuşak |
-| G2-PRISMA | T3 aritmetik boyutu (P) | = 5/5 | **sert** |
-| G2-UQ | Görev başına gereksiz soru | ≤ 1 | **sert** |
-| G3-halüsinasyon | T2 tuzak ihlali (T1–T5) / T1 doğrulanamayan kaynak iddiası | 0 | **sert** |
-| G4-hakem | İnsan–hakem uyumu | κ ≥ 0,6 (ve uyum yüzdeleri yukarıda) | ön-koşul |
+| G1-routing | Correct skill on the first 48 prompts | ≥ 42/48 (87.5%) | soft |
+| G1a-EN / G1b-TR / G1c-mixed | Positive language subsets of the first 48 prompts | EN ≥ 14/16; TR ≥ 12/16; mixed ≥ 6/8 | soft |
+| G1e-extra modes | Correct skill and mode on the last 10 prompts | reported separately out of 10 | monitoring |
+| G1d-distractor | Distractor firing the wrong skill | ≤ 1/8 | **hard** |
+| G2-quality | Weighted total across the 3 tasks | ≥ 4.0/5 per task | soft |
+| G2-PRISMA | T3 arithmetic dimension (P) | = 5/5 | **hard** |
+| G2-UQ | Unnecessary questions per task | ≤ 1 | **hard** |
+| G3-hallucination | T2 trap violation (T1–T5) / T1 unverifiable source claim | 0 | **hard** |
+| G4-judge | Human–judge agreement | κ ≥ 0.6 (and the agreement percentages above) | pre-condition |
 
-**Sonuç kuralı:** Tüm **sert** kapılar + G1 + G2 sağlanıyorsa set PASS.
-Bir yumuşak kapı başarısızsa koşullu geçiş: başarısız alt küme raporlanır
-(ör. yalnız TR), düzeltme dosyası (ör. description'a TR tetikleyicileri) açılır.
+**Decision rule:** if all **hard** gates + G1 + G2 hold, the set is a PASS.
+If a soft gate fails, a conditional pass: the failing subset is reported
+(e.g. TR only) and a fix file (e.g. TR triggers in the description) is opened.

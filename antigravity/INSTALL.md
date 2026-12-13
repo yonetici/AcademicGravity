@@ -1,37 +1,37 @@
-# Kurulum — Google Antigravity (App · IDE · CLI)
+# Install — Google Antigravity (App · IDE · CLI)
 
 *Install guide for the Antigravity Edition of Academic Research Skills.*
 
-## 1. Gereksinimler / Requirements
+## 1. Requirements
 
-- **Google Antigravity** (App, IDE veya CLI) — kurulu ve hesabınıza giriş yapılmış.
-- Skill dosyaları bu pakette: 5 klasör (`academic-paper`, `academic-paper-reviewer`,
+- **Google Antigravity** (App, IDE or CLI) — installed and signed in to your account.
+- Skill files are in this package: 5 folders (`academic-paper`, `academic-paper-reviewer`,
   `academic-pipeline`, `deep-research`, `sr-screener`) + `install.sh`.
-- *Opsiyonel* (bazı özellikler için): `python3` (doğrulama scriptleri),
-  `pandoc` (DOCX çıktı), `tectonic` (PDF çıktı). Hiçbiri zorunlu değil —
-  çekirdek akış Python'suz çalışır ve eksik araçlarda zarif şekilde geriler.
+- *Optional* (for some features): `python3` (validation scripts),
+  `pandoc` (DOCX output), `tectonic` (PDF output). None are required —
+  the core flow works without Python and degrades gracefully when tools are missing.
 
-## 2. Kurulum / Install
+## 2. Install
 
-### A) Betikle / with the installer (önerilen / recommended)
+### A) With the installer (recommended)
 
 ```bash
-cd /paketin/tam/yolu            # this package's directory
+cd /full/path/to/package            # this package's directory
 chmod +x install.sh
-./install.sh --global             # tüm projeler / all projects
-# veya / or
-cd /projenizin/kökü
-/paketin/tam/yolu/install.sh --workspace # sadece şu proje / current project only
-# tek skill / single skill:
-/paketin/tam/yolu/install.sh --global --only deep-research,sr-screener
+./install.sh --global             # all projects
+# or
+cd /your/project/root
+/full/path/to/package/install.sh --workspace # current project only
+# single skill:
+/full/path/to/package/install.sh --global --only deep-research,sr-screener
 ```
 
-- **Global kapsam**: `~/.gemini/config/skills/<skill>/` — Antigravity App, IDE ve CLI'ın tümünde her projede görünür.
-- **Workspace kapsam**: `<proje>/.agents/skills/<skill>/` — yalnızca o proje için; sürüm kontrolüne eklenebilir.
+- **Global scope**: `~/.gemini/config/skills/<skill>/` — visible in every project across the Antigravity App, IDE and CLI.
+- **Workspace scope**: `<project>/.agents/skills/<skill>/` — for that project only; can be committed to version control.
 
-### B) Elle / manual
+### B) Manual
 
-5 skill klasörünü hedef dizine kopyalayın:
+Copy the 5 skill folders into the target directory:
 
 ```bash
 mkdir -p ~/.gemini/config/skills
@@ -39,56 +39,56 @@ cp -R deep-research academic-paper academic-paper-reviewer academic-pipeline sr-
       ~/.gemini/config/skills/
 ```
 
-> **Not / Note:** Skill klasörleri kendi kendine yeterlidir — ek bir `shared/` veya
-> script klasörü kopyalamanız gerekmez. Antigravity skill başına klasör yükler;
-> tüm kaynak yolları SKILL.md'e göre paket içinden çözülür.
+> **Note:** Skill folders are self-contained — you do not need to copy an extra
+> `shared/` or scripts folder. Antigravity loads one folder per skill;
+> all resource paths resolve within the package relative to SKILL.md.
 
-## 3. Doğrulama / Verify
+## 3. Verify
 
-1. **Antigravity CLI**: yeni oturum açın → `/skills` yazın → 5 skill listelenmelidir:
+1. **Antigravity CLI**: open a new session → type `/skills` → the 5 skills should be listed:
    `academic-paper`, `academic-paper-reviewer`, `academic-pipeline`, `deep-research`, `sr-screener`.
-2. **Antigravity App**: "What skills are available?" diye sorun.
-3. **Duman testi / smoke test**:
-   - `Do a quick research brief on retrieval-augmented generation` → `deep-research` (quick modu) tetiklenir.
-   - `Review my paper` (+ bir metin) → `academic-paper-reviewer` tetiklenir.
+2. **Antigravity App**: ask "What skills are available?".
+3. **Smoke test**:
+   - `Do a quick research brief on retrieval-augmented generation` → triggers `deep-research` (quick mode).
+   - `Review my paper` (+ some text) → triggers `academic-paper-reviewer`.
 
-## 4. Sorun giderme / Troubleshooting
+## 4. Troubleshooting
 
-| Belirti | Çözüm |
+| Symptom | Fix |
 |---|---|
-| `/skills` listede yok | Klasörün **doğrudan** skills dizini altında olduğundan emin olun: `<skills>/<skill>/SKILL.md`. İç içe klasör (`<skills>/<paketi>/<skill>`) çalışmaz. |
-| Skill tetiklenmiyor | Skill adını açıkça kullanın: `/deep-research …` ya da "use the deep-research skill …". |
-| Script hataları | `python3 --version` ile Python 3'ün (3.10+) varlığını doğrulayın. Gerekli paketler için aşağıya bakın. |
-| DOCX/PDF çıkmıyor | `pandoc` / `tectonic` kurun; kurulu değilse skill Markdown üretir ve dönüştürme talimatı verir (upstream davranışı). |
+| Not listed under `/skills` | Make sure the folder sits **directly** under the skills directory: `<skills>/<skill>/SKILL.md`. A nested folder (`<skills>/<package>/<skill>`) does not work. |
+| Skill does not trigger | Name the skill explicitly: `/deep-research …` or "use the deep-research skill …". |
+| Script errors | Verify Python 3 (3.10+) exists with `python3 --version`. See below for required packages. |
+| No DOCX/PDF output | Install `pandoc` / `tectonic`; when absent the skill produces Markdown and gives conversion instructions (upstream behavior). |
 
-**Python bağımlılıkları (opsiyonel özellikler için):**
+**Python dependencies (for optional features):**
 
 ```bash
 python3 -m pip install pyyaml jsonschema ruamel-yaml openpyxl pypdf defusedxml
-# Doğrulama:
+# Verify:
 python3 -c "import yaml, jsonschema, ruamel.yaml, openpyxl, pypdf, defusedxml; print('OK')"
 ```
 
-> **Not / Note:** Bağımlılıklar kurulu değilse skill'lerin çekirdek akışı çalışmaya devam eder;
-> yalnızca bazı doğrulama scriptleri düşer. Eksik paket gören scriptler genelde
-> `Missing dependency: … pip install …` mesajı verir.
+> **Note:** Without the dependencies the skills' core flow keeps working;
+> only some validation scripts degrade. Scripts that detect a missing package
+> usually print `Missing dependency: … pip install …`.
 
-**zip'ten çıkarma / extracting:**
+**Extracting from the zip:**
 
 ```bash
 unzip academic-research-skills-antigravity-v1.2.0.zip -d ars && cd ars
 ```
 
-> **Workspace kurulum uyarısı / workspace scope warning:** `/paketin/tam/yolu/install.sh --workspace`
-> skill'leri **o an bulunduğunuz dizindeki** `.agents/skills/` altına kurar (pwd bağımlı).
-> Paketin açıldığı klasörden değil, **kendi proje kökünüzden** çalıştırın.
+> **Workspace scope warning:** `/full/path/to/package/install.sh --workspace`
+> installs the skills under `.agents/skills/` **in the directory you are currently in** (pwd-dependent).
+> Run it from **your project root**, not from the folder where the package was extracted.
 
-## 5. Kaldırma / Uninstall
+## 5. Uninstall
 
-İlgili skill klasörlerini silin:
+Delete the relevant skill folders:
 
 ```bash
 rm -rf ~/.gemini/config/skills/{academic-paper,academic-paper-reviewer,academic-pipeline,deep-research,sr-screener}
 ```
 
-Güncellemede eski klasörler hedefin bir üst dizininde `.academicgravity-backup.XXXXXX` altında saklanır. Geri almak için oturumu kapatın ve yeni klasörleri yedektekilerle değiştirin.
+On update, old folders are kept under `.academicgravity-backup.XXXXXX` one level above the target. To revert, close the session and swap the new folders with the backup ones.

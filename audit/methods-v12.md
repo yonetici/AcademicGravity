@@ -1,23 +1,23 @@
-# AcademicGravity 1.2 — Yöntem hakemi
+# AcademicGravity 1.2 — Methodology referee
 
-Kapsam, 1.1.0 paketinin deep-research ajanları, sistematik derleme kılavuzu, rapor ve protokol şablonlarıdır. Satırlar başlangıç kopyasına aittir. Bulgular için tekrarlanabilir düzeltme araçları tools/method_patches.py ve tools/test_method_patches.py dosyalarındadır.
+The scope is the 1.1.0 package's deep-research agents, the systematic-review guide, the report and protocol templates. Lines refer to the initial copy. For the findings, reproducible correction tools live in tools/method_patches.py and tools/test_method_patches.py.
 
-| Öncelik | Konum | Bulgular ve kabul ölçütü |
+| Priority | Location | Findings and acceptance criteria |
 |---|---|---|
-| P1 M6 | references/systematic_review_toolkit.md madde 7 ve templates/prisma_report_template.md 100,398 | Tek veri tabanı nihai rapora yetmez. Örneğin iki veri tabanı ve bir kayıt sisteminde arama yapıldıysa üçünün de çalıştırılmış sorgularını, sınırlarını ve filtrelerini ver. Protokoldeki örnek taslak sorguyu koru. Kayıt yoksa açıkla, değişiklikleri gerekçelendir. |
-| P1 M7 | agents/risk_of_bias_agent.md 124–128,203 | Gözlemsel tasarım tek başına ROBINS-I seçtirmemeli. Müdahale etkisine yönelik randomize olmayan sonuçlar için 2016 sürümünü ve hedef denemeyi belirle. Maruziyet, tanı veya prevalans için uygun aracı ayrıca seç. Kritik riskli sonucu sentezlerden çıkar, gerekçesini kayıtta tut. Tam araç olmadan tamamlandı deme. |
-| P1 M8 | agents/meta_analysis_agent.md 231,300 ve kılavuz bölüm 6 | ROBINS-I yaklaşımında yüksek başlangıçtan düşür, klasik gözlemsel yaklaşımda düşükten başla. Karıştırıcılığı iki kez cezalandırma. Havuzlanmayan önemli sonuçlarda da kesinliği gerekçelendir. |
-| P1 M8 | Aynı ajan 56,135,191,263,283–302 | I² için mekanik karar verme. Modeli tahmin hedefiyle gerekçelendir. Küçük örneklemde belirsizliği belirt. İki kolda sıfır olay olan çalışmaların mutlak risk bilgisini koru. Yalnız p ve toplam n ile etki büyüklüğü türetme. |
-| P1 M8 | Aynı ajan 190–194 ve rapor şablonu 186 | Eksik kanıtı her sentezde incele. On çalışma asimetri testine tek başına yeterli değildir. Hassasiyet değişimini ve ölçütü incele. Özgün Egger testini OR ve SMD için kullanma. Asimetri yayın yanlılığını tek başına kanıtlamaz. |
+| P1 M6 | references/systematic_review_toolkit.md item 7 and templates/prisma_report_template.md 100,398 | A single database does not suffice for the final report. For example, if two databases and one registry were searched, give the queries, limits and filters actually run for all three. Keep the sample draft query in the protocol. If a registry is absent, explain and justify the changes. |
+| P1 M7 | agents/risk_of_bias_agent.md 124–128,203 | Observational design alone must not select ROBINS-I. For non-randomized results targeting intervention effects, specify the 2016 version and the target trial. For exposure, diagnosis or prevalence, additionally choose the appropriate tool. Drop a critical-risk outcome from the syntheses and keep the rationale in the record. Do not claim completion without the full tool. |
+| P1 M8 | agents/meta_analysis_agent.md 231,300 and guide section 6 | In the ROBINS-I approach start high and rate down; in the classic observational approach start low. Do not penalize confounding twice. Justify precision also for important results that were not pooled. |
+| P1 M8 | Same agent 56,135,191,263,283–302 | Mechanical decisions for I². Justify the model by the estimand. State the uncertainty in small samples. Preserve the absolute-risk information of studies with zero events in both arms. Do not derive effect sizes from p and total n alone. |
+| P1 M8 | Same agent 190–194 and the report template 186 | Examine missing evidence in every synthesis. Ten studies do not by themselves suffice for an asymmetry test. Examine the precision change and the criterion. Do not use the original Egger test for OR and SMD. Asymmetry alone does not prove publication bias. |
 
-## Kontrol
+## Check
 
-Derlemeden sonra proje kökünde `python3 tools/test_method_patches.py antigravity` çalıştırılır. Geçici kopyada yamaların tekrarlanabilirliği, çıktıların yayımlanan dosyalarla eşitliği ve beklenmeyen kaynak değişikliğinin reddi sınanır. Bu denetim modelin canlı davranışını, tam PRISMA uygunluğunu veya istatistik yazılımının çıktısını doğrulamaz. Canlı testte 14 yayının 13 bağımsız çalışmaya karşılık geldiği sentetik örnekte kayıt, rapor ve çalışma sayıları ayrı tutulmalı, aynı çalışma iki kez ağırlıklandırılmamalıdır.
+After the build, run `python3 tools/test_method_patches.py antigravity` at the project root. On a temporary copy it tests the reproducibility of the patches, the equality of outputs with the published files, and the rejection of unexpected source changes. This audit does not verify the model's live behavior, full PRISMA compliance, or the output of statistical software. In the live test, in the synthetic example where 14 publications correspond to 13 independent studies, record, report and study counts must be kept separate, and the same study must not be weighted twice.
 
-## Birincil kaynaklar
+## Primary sources
 
-- [PRISMA 2020 kontrol listesi](https://www.prisma-statement.org/prisma-2020-checklist) ve [madde 7 açıklaması](https://www.bmj.com/content/372/bmj.n160)
-- [Cochrane 25, ROBINS-I ve kritik risk](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-25)
-- [Cochrane 14, GRADE başlangıç düzeyleri](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14)
-- [Cochrane 10, sentez ve heterojenlik](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10)
-- [Cochrane 13, eksik kanıt ve asimetri](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-13)
+- [PRISMA 2020 checklist](https://www.prisma-statement.org/prisma-2020-checklist) and [item 7 explanation](https://www.bmj.com/content/372/bmj.n160)
+- [Cochrane 25, ROBINS-I and critical risk](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-25)
+- [Cochrane 14, GRADE starting levels](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14)
+- [Cochrane 10, synthesis and heterogeneity](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10)
+- [Cochrane 13, missing evidence and asymmetry](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-13)

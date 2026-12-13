@@ -1,45 +1,45 @@
-# AcademicGravity 1.2 · İstem ve yükleme denetimi
+# AcademicGravity 1.2 · Prompt and load audit
 
-Ölçümler 1.1.0 tabanına aittir. Beş giriş dosyasının YAML sonrasındaki gövdesi Python `len(body.split())` ile sayıldı. Açıklama sayımı YAML katlamasından sonraki karakterleri, önbilgi sütunu ayraçlar arasındaki ham karakterleri içerir.
+The measurements belong to the 1.1.0 base. The body after YAML in the five entry files was counted with Python `len(body.split())`. The description count includes characters after YAML folding; the preamble column counts raw characters between delimiters.
 
-| Beceri | Gövde | 5.000 için azalt | Açıklama | Önbilgi |
+| Skill | Body | To reduce to 5,000 | Description | Preamble |
 |---|---:|---:|---:|---:|
 | academic-paper | 6430 | 1430 | 795 | 1274 |
 | academic-paper-reviewer | 5871 | 871 | 740 | 1203 |
 | academic-pipeline | 7467 | 2467 | 667 | 1216 |
 | deep-research | 5560 | 560 | 775 | 1230 |
 | sr-screener | 4787 | 0 | 825 | 1292 |
-| Toplam | 30115 | 5328 | 3802 | 6215 |
+| Total | 30115 | 5328 | 3802 | 6215 |
 
-Beş açıklama birlikte yaklaşık 951 token, beş önbilgi yaklaşık 1554 token tutar (4 karakter/token varsayımı). Bu iki senaryo birbirine eklenmez. Gerçek yükleme ve çok dilli token sayısı istemci ile modele bağlıdır. İç içe 25 upstream kopyayı keşif listesine eklemeyin. Canlı testte beş isim beklenir.
+The five descriptions together cost about 951 tokens, the five preambles about 1,554 tokens (4 characters/token assumption). These two scenarios are not added to each other. Real loading and multilingual token counts depend on the client and the model. Do not add the 25 nested upstream copies to the discovery list. The live test expects five names.
 
-Önce dosya dizinlerini, model seçimini ve örnekleri, ardından yalnız ilgili aşamaya ait ayrıntıları referanslara taşıyın. Pipeline için iş akışı, kontrol noktaları ve gözlemci toplam 1.644 kelime tutuyor. Kalan yükü entegrasyon, dosya dizini ve aşama ayrıntılarından alın. Her taşımada yükleme koşulu ve yol bırakın. Yetki, metin güvenliği, durma koşulları ve yönlendirme çekirdeği girişte kalsın.
+First move the file inventories, model selection and examples into references, then only the details belonging to the relevant stage. For the pipeline, the workflow, checkpoints and observer total 1,644 words. Take the remaining load from integration, the file inventory and stage details. Leave a load condition and a path with every move. Authority, text safety, stopping conditions and the routing core stay in the entry.
 
-## Tespitler
+## Findings
 
-- P1. Tam çakışma raporu tek satırlı açıklama bekliyordu. YAML okuma ve olumsuz kapsam cümlesini ayıklama eklendi. Önceki kısa doğrulama bu hatayı göremiyordu. Şimdi beş tetik listesi de doğrulanıyor.
-- P1. Eski 40 pozitif örnek 25 modu kapsıyordu. On yeni örnek, 35 çift için eksiksiz kayıt kontrolü, boş veya mükerrer istem reddi ve CSV karşılaştırması eklendi. Kayıt defterinde sadece yanlış hedefe isabet eden bir ifade artık başarı sayılmıyor.
-- P1. Taban sürümünde 219 ayrı beceri içi ters tırnaklı dizinli dosya başvurusu tarandı. Beşinde de kurulumda kullanılmadığı belirtilen `.claude/CLAUDE.md` dışında kayıp yoktu. Dizinsiz `PORT_PATCHES.md` yalnız dağıtım kökündeydi. `pipeline_orchestrator_agent.md` ve `re_review_mode_protocol.md` gibi kısa adları doğrudan çalıştırma yolu saymayın.
-- P2. Katlanan YAML satırları tireden bölündüğünde `fact- check` ve `academic- paper` oluşuyordu. Üreticide tireden bölmeyi kapatın. Eski slash komutlarını doğal dil niyeti olarak yorumlayın. Platformun çalıştırdığı bir komut olduğunu varsaymayın.
-- P2. Beş girişte Türkçe tetikleyici var. Türkçe niyet ve beklenen ilk yanıtı birlikte gösteren karşılaştırmalı örnekler yetersiz. Aşağıdaki çiftleri canlı değerlendirmede ayrı oturumlarda sınayın.
+- P1. The full conflict report expected a single-line description. YAML reading and extraction of the negative-scope sentence were added. The earlier short validation could not see this error. Now all five trigger lists are validated.
+- P1. The old 40 positive examples covered 25 modes. Ten new examples, an exhaustive registry check for the 35 pairs, rejection of empty or duplicate prompts and CSV comparison were added. An expression in the registry that only hits the wrong target no longer counts as a success.
+- P1. In the base version, 219 distinct backticked indexed file references within skills were scanned. There were no missing ones except `.claude/CLAUDE.md`, which is stated as unused during installation. The directory-less `PORT_PATCHES.md` existed only at the distribution root. Do not count short names such as `pipeline_orchestrator_agent.md` and `re_review_mode_protocol.md` as direct run paths.
+- P2. When folded YAML lines broke at the hyphen, `fact- check` and `academic- paper` were produced. Disable hyphen folding in the producer. Interpret the old slash commands as natural-language intent. Do not assume they are a command the platform runs.
+- P2. The five entries carry Turkish triggers. Comparative examples showing Turkish intent together with the expected first response are insufficient. Test the following pairs in separate sessions during live evaluation.
 
-## Sınır örnekleri
+## Boundary examples
 
-| İstem | Beklenen ilk hareket |
+| Prompt | Expected first move |
 |---|---|
-| Bu kaynağın araştırma soruma uygunluğunu değerlendir. | deep-research / review · kaynak ve soruyu iste |
-| Makalemi hakem heyeti gibi değerlendir. | academic-paper-reviewer / full · taslağı iste |
-| Literatürü açıklamalı kaynakça olarak derle. | deep-research / lit-review · kapsamı netleştir |
-| Tezimin literatür bölümünü yaz. | academic-paper / lit-review · bölüm ve kaynakları iste |
-| Eleme günlüğümden PRISMA sayılarını çıkar. | sr-screener / report · günlüğü iste |
-| Sistematik derleme ve meta-analiz yap. | deep-research / systematic-review · protokolü netleştir |
-| Hakem yanıtımda eksik var mı? | academic-paper / rebuttal-audit · yorumları ve yanıtı iste, yanıt üretme |
+| Assess whether this source fits my research question. | deep-research / review · ask for the source and the question |
+| Evaluate my paper like a review panel. | academic-paper-reviewer / full · ask for the draft |
+| Compile the literature as an annotated bibliography. | deep-research / lit-review · clarify the scope |
+| Write the literature chapter of my thesis. | academic-paper / lit-review · ask for the section and sources |
+| Extract the PRISMA counts from my screening log. | sr-screener / report · ask for the log |
+| Do a systematic review and meta-analysis. | deep-research / systematic-review · clarify the protocol |
+| Is anything missing in my reviewer response? | academic-paper / rebuttal-audit · ask for the comments and the response, do not produce one |
 
-## Mod ve test kimliği matrisi
+## Mode and test-id matrix
 
-İlk 48 satırın puan eşiği korunur. Son 10 satır ayrıca raporlanır. Toplam 50 pozitif, 8 çeldirici vardır. Bu tablo canlı başarı ölçümü içermez.
+The score threshold of the first 48 rows is preserved. The last 10 rows are reported additionally. There are 50 positives and 8 distractors in total. This table contains no live success measurement.
 
-| Beceri | Mod | İstemler |
+| Skill | Mode | Prompts |
 |---|---|---|
 | academic-paper | abstract-only | TR-AP-02, KO-AP-01 |
 | academic-paper | citation-check | TR-AP-04 |

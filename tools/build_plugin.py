@@ -150,14 +150,14 @@ def build(dist: Path, out_root: Path) -> int:
         target = plugin_dir / name
         original = target.read_text()
         intro = ("# AcademicGravity · Antigravity Plugin\n\n"
-                 "ZIP’i açın. Üst dizinde aşağıdaki komutları çalıştırın. "
-                 "Ayrıca install.sh çalıştırmayın. İki hook içerir.\n\n"
+                 "Unzip the archive. Run the commands below from the parent directory. "
+                 "Do not run install.sh. Contains two hooks.\n\n"
                  "```bash\nagy plugin validate --strict ./academic-research-skills\n"
                  "agy plugin install ./academic-research-skills\n```\n\n")
         if name == "README.md":
-            intro += original.split("## Kurulum / Install")[0] + "## Kullanım / Usage" + original.split("## Kullanım / Usage")[1]
+            intro += original.split("## Install")[0] + "## Usage" + original.split("## Usage")[1]
         else:
-            intro += "Yeni oturumda /skills ile beş beceriyi kontrol edin. İlk deneme için EXAMPLES-PROMPTS.md içinden sentetik bir örnek seçin.\n"
+            intro += "Check the five skills with /skills in a new session. For your first attempt, pick a synthetic example from EXAMPLES-PROMPTS.md.\n"
         target.write_text(intro)
 
     # --- logo ---------------------------------------------------------------

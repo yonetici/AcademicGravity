@@ -1,42 +1,42 @@
 # CHANGELOG (Port) — Academic Research Skills · Antigravity Edition
 
-Format: Keep-a-Changelog; port sürümleri [SemVer]. Upstream eşlemesi her girdide.
-Kaynak: https://github.com/Imbad0202/academic-research-skills (CC-BY-NC-4.0, © Cheng-I Wu)
+Format: Keep-a-Changelog; port versions follow [SemVer]. Upstream mapping in every entry.
+Source: https://github.com/Imbad0202/academic-research-skills (CC-BY-NC-4.0, © Cheng-I Wu)
 
 ## [1.2.0] — 2026-12-13 · upstream 8eb8669
 
-- Beş giriş dosyasına 24.000 bayt ve 5.000 kelime sınırı eklendi. Ayrıntılar ilgili becerinin references dizininde.
-- Gizli hakemlik ve dış paylaşım için izin kontrolü eklendi. PRISMA, ROBINS-I, GRADE ve meta-analiz yönergeleri güncellendi.
-- Kurulumda yedekleme ve geri yükleme, iki ZIP için karşılaştırma, 35 mod için tetik örnekleri ve CLI doğrulaması eklendi.
+- Added 24,000-byte and 5,000-word limits to the five entry files. Details in the respective skill's references directory.
+- Added consent checks for confidential peer review and external sharing. PRISMA, ROBINS-I, GRADE and meta-analysis guidance updated.
+- Added backup and rollback during installation, comparison for the two ZIPs, trigger examples for the 35 modes and CLI validation.
 
-## [1.1.0] — 2026-12-11 — patched varyant (upstream @8eb8669, v3.24.5 +36 commit)
+## [1.1.0] — 2026-12-11 — patched variant (upstream @8eb8669, v3.24.5 +36 commits)
 
 ### Added
-- Antigravity lifecycle hooks add-on'u (`hooks/`): PreToolUse yazma-kapsamı koruması (fail-open) + SessionStart duyurusu; `INSTALL-HOOKS.md` kurulum kılavuzu.
-- Plugin/Marketplace sarmalayıcı üreticisi (`tools/build_plugin.py` → `plugin.json` + `skills/` + logo + hooks).
-- Türkçe tetikleyiciler (5 skill; önceden 0) ve negatif tetikler ("Don't use for …") — yönlendirme belirsizliği için.
-- Kullanıcı dokümanları: `QUICKSTART.md`, `EXAMPLES-PROMPTS.md` (TR+EN), README SSS.
-- `tools/evals/`: 48 istemlik tetik seti (16 EN + 16 TR + 8 çok dilli + 8 çeldirici), yönlendirme çakışma analizörü, 3 kanonik görevlik rubrik, altın-cevaplı fixture'lar, canlı koşum RUNBOOK.
-- IPI (dolaylı prompt enjeksiyonu) değerlendirme fixture'ları artık pakette — probe alıcı ortamda çalışır.
+- Antigravity lifecycle hooks add-on (`hooks/`): PreToolUse write-scope guard (fail-open) + SessionStart announcement; `INSTALL-HOOKS.md` setup guide.
+- Plugin/Marketplace wrapper builder (`tools/build_plugin.py` → `plugin.json` + `skills/` + logo + hooks).
+- Turkish triggers (5 skills; previously 0) and negative triggers ("Don't use for …") — for routing disambiguation.
+- User documentation: `QUICKSTART.md`, `EXAMPLES-PROMPTS.md` (TR+EN), README FAQ.
+- `tools/evals/`: 48-prompt trigger set (16 EN + 16 TR + 8 multilingual + 8 distractors), routing conflict analyzer, 3 canonical-task rubrics, golden-answer fixtures, live-run RUNBOOK.
+- IPI (indirect prompt injection) evaluation fixtures now ship in the package — the probe runs in the receiving environment.
 
 ### Changed
-- **Token tasarrufu (progressive disclosure):** mod protokolü bölümleri `references/` altına taşındı (öncesi/sonrası kelime sayıları `manifest.json`); MODE_REGISTRY işaretçisi gövdede.
-- **Description'lar** yeniden yazıldı: kısaltıldı (preload ~%25 aşağı), tetik sahipliği netleştirildi.
-- `metadata.related_skills` liste → string; `metadata` değerleri tamamen string (Agent Skills standardı).
-- `docs/` paketlemesi dosya-bazlı: yalnızca referans edilen dokümanlar (108 tasarım dosyası × 5 kopya yerine); dist 74→~50 MB, zip ~24→~17 MB.
-- Sürüm sabitleri tek kaynağa alındı (`tools/version.env`); manifest sürümleri oradan doğrulanır.
+- **Token savings (progressive disclosure):** mode protocol sections moved under `references/` (before/after word counts in `manifest.json`); MODE_REGISTRY pointer stays in the body.
+- **Descriptions** rewritten: shortened (~25% lower preload), trigger ownership clarified.
+- `metadata.related_skills` list → string; `metadata` values fully string (Agent Skills standard).
+- `docs/` packaging made file-based: only referenced documents (instead of 108 design files × 5 copies); dist 74→~50 MB, zip ~24→~17 MB.
+- Version constants moved to a single source (`tools/version.env`); manifest versions verified against it.
 
 ### Fixed
-- ROBINS-I genel yargı kuralı (resmî Table 3 eşikleri) — `M1-robins-i-overall`.
-- Az-çalışmalı meta-analizde fixed-effect reçetesi → REML + Hartung-Knapp — `M2-few-studies-model`.
-- Sıfır-olay hücrelerinde koşulsuz 0.5 düzeltme → düzeltmesiz yöntemler + duyarlılık analizi — `M3-zero-cell-correction`.
-- GRADE rate-up kısıtı (yalnız gözlemsel kanıt) — `M5-grade-rate-up-scope`.
-- Kırık `../shared/` yolları (2); `/ars-*` ve iç içe klasörler için port bildirimi — `P4-*`.
-- INSTALL.md: ruamel-yaml bağımlılığı + doğrulama komutu; `--workspace` pwd uyarısı; zip çıkarma örneği.
+- ROBINS-I overall judgement rule (official Table 3 thresholds) — `M1-robins-i-overall`.
+- Fixed-effect prescription in few-study meta-analyses → REML + Hartung-Knapp — `M2-few-studies-model`.
+- Unconditional 0.5 continuity correction in zero-event cells → correction-free methods + sensitivity analysis — `M3-zero-cell-correction`.
+- GRADE rate-up restriction (observational evidence only) — `M5-grade-rate-up-scope`.
+- Broken `../shared/` paths (2); port notice for `/ars-*` and nested folders — `P4-*`.
+- INSTALL.md: ruamel-yaml dependency + verification command; `--workspace` pwd warning; zip extraction example.
 
 ### Security
-- Yazma-kapsamı koruması Antigravity hook formatına portlandı (opsiyonel add-on).
+- Write-scope guard ported to the Antigravity hook format (optional add-on).
 
-## [1.0.0] — 2026-12-11 — ilk port (upstream v3.24.5, commit 8eb8669)
+## [1.0.0] — 2026-12-11 — first port (upstream v3.24.5, commit 8eb8669)
 
-- 5 skill'lik kendi kendine yeterli Antigravity dağıtımı; transitif kapanış paketleme; 115 kontrollük doğrulama süiti; kurulum betiği; TR+EN dokümantasyon.
+- Self-contained 5-skill Antigravity distribution; transitive-closure packaging; 115-check validation suite; installer script; TR+EN documentation.

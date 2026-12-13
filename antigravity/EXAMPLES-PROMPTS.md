@@ -1,88 +1,70 @@
-# Örnek İstemler / Example Prompts
+# Example Prompts
 
-**Her skill için üçer hazır istem — kopyalayın, konuyu kendinizinkiyle değiştirin.**
-*Three ready-made prompts per skill — copy them and swap in your own topic.*
+**Three ready-made prompts per skill — copy them and swap in your own topic.**
 
-> Otomatik seçim modele bağlıdır. Gerekirse beceriyi ve modu adıyla belirtin.
+> Automatic selection depends on the model. If needed, name the skill and mode explicitly.
 
 
 ---
 
-## deep-research — derin araştırma / deep research
+## deep-research — deep research
 
-1. **EN:** "Do a quick research brief on retrieval-augmented generation."
-   **TR:** "Use the deep-research skill: retrieval-augmented generation konusunda
-   10 dakikalık hızlı bir araştırma brifi hazırla." *(quick modu / mode)*
+1. **EN:** "Do a quick research brief on retrieval-augmented generation." *(quick mode)*
 2. **EN:** "Run a systematic review with meta-analysis on spaced repetition in
-   medical education."
-   **TR:** "Use the deep-research skill: tıp eğitiminde aralıklı tekrar (spaced
-   repetition) konusunda sistematik derleme + meta-analiz yürüt." *(systematic-review)*
-3. **EN:** "Guide my research — I'm not sure what to research about LLM agents."
-   **TR:** "Use the deep-research skill: araştırma konumda bana Sokratik rehberlik
-   et; LLM ajanları konusunda ne araştıracağıma karar veremiyorum." *(socratic)*
+   medical education." *(systematic-review)*
+3. **EN:** "Guide my research — I'm not sure what to research about LLM agents." *(socratic)*
 
-## academic-paper — akademik yazım / academic writing
+If a prompt does not auto-trigger, anchor the skill by name:
+"Use the deep-research skill: …".
 
-1. **EN:** "Write a paper on X using the evidence map I collected."
-   **TR:** "Use the academic-paper skill: topladığım kanıt haritasına dayanarak
-   X konusunda makale taslağı yaz." *(full)*
-2. **EN:** "Just need an outline for my paper on Y."
-   **TR:** "Use the academic-paper skill: Y konulu makalem için yalnızca
-   ayrıntılı bir outline çıkar." *(outline-only)*
-3. **EN:** "Revise this draft incorporating the reviewer feedback below."
-   **TR:** "Use the academic-paper skill: bu taslağı, aşağıdaki hakem geri
-   bildirimlerini işleyerek revize et ve point-by-point yanıt mektubu üret." *(revision)*
+## academic-paper — academic writing
 
-## academic-paper-reviewer — hakem paneli / reviewer panel
+1. **EN:** "Write a paper on X using the evidence map I collected." *(full)*
+2. **EN:** "Just need an outline for my paper on Y." *(outline-only)*
+3. **EN:** "Revise this draft incorporating the reviewer feedback below." *(revision)*
 
-1. **EN:** "Review my paper:" (+ makale metnini yapıştırın / paste the manuscript).
-   **TR:** "Use the academic-paper-reviewer skill: aşağıdaki özeti/parçayı beş
-   kişilik hakem paneliyle değerlendir." (+ metin / with text) *(full)*
-2. **EN:** "Check journal fit: is this paper suitable for [journal]?"
-   **TR:** "Use the academic-paper-reviewer skill: bu makaleyi [hedef dergi]
-   için uygunluk (journal-fit) taramasından geçir." *(quick / Journal-Fit)*
-3. **EN:** "Act as devil's advocate on my argument in section 3."
-   **TR:** "Use the academic-paper-reviewer skill: 3. bölümdeki argümanıma
-   şeytanın avukatı (devil's advocate) olarak saldır." *(full — Devil's Advocate rolü / role)*
+If a prompt does not auto-trigger, anchor the skill by name:
+"Use the academic-paper skill: …".
 
-## academic-pipeline — araştırmadan makaleye / research to paper
+## academic-paper-reviewer — reviewer panel
 
-1. **EN:** "Run the full pipeline from research question to final paper on Z."
-   **TR:** "Use the academic-pipeline skill: Z konusunda araştırma sorusundan
-   nihai makaleye kadar tüm hattı yürüt." *(Stage 1 RESEARCH → 6 PROCESS SUMMARY)*
-2. **EN:** "Continue the pipeline from the integrity-check stage."
-   **TR:** "Use the academic-pipeline skill: hattı bütünlük kontrolü aşamasından
-   sürdür." *(Stage 2.5 INTEGRITY'den giriş / mid-entry)*
-3. **EN:** "Run the pipeline in mid-entry mode with this existing draft."
-   **TR:** "Use the academic-pipeline skill: bu mevcut taslakla orta-giriş
-   (mid-entry) modunda çalış." *(Stage 4 REVISE'ye kadar desteklenir / supported)*
+1. **EN:** "Review my paper:" (+ paste the manuscript) *(full)*
+2. **EN:** "Check journal fit: is this paper suitable for [journal]?" *(quick / Journal-Fit)*
+3. **EN:** "Act as devil's advocate on my argument in section 3." *(full — Devil's Advocate role)*
 
-## sr-screener — sistematik tarama / systematic screening
+If a prompt does not auto-trigger, anchor the skill by name:
+"Use the academic-paper-reviewer skill: …".
 
-1. **EN:** "Screen these records against my inclusion criteria" (+ RIS/CSV dosyası).
-   **TR:** "Use the sr-screener skill: bu kayıtları dahil etme kriterlerime göre
-   tara." (+ dosya / with file) *(ta-screen)*
-2. **EN:** "Turn my PROSPERO protocol into confirmed eligibility rules."
-   **TR:** "Use the sr-screener skill: PROSPERO protokolümü onaylı eleme
-   kurallarına dönüştür." *(protocol)*
-3. **EN:** "Resolve the screening conflicts and produce the PRISMA flow."
-   **TR:** "Use the sr-screener skill: tarama çatışmalarını hakem çözümüyle
-   sonuçlandır ve PRISMA 2020 akışını üret." *(adjudicate + report)*
+## academic-pipeline — research to paper
+
+1. **EN:** "Run the full pipeline from research question to final paper on Z." *(Stage 1 RESEARCH → 6 PROCESS SUMMARY)*
+2. **EN:** "Continue the pipeline from the integrity-check stage." *(mid-entry at Stage 2.5 INTEGRITY)*
+3. **EN:** "Run the pipeline in mid-entry mode with this existing draft." *(supported up to Stage 4 REVISE)*
+
+If a prompt does not auto-trigger, anchor the skill by name:
+"Use the academic-pipeline skill: …".
+
+## sr-screener — systematic screening
+
+1. **EN:** "Screen these records against my inclusion criteria" (+ RIS/CSV file) *(ta-screen)*
+2. **EN:** "Turn my PROSPERO protocol into confirmed eligibility rules." *(protocol)*
+3. **EN:** "Resolve the screening conflicts and produce the PRISMA flow." *(adjudicate + report)*
+
+If a prompt does not auto-trigger, anchor the skill by name:
+"Use the sr-screener skill: …".
 
 ---
 
-Tam mod tanımları, tetik ifadeleri ve denetim (oversight) düzeyleri için her
-skill klasöründeki `MODE_REGISTRY.md`'ye bakın.
 *For full mode definitions, triggers and oversight levels, see `MODE_REGISTRY.md` inside each skill folder.*
 
-## Benzer istekleri ayırt etme
+## Distinguishing similar requests
 
-| İstem | Beklenen ilk hareket |
+| Prompt | Expected first move |
 |---|---|
-| Bu kaynağın araştırma soruma uygunluğunu değerlendir. | deep-research / review · kaynak ve soruyu iste |
-| Makalemi hakem heyeti gibi değerlendir. | academic-paper-reviewer / full · taslağı iste |
-| Literatürü açıklamalı kaynakça olarak derle. | deep-research / lit-review · kapsamı netleştir |
-| Tezimin literatür bölümünü yaz. | academic-paper / lit-review · bölüm ve kaynakları iste |
-| Eleme günlüğümden PRISMA sayılarını çıkar. | sr-screener / report · günlüğü iste |
-| Sistematik derleme ve meta-analiz yap. | deep-research / systematic-review · protokolü netleştir |
-| Hakem yanıtımda eksik var mı? | academic-paper / rebuttal-audit · yorumları ve yanıtı iste, yanıt üretme |
+| Assess whether this source fits my research question. | deep-research / review · ask for the source and the question |
+| Evaluate my paper like a review panel. | academic-paper-reviewer / full · ask for the draft |
+| Compile the literature as an annotated bibliography. | deep-research / lit-review · clarify the scope |
+| Write the literature chapter of my thesis. | academic-paper / lit-review · ask for the section and sources |
+| Extract the PRISMA counts from my screening log. | sr-screener / report · ask for the log |
+| Do a systematic review and meta-analysis. | deep-research / systematic-review · clarify the protocol |
+| Is anything missing in my reviewer response? | academic-paper / rebuttal-audit · ask for the comments and the response, do not produce one |

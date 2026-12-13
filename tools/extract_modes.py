@@ -2,7 +2,7 @@
 """Progressive-disclosure section extractor for the Antigravity distribution.
 
 Implements the cut-and-paste plan of `audit/2-prompt-auditor.md` §1.3
-(prompt-auditor kes-taşı planı, port v1.1.0): the protocol-detail sections are
+(prompt-auditor cut-and-move plan, port v1.1.0): the protocol-detail sections are
 moved OUT of the five SKILL.md bodies into reference files, the bodies keep
 short pointer lines (each containing the backticked `references/...` path),
 and IRON RULEs, checkpoints, mode tables, and the routing core stay in the

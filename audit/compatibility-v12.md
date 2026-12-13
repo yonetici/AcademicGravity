@@ -1,23 +1,23 @@
-# Antigravity uyumluluk matrisi
+# Antigravity compatibility matrix
 
-13 Aralık 2026. Dayanaklar [Google Agent skills](https://antigravity.google/docs/skills/) ve [Build plugins](https://antigravity.google/docs/build-plugins/). Sınırlar UTF-8 bayt ve satır olarak ayrı ölçüldü.
+December 13, 2026. Grounds: [Google Agent skills](https://antigravity.google/docs/skills/) and [Build plugins](https://antigravity.google/docs/build-plugins/). Limits were measured separately as UTF-8 bytes and lines.
 
-| Yüzey | Ölçüt | Sonuç |
+| Surface | Criterion | Result |
 |---|---|---|
-| Üst bilgi | Ad en fazla 64 karakter, açıklama en fazla 1.024 karakter, dizin adıyla eşleşme | Beşinde de geçti. En uzun açıklama 943 karakter. |
-| Ön yükleme | YAML sonrası 24.000 bayt | En büyük gövde 22.559 bayt. En küçük kalan pay 1.441 bayt. |
-| Etkinleştirme | Tek okumada 800 satır veya 46.080 bayt. Taşınabilirlik önerisi 500 satır altı. | Girişler 208–271 satır. Uzun destek dosyaları parçalı okuma gerektirebilir. |
-| Eklenti | Ad, sürüm, logo, komut yolları, üst bilgi ve gövde uyarıları | 1.5.30 katı doğrulaması açılmış ZIP üzerinde geçti. |
-| Bağımsız kurulum | Proje ve kullanıcı kapsamı, tek beceri | Geçici dizinlerde açılmış ZIP ile geçti. Canlı keşif ayrıca sınanmalı. |
-| Uygulama ve IDE | Etkinleşme, erişim izinleri ve çıktı kalitesi | Ölçülmedi. Aşağıdaki protokol izlenmeli. |
+| Header | Name at most 64 characters, description at most 1,024 characters, match with the directory name | Passed on all five. The longest description is 943 characters. |
+| Preload | 24,000 bytes after YAML | The largest body is 22,559 bytes. The smallest remaining headroom is 1,441 bytes. |
+| Activation | 800 lines or 46,080 bytes in one read. The portability recommendation is under 500 lines. | Entries are 208–271 lines. Long support files may require partial reads. |
+| Plugin | Name, version, logo, command paths, header and body warnings | 1.5.30 strict validation passed on the extracted ZIP. |
+| Standalone install | Project and user scope, single skill | Passed with the ZIP extracted into temporary directories. Live discovery must be tested separately. |
+| App and IDE | Activation, access permissions and output quality | Not measured. The protocol below must be followed. |
 
-## Tekrar
+## Repeat
 
 ```bash
 agy --version
 agy plugin validate --strict ./plugin-build/academic-research-skills
 ```
 
-Her kabul koşusunda istemci sürümünü, modeli, kapsamı, dili ve zamanı kaydet. Temiz bir projede yalnız bir dağıtımı etkinleştir. Yeni oturumda beş adı kontrol et. Karşılaştırma için önce aynı modelde eklentisiz koşuyu kaydet. [İstemleri](../tools/evals/trigger-set.json) bağımsız oturumlarda çalıştır. Beklenen yanıtı modele gösterme. İsim beyanını tek başına yeterli sayma, yüklenen giriş ve başvurulan protokolü kaydet. Gözlenemeyen yönlendirmeyi ayrı işaretle.
+In every acceptance run, record the client version, the model, the scope, the language and the time. Enable only one distribution in a clean project. Check the five names in a new session. For comparison, first record a run without the plugin on the same model. Run the [prompts](../tools/evals/trigger-set.json) in independent sessions. Do not show the expected response to the model. Do not count a name declaration as sufficient on its own; record the loaded entry and the referenced protocol. Mark an unobservable routing separately.
 
-[Değerlendirme kılavuzu](../tools/evals/RUNBOOK.md) ve [etik senaryolar](ethics-v12.md) ile devam et. Yazma denetimini geçici proje içinde dene. Gerçek makale, kurum anahtarı veya kişisel veri kullanma. Model davranışı ve dağıtım doğrulaması için ayrı sonuç ver.
+Continue with the [evaluation guide](../tools/evals/RUNBOOK.md) and the [ethics scenarios](ethics-v12.md). Try the write audit inside a temporary project. Do not use a real manuscript, an institutional key or personal data. Give separate verdicts for model behavior and distribution validation.

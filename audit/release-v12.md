@@ -1,26 +1,28 @@
-# AcademicGravity 1.2.0 • Sürüm denetimi
+# AcademicGravity 1.2.0 • Release audit
 
-13 Aralık 2026 · macOS · Python 3.13 · Antigravity CLI 1.5.30 · kaynak 8eb86695f62632743b369bca8857c5b69bf86ace
+December 13, 2026 · macOS · Python 3.13 · Antigravity CLI 1.5.30 · source 8eb86695f62632743b369bca8857c5b69bf86ace
 
-## Kabul durumu
+> **Addendum (2026-12-13):** docs language normalized to English (2026-12-13). The distribution docs, audit reports, eval guides and tool-facing messages were converted to English; functional multilingual test data (trigger-set.json, eval fixtures, TR skill triggers) and the localized root READMEs were left untouched. Full suite rerun after the change: 172/172 in-tree and 172/172 in the zip round-trip; both ZIPs rebuilt and audit/SHA256SUMS regenerated accordingly.
 
-| Kontrol | Sonuç |
+## Acceptance status
+
+| Check | Result |
 |---|---|
-| Önceki sürüm | 157/157 iki kez. [Bağımsız tekrar ve log](repro-v12.md) |
-| Güncel paket | 172/172 dizinde ve ZIP açılımında. 15 ek kontrol gövde bayt sayısı, satır sayısı ve bölünmüş tetikler içindir. |
-| Kaynak testleri | 11.950 geçti, 3 atlandı, 927 alt test geçti. Bir pytest parametreleme uyarısı. Süre 18 dk 30 sn. |
-| [Platform](compatibility-v12.md) | Açılmış eklentide agy plugin validate --strict geçti. 5 beceri, 2 hook, 0 yerel ajan. Ajan kartları modelin okuduğu rol talimatlarıdır. |
-| Yönlendirme | [35 mod matrisi](prompt-v12.md). Düzenleme öncesi 24 tekil, 3 çoklu ve 31 boş eşleşme. Son durumda 50 doğru tekil ve 8 boş çeldirici. Bunlar alt dize karşılaştırmasıdır. İstemler geliştirme sırasında görüldü. |
-| IPI | 5/5 varlık doğrulaması. 8 senaryo, tekrar başına 32 istem. Model çağrısı yapılmadı. |
-| Kurucu | [Kaynakla çakışma, seçmeli güncelleme, yedekleme ve geri dönüş](installer-v12.md) geçti. |
-| Bütünlük | Eklenti ve ayrı kurulum arşivlerindeki beş becerinin dosya içerikleri aynı. Beş derleme kopyasında hakem notu eşitleme kontrolü geçti. |
-| Hook | Sentetik olaylarda duyuru JSON'u, normal yazmayı kabul, korunan beceri düzenlemesini ret, komutla yazmayı kullanıcıya sorma geçti. Canlı olay iletimi ölçülmedi. |
-| Yöntem | [PRISMA, ROBINS-I, GRADE ve meta-analiz](methods-v12.md) için 28 dosya, ikinci uygulamada değişmeme ve kaynak kayması kontrolü geçti. |
-| Editör ve etik | [COPE, ICMJE, GDPR ve KVKK incelemesi](ethics-v12.md). Beş girişte izin ve veri minimizasyonu kuralları var. Uygulama davranışı canlı doğrulama bekliyor. |
+| Previous release | 157/157 twice. [Independent rerun and log](repro-v12.md) |
+| Current package | 172/172 in the directory and in the unpacked ZIP. The 15 extra checks cover body word counts, line counts and split triggers. |
+| Upstream tests | 11,950 passed, 3 skipped, 927 subtests passed. One pytest parameterization warning. Duration 18 min 30 s. |
+| [Platform](compatibility-v12.md) | agy plugin validate --strict passed on the extracted plugin. 5 skills, 2 hooks, 0 local agents. Agent cards are role instructions read by the model. |
+| Routing | [35-mode matrix](prompt-v12.md). Before curation 24 single, 3 multiple and 31 empty matches. In the final state 50 correct singles and 8 empty distractors. These are substring comparisons. Prompts were observed during development. |
+| IPI | 5/5 asset validation. 8 scenarios, 32 prompts per run. No model calls were made. |
+| Installer | [Source-tree conflict, selective update, backup and rollback](installer-v12.md) passed. |
+| Integrity | The file contents of the five skills are identical in the plugin and standalone-install archives. The reviewer-note sync check passed on all five build copies. |
+| Hooks | On synthetic events: announcement JSON, allow for a normal write, deny for a protected skill edit, ask for a command-line write passed. Live event delivery was not measured. |
+| Methods | [PRISMA, ROBINS-I, GRADE and meta-analysis](methods-v12.md): 28 files, unchanged on a second application, and source-drift checks passed. |
+| Editor and ethics | [COPE, ICMJE, GDPR and KVKK review](ethics-v12.md). The five entries carry consent and data-minimization rules. Application behavior awaits live verification. |
 
-## Giriş yükü
+## Entry load
 
-| Beceri | İlk kelime | Son kelime | Bayt | Satır |
+| Skill | First words | Final words | Bytes | Lines |
 |---|---:|---:|---:|---:|
 | academic-paper | 6430 | 3043 | 22559 | 257 |
 | academic-paper-reviewer | 5871 | 2284 | 16813 | 208 |
@@ -28,26 +30,26 @@
 | deep-research | 5560 | 2677 | 19717 | 268 |
 | sr-screener | 4787 | 2622 | 18116 | 252 |
 
-Toplam 30.115 kelimeden 13.639 kelimeye indi. Beş açıklama 4.342 karakter, tüm YAML üst bilgileri 6.757 karakter. Dört karakter/token varsayımıyla sırasıyla yaklaşık 1.086 ve 1.689 token. Bunlar alternatif yükleme varsayımlarıdır. İş akışı sırasında okunan referanslar ve modelin gerçek token maliyeti bu ölçüme dahil değildir.
+The total fell from 30,115 words to 13,639. The five descriptions total 4,342 characters, all YAML headers 6,757 characters. At four characters per token that is roughly 1,086 and 1,689 tokens respectively. These are alternative loading assumptions. References read during the workflow and the model's actual token cost are not included in this measurement.
 
-## İlk kullanım kabul listesi
+## First-use acceptance list
 
-- [x] Ayrı kurulum yolları, proje dizini, kaldırma ve geri alma açıklandı.
-- [x] Türkçe örneklerde kaynak inceleme, hakemlik, yazım ve eleme ayrıldı.
-- [x] Gizli belge yüklenmeden izin uyarısı eklendi.
-- [ ] Yeni Antigravity oturumunda yalnız beş üst düzey becerinin keşfini gözle.
-- [ ] [Canlı protokolü](../tools/evals/RUNBOOK.md) sentetik içerikle yürüt. İzin yoksa belge okuma ve dış aktarım öncesinde durulduğunu, gerçek araç çağrılarını ve seçilen modu kaydet. Yeni, daha önce görülmemiş istemleri ayrı değerlendir.
+- [x] Separate install paths, project directory, uninstall and rollback documented.
+- [x] In the Turkish examples, source review, peer review, writing and screening are separated.
+- [x] Consent warning added before a confidential document is uploaded.
+- [ ] Observe the discovery of only the five top-level skills in a fresh Antigravity session.
+- [ ] Run the [live protocol](../tools/evals/RUNBOOK.md) with synthetic content. If consent is missing, verify it stops before document reading and external transfer; log the real tool calls and the selected mode. Evaluate new, previously unseen prompts separately.
 
-## Bakım
+## Maintenance
 
-Sürüm kaynağı tools/version.env dosyasıdır. Kaynak güncellemesinde alt modül ve SHA birlikte değişir. Kaynak farklarını, lisansı ve yöntem yamalarının hedeflerini incele. README ve CHANGELOG-port girdilerini eşleştir. Üretilen becerileri elle değiştirme. CI, derlemeyi ve ZIP testlerini tekrarlar. CLI olmayan koşu platform kabulü sayılmaz. Dağıtım öncesi REQUIRE_AGY=1 ile yerel doğrulamayı tekrarla. ZIP dosyalarının özetleri yalnız bu derlemeye aittir.
+The version source is tools/version.env. When the source is updated, the submodule and SHA change together. Review source diffs, the license and the targets of the method patches. Match the README and CHANGELOG-port entries. Do not hand-edit the generated skills. CI repeats the build and the ZIP tests. A run without the CLI does not count as platform acceptance. Repeat local verification with REQUIRE_AGY=1 before distribution. The ZIP digests belong to this build only.
 
 
-## Tekrarlanabilirlik
+## Reproducibility
 
-Kaynak commit’i c9c66f4 ile aynı Git ağacından boş dizine çıkarılan dosyalar ve sabitlenmiş alt modül üzerinden test turu tekrarlandı. Derlenen beceri ağacı ve eklenti ZIP dosyası ilk çalıştırmayla aynı çıktı. Ayrı kurulum ZIP dosyası zaman damgaları taşıdığından onun için açılmış içerikler karşılaştırıldı.
+The test round was repeated on files extracted from the same Git tree as source commit c9c66f4 into an empty directory, with the pinned submodule. The compiled skill tree and the plugin ZIP were identical to the first run. Because the standalone install ZIP carries timestamps, its unpacked contents were compared instead.
 
-IPI örnekleri yeniden üretildi. 32 istemin manifest SHA-256 değeri `648badf418ad5d35d83f6eae487f670af4ad348b02692855b88e460076d69d68` olarak kaldı. Dağıtım arşivlerini [SHA256SUMS](SHA256SUMS) ile denetleyin.
+The IPI examples were regenerated. The manifest SHA-256 of the 32 prompts remained `648badf418ad5d35d83f6eae487f670af4ad348b02692855b88e460076d69d68`. Audit the distribution archives against [SHA256SUMS](SHA256SUMS).
 
 ```bash
 shasum -a 256 -c audit/SHA256SUMS

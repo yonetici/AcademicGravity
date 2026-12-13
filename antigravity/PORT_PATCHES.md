@@ -1,60 +1,60 @@
-# Port Yamaları — Academic Research Skills (Antigravity Edition)
+# Port Patches — Academic Research Skills (Antigravity Edition)
 
-*PORT_PATCHES.md — patched varyantın upstream'den bilinçli olarak saptığı her nokta.*
-*Makine-okur karşılığı: `manifest.patches.json` (validator bunun üzerinden parite doğrular).*
+*PORT_PATCHES.md — every point where the patched variant deliberately deviates from upstream.*
+*Machine-readable counterpart: `manifest.patches.json` (the validator verifies parity through it).*
 
-Upstream referansı: v3.24.5, commit `8eb8669` · Port: **v1.2.0 (patched)** · Lisans: CC-BY-NC-4.0 (© Cheng-I Wu)
+Upstream reference: v3.24.5, commit `8eb8669` · Port: **v1.2.0 (patched)** · License: CC-BY-NC-4.0 (© Cheng-I Wu)
 
-## A. Metodoloji düzeltmeleri (literatür gerekçeli; ekibin metodoloji hakemi bulgusu M1–M3, M5)
+## A. Methodology corrections (literature-backed; team methodology-reviewer findings M1–M3, M5)
 
-| ID | Dosya (her paket kopyasına uygulanır) | Değişiklik | Gerekçe |
+| ID | File (applied to every packaged copy) | Change | Rationale |
 |---|---|---|---|
-| `M1-robins-i-overall` | `deep-research/agents/risk_of_bias_agent.md` | "Genel yargı = en ağır domain" kuralı → resmî ROBINS-I Table 3 eşik kuralları (Low/Moderate/Serious/Critical) + NI domain'lerinin otomatik maksimuma katılmaması | Sterne 2016, BMJ i4919; mekanik kural NI domainli her çalışmayı otomatik NI yapar |
-| `M2-few-studies-model` | `deep-research/agents/meta_analysis_agent.md` | "<5 çalışmada fixed-effect kullan" → REML/Paule-Mandel + Hartung-Knapp (veya Kenward-Roger) GA; M8 ile nihai model seçimi tahmin hedefine ve varsayımlara bağlandı | IntHout 2014; Cochrane Handbook 10.10.4; FE az-çalışmada GA'yı yapay daraltır |
-| `M3-zero-cell-correction` | `deep-research/agents/meta_analysis_agent.md` | "0.5 süreklilik düzeltmesi ekle" → düzeltmesiz MH/Peto/GLMM tercih; zorunluysa treatment-arm (Sweeting 2004) + duyarlılık analizi | BMJ EBM 2018;21:72; Tsujimoto 2024: sabit 0.5 OR'ları null'a büker |
-| `M5-grade-rate-up-scope` | `deep-research/agents/meta_analysis_agent.md` | GRADE rate-up maddelerine "(yalnız gözlemsel kanıt)" kısıtı eklendi | GRADE kuralı: RCT kanıtı HIGH'tan başlar, yalnız rate-down edilir |
+| `M1-robins-i-overall` | `deep-research/agents/risk_of_bias_agent.md` | "Overall judgement = worst domain" rule → official ROBINS-I Table 3 threshold rules (Low/Moderate/Serious/Critical) + NI domains no longer automatically join the maximum | Sterne 2016, BMJ i4919; the mechanical rule makes every study with an NI domain automatically NI |
+| `M2-few-studies-model` | `deep-research/agents/meta_analysis_agent.md` | "Use fixed-effect with <5 studies" → REML/Paule-Mandel + Hartung-Knapp (or Kenward-Roger) CIs; final model choice with M8 tied to the estimand and assumptions | IntHout 2014; Cochrane Handbook 10.10.4; FE artificially narrows CIs with few studies |
+| `M3-zero-cell-correction` | `deep-research/agents/meta_analysis_agent.md` | "Add the 0.5 continuity correction" → prefer correction-free MH/Peto/GLMM; if mandatory, treatment-arm (Sweeting 2004) + sensitivity analysis | BMJ EBM 2018;21:72; Tsujimoto 2024: a fixed 0.5 bends ORs toward the null |
+| `M5-grade-rate-up-scope` | `deep-research/agents/meta_analysis_agent.md` | Added "(observational evidence only)" restriction to the GRADE rate-up items | GRADE rule: RCT evidence starts at HIGH and is only rated down |
 
-## B. Yol ve yüzey düzeltmeleri (ekibin prompt denetçisi bulgusu P-4)
+## B. Path and surface corrections (team prompt-auditor finding P-4)
 
-| ID | Kapsam | Değişiklik |
+| ID | Scope | Change |
 |---|---|---|
-| `P4-broken-shared-paths` | Tüm SKILL.md gövdeleri | `../shared/…` → `shared/…` (paket içi çözünürlük; 2 kırık bağlantı) |
-| `P4-inactive-surfaces` | Tüm SKILL.md (port bildirimi) | `/ars-*` slash komutları, `AskUserQuestion`, model pinleri Antigravity'de etkinsiz — mod adları kullanılır |
-| `P4-ghost-note` | Tüm SKILL.md (port bildirimi) | İç içe `<skill>/` klasörleri upstream referans kopyasıdır; yalnız üst düzey 5 klasör skill'dir |
+| `P4-broken-shared-paths` | All SKILL.md bodies | `../shared/…` → `shared/…` (in-package resolution; 2 broken links) |
+| `P4-inactive-surfaces` | All SKILL.md (port notice) | `/ars-*` slash commands, `AskUserQuestion`, model pins are inactive in Antigravity — mode names are used instead |
+| `P4-ghost-note` | All SKILL.md (port notice) | Nested `<skill>/` folders are upstream reference copies; only the top-level 5 folders are skills |
 
-## C. Frontmatter yenileme (ekip bulguları P-6 + 7-F2 + UX)
+## C. Frontmatter refresh (team findings P-6 + 7-F2 + UX)
 
-| Kalem | Değişiklik |
+| Item | Change |
 |---|---|
-| `description` | 5 skill'de yeniden yazıldı: daha kısa (preload tasarrufu), ayırt edici tetikler, **Türkçe tetikler eklendi** (önce 0 idi), **negatif tetikler** ("Don't use for …") eklendi |
-| `metadata.related_skills` | Liste → tek string (Agent Skills standardı: metadata değerleri string olmalı) |
-| `metadata.port_variant` | `patched` eklendi (faithful/patched ayrımı manifest'ten izlenebilir) |
+| `description` | Rewritten in all 5 skills: shorter (preload savings), distinctive triggers, **Turkish triggers added** (previously 0), **negative triggers** ("Don't use for …") added |
+| `metadata.related_skills` | List → single string (Agent Skills standard: metadata values must be strings) |
+| `metadata.port_variant` | `patched` added (faithful/patched split traceable from the manifest) |
 
-## D. Mod protokolü taşımaları (progressive disclosure — token tasarrufu)
+## D. Mode protocol relocations (progressive disclosure — token savings)
 
-`tools/extract_modes.py` tarafından uygulanır; her taşıma için: bölüm metni **bayt-bayt** `references/` altındaki yeni/mevcut dosyaya taşınır, gövdeye kısa işaretçi kalır, eşlenik senkron-lint scriptleri port-moduna alınır. Güncel liste `manifest.patches.json` → `patches` alanındadır.
+Applied by `tools/extract_modes.py`; for each move: the section text is moved **byte-for-byte** into a new/existing file under `references/`, a short pointer stays in the body, and the paired sync-lint scripts are put into port-mode. The current list lives in `manifest.patches.json` → the `patches` field.
 
-Taşınma listesi (audit/2-prompt-auditor.md §1.3; gövde kelime sayıları önce → sonra):
+Relocation list (audit/2-prompt-auditor.md §1.3; body word counts before → after):
 
-| Yama | Skill | Taşınan bölüm | Hedef dosya | Kelime |
+| Patch | Skill | Relocated section | Target file | Words |
 |---|---|---|---|---|
-| `PD1` | academic-paper | § v3.6.6 Generator-Evaluator Contract Protocol (1.719) | `references/generator_evaluator_contract_overview.md` (yeni) | 9.506 → 6.441 |
-| `PD2` | academic-paper | § Revision Mode Patch Protocol (#390) mekanizma kopyası (345; #1068/#936 paragrafları gövdede kalır) | `references/revision_patch_protocol.md` (mevcut, sonuna eklendi) | ↑ |
-| `PD3` | academic-paper + deep-research | review-form-note (#921) gövde kopyaları (978 ×2) | `shared/references/review_form_note.md` (kanonik; kopya silinir) | ↑ |
-| `PD4` | academic-paper | Operational Modes çevresi Output/dispatch ayrıntıları: disclosure contract + acronym check #849 (74), committee routing (125), Citation-Check output (262), Rebuttal-Audit "What it produces" (54) | `references/mode_selection_guide.md` (mevcut, sonuna eklendi) | ↑ |
-| `PD5` | academic-paper-reviewer | 4 karar mektubu eki protokolü + author letter (#849/#1001/#1002/#1108/#1078; 1.930) | `references/decision_letter_attachments.md` (yeni) | 8.111 → 5.876 |
-| `PD6` | academic-paper-reviewer | #684 criteria binding (213), Cross-Model Reviewer Track (243), Sprint Contract Hard Gate (208) — işaretçiyle değiştirildi | `shared/references/review_criteria_consumer_protocol.md` + `shared/cross_model_verification.md` + `references/sprint_contract_protocol.md` (mevcut) | ↑ |
-| `PD7` | academic-pipeline | opt-in bayrak paragrafları (213), Inquiry Ledger #743 (183), #660/#672 danışma detayı (183+173), Cross-run Adjudication #673 (232) | `references/opt_in_flags.md` (yeni) | 8.127 → 7.467 |
-| `PD8` | deep-research | #916 per-source method-weaknesses bloğu (327) | `references/per_source_method_weaknesses.md` (yeni; paket-içi kanonik kopya) | 6.766 → 5.560 |
-| `PD9` | 5 skill | `scripts/check_review_form_note_sync.py` PORT-MODE'a alındı: gövde bloğu yoksa kanonik dosya RF-1/RF-3 ile doğrulanır → PASS ("PORT-MODE: body block relocated; canonical file verified") | — | — |
+| `PD1` | academic-paper | § v3.6.6 Generator-Evaluator Contract Protocol (1,719) | `references/generator_evaluator_contract_overview.md` (new) | 9,506 → 6,441 |
+| `PD2` | academic-paper | § Revision Mode Patch Protocol (#390) mechanism copy (345; the #1068/#936 paragraphs stay in the body) | `references/revision_patch_protocol.md` (existing, appended) | ↑ |
+| `PD3` | academic-paper + deep-research | review-form-note (#921) body copies (978 ×2) | `shared/references/review_form_note.md` (canonical; copy removed) | ↑ |
+| `PD4` | academic-paper | Output/dispatch details around Operational Modes: disclosure contract + acronym check #849 (74), committee routing (125), Citation-Check output (262), Rebuttal-Audit "What it produces" (54) | `references/mode_selection_guide.md` (existing, appended) | ↑ |
+| `PD5` | academic-paper-reviewer | 4 decision-letter attachment protocols + author letter (#849/#1001/#1002/#1108/#1078; 1,930) | `references/decision_letter_attachments.md` (new) | 8,111 → 5,876 |
+| `PD6` | academic-paper-reviewer | #684 criteria binding (213), Cross-Model Reviewer Track (243), Sprint Contract Hard Gate (208) — replaced with pointers | `shared/references/review_criteria_consumer_protocol.md` + `shared/cross_model_verification.md` + `references/sprint_contract_protocol.md` (existing) | ↑ |
+| `PD7` | academic-pipeline | opt-in flag paragraphs (213), Inquiry Ledger #743 (183), #660/#672 consultation detail (183+173), Cross-run Adjudication #673 (232) | `references/opt_in_flags.md` (new) | 8,127 → 7,467 |
+| `PD8` | deep-research | #916 per-source method-weaknesses block (327) | `references/per_source_method_weaknesses.md` (new; in-package canonical copy) | 6,766 → 5,560 |
+| `PD9` | 5 skills | `scripts/check_review_form_note_sync.py` put into PORT-MODE: if the body block is absent, the canonical file is verified against RF-1/RF-3 → PASS ("PORT-MODE: body block relocated; canonical file verified") | — | — |
 
-Port-moduna alınan scriptler: `check_review_form_note_sync.py` (5 kopya). Pakette `check_method_weaknesses_sync.py` BULUNMADIĞI için (upstream `scripts/` + `shared/references/per_source_method_weaknesses.md` pakete gömülmedi) portlanacak script yok; PD8 bloğu paket-içi kanonik dosyaya taşındı. Bilinen iz: `check_pipeline_boundary_semantics.py` tam-dosya sha kilitleri paket düzeninde iç-içe ayna kopyayı denote ettiğinden üst düzey SKILL.md değişikliği burnu yakmıyor; `check_tortured_phrase_screening_integration.py` #660 belirteçleri işaretçi özetinde tutuldu (PASS).
+Scripts put into port-mode: `check_review_form_note_sync.py` (5 copies). Because `check_method_weaknesses_sync.py` is NOT in the package (upstream `scripts/` + `shared/references/per_source_method_weaknesses.md` were not embedded in the package), there is no script to port; the PD8 block was moved into the in-package canonical file. Known trace: `check_pipeline_boundary_semantics.py` full-file sha locks denote nested mirror copies in the package layout, so a top-level SKILL.md change does not burn it; `check_tortured_phrase_screening_integration.py` keeps the #660 markers in the pointer summary (PASS).
 
-## E. Doğrulama
+## E. Verification
 
-- `tools/validate_package.py`: yamalı dosyalar `manifest.patches.json` kayıtlı md5 ile doğrulanır (drift koruması); diğer her dosya upstream ile bayt-parite bekler.
-- Faithful (bayt-parite) varyant gerekirse upstream içeriğiyle `git` üzerinden yeniden üretilebilir.
+- `tools/validate_package.py`: patched files are verified against the md5 recorded in `manifest.patches.json` (drift guard); every other file is expected to be byte-identical to upstream.
+- The faithful (byte-parity) variant can be regenerated from upstream content via `git` if needed.
 
-## AG12 ve M6–M8
+## AG12 and M6–M8
 
-Giriş dosyalarındaki yürütme ve gizlilik kuralları eski varsayımlara göre önceliklidir. M8, M2 model seçimi önerisini günceller. Ayrıntılar manifest.patches.json içinde yer alır.
+The execution and confidentiality rules in the entry files take precedence over older assumptions. M8 updates the M2 model-selection recommendation. Details are recorded in manifest.patches.json.

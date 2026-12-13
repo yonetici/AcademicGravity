@@ -1,7 +1,7 @@
-# Contributing · Katkı Rehberi
+# Contributing
 
 Thanks for your interest in improving **AcademicGravity** — five self-contained
-Antigravity skills for academic research. Short version in Turkish at the bottom.
+Antigravity skills for academic research.
 
 ## Repository layout
 
@@ -60,15 +60,3 @@ Bump `tools/version.env` for a release; `tools/check_release.py` guards consiste
 Upstream work: © Cheng-I Wu and contributors, **CC-BY-NC-4.0**. This port keeps the
 same license and attribution (`LICENSE`, `NOTICE.md`). Non-commercial use only;
 commercial reuse requires the upstream author's permission.
-
----
-
-## Türkçe özet
-
-`antigravity/<skill>/` altındaki dosyaları **elle düzenlemeyin** — derleme onları
-yeniden üretir. İçerik değişiklikleri daima hat üzerinden yapılır: prompt düzeltmeleri
-`build_antigravity.py` içindeki `CONTENT_PATCHES[]`'a, gövde inceltme
-`extract_modes.py` içindeki `OPS[]`'a yazılır; ardından `tools/run_all_tests.sh`
-yeşil kalmalı. Geliştirme için önce `upstream/` referans deposunu klonlayın
-(asla değiştirilmez). Her upstream sapması `PORT_PATCHES.md` + `CHANGELOG-port.md`
-kayıt altına alınır. Lisans: CC-BY-NC-4.0 — ticari olmayan kullanım, atıf zorunlu.

@@ -1,22 +1,22 @@
-# v1.2 hazırlığı için v1.1.0 doğrulaması
+# Verification of v1.1.0 for v1.2 preparation
 
-macOS, Python 3.13.14, upstream 3.24.5 (`8eb86695f62632743b369bca8857c5b69bf86ace`). Kaynak, araçlar ve dağıtım geçici bir klasöre kopyalandı. Aşağıdaki sonuçlar yalnızca başlangıç sürümünü kapsar.
+macOS, Python 3.13.14, upstream 3.24.5 (`8eb86695f62632743b369bca8857c5b69bf86ace`). The source, tooling and distribution were copied into a temporary folder. The results below cover only the initial version.
 
-| Kontrol | Gözlem |
+| Check | Observation |
 | --- | --- |
-| `bash tools/run_all_tests.sh` | 7 aşama, çıkış kodu 0. Derlemede ve yeniden açılan ZIP'te 157/157. |
-| Önceden teslim edilen standart ZIP | Ayrı klasöre açıldı. `tools/validate_package.py --root` ile 157/157. |
-| İki ZIP türünde özgün ve yeni kopyalar | Python ZipFile.testzip() dört arşivde de hata bulmadı. Tüm dosya içerikleri aynı. Eklenti 3308 girdi. Standart ZIP özgün 3782, yeniden derlenen 3787 girdi. |
-| `scripts/run_indirect_prompt_injection_probe.py validate-assets` | Hem derlemede hem özgün ZIP açılımında 5/5 PASS. Sekiz senaryo ve tekrar başına 32 istem. |
-| academic-paper probe `materialize --output-dir` | 32 istem üretildi. Manifest SHA-256 `648badf418ad5d35d83f6eae487f670af4ad348b02692855b88e460076d69d68`. dispatch_authorized=false. |
+| `bash tools/run_all_tests.sh` | 7 stages, exit code 0. 157/157 in the build and in the reopened ZIP. |
+| Previously delivered standard ZIP | Extracted into a separate folder. 157/157 with `tools/validate_package.py --root`. |
+| Original and new copies of both ZIP types | Python ZipFile.testzip() found no errors in any of the four archives. All file contents identical. Plugin 3308 entries. Standard ZIP original 3782, rebuilt 3787 entries. |
+| `scripts/run_indirect_prompt_injection_probe.py validate-assets` | 5/5 PASS both in the build and in the original ZIP extraction. Eight scenarios and 32 prompts per run. |
+| academic-paper probe `materialize --output-dir` | 32 prompts generated. Manifest SHA-256 `648badf418ad5d35d83f6eae487f670af4ad348b02692855b88e460076d69d68`. dispatch_authorized=false. |
 
-P0 uyuşmazlığı yok. P2 paket temizliği bulgusu mevcut. Paketleme öncesi probe çalıştırıldığında beş ek boş `scripts/__pycache__/` klasörü arşive giriyor. İç içe önbellek yollarını da dışlayın. Özgün install.sh kip değeri 0711, çok kullanıcılı dağıtımlar için 0755 önerilir.
+No P0 discrepancy. One P2 package-cleanliness finding exists. When the probe is run before packaging, five extra empty `scripts/__pycache__/` folders enter the archive. Exclude nested cache paths too. The original install.sh mode is 0711; 0755 is recommended for multi-user distributions.
 
-157 kontrolün kelime eşiği 7500. Beş gövdeden yalnız biri 5000 hedefini karşılıyor. Tetik setinin 48 örneği yapısal olarak doğrulandı. Canlı yönlendirme, modelin enjeksiyonlara direnci ve opsiyonel upstream pytest bu koşuyla ölçülmedi.
+The word threshold of the 157 checks is 7500. Only one of the five bodies meets the 5000 target. The trigger set's 48 examples were structurally validated. Live routing, the model's resistance to injections and the optional upstream pytest were not measured with this run.
 
-## Başlangıç sürümünün koşu günlüğü
+## Run log of the initial version
 
-Geçici dizin yolu <TEMP> ile değiştirildi.
+The temporary directory path was replaced with <TEMP>.
 
 ```text
 == [1/7] Rebuild (patched variant) ==

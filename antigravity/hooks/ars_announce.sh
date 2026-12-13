@@ -11,7 +11,7 @@
 #
 # Bash 3.2 compatible; no external tools required.
 
-_ARS_MSG="Academic Research Skills (Antigravity Edition) aktif: 5 skill yuklu / 5 skills loaded — academic-paper, academic-paper-reviewer, academic-pipeline, deep-research, sr-screener. Baslamak icin: EXAMPLES-PROMPTS.md · Quickstart: QUICKSTART.md · Dogrulama: /skills"
+_ARS_MSG="Academic Research Skills (Antigravity Edition) active: 5 skills loaded — academic-paper, academic-paper-reviewer, academic-pipeline, deep-research, sr-screener. To start: EXAMPLES-PROMPTS.md · Quickstart: QUICKSTART.md · Verify: /skills"
 
 # Single-line JSON; printf (not plain echo of text) so the payload is a valid
 # hook response. No shell expansion inside the message.

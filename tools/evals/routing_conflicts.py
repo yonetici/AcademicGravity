@@ -1,28 +1,28 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""routing_conflicts.py — Academic Research Skills (Antigravity Edition) tetikleyici çakışma analizi.
+"""routing_conflicts.py — Academic Research Skills (Antigravity Edition) trigger conflict analysis.
 
-Ne yapar?
-  1. antigravity/<skill>/SKILL.md frontmatter'larındaki description'lardaki
-     'Triggers on:' / 'Triggers:' listelerini ayıklar.
-  2. Tetik-ifade çakışma matrisi üretir:
-       - birebir aynı tetikleyici (>1 skill'de)
-       - alt-dize kapsamı (skill A tetikleyicisi skill B tetikleyicisinin alt dizesi)
-     ve en riskli 10 çakışmayı puanlar.
-  3. MODE_REGISTRY.md'deki mod-bazlı tetikleyicileri ayrıştırır ve skill'ler arası
-     mod-tetikleyici çakışmalarını bulur.
-  4. tools/evals/trigger-set.json dosyasını doğrular (sayım, id benzersizliği,
-     expected_skill/expected_mode kayıt defteriyle uyumu).
-  5. Statik simülasyon: her istem için hangi skill'in description tetikleyicileri
-     alt-dize eşleşmesi üretir (canlı davranışın YERİNİ TUTMAZ; bkz. RUNBOOK.md).
+What it does?
+  1. Extracts the 'Triggers on:' / 'Triggers:' lists from the descriptions in the
+     antigravity/<skill>/SKILL.md frontmatter.
+  2. Produces a trigger-phrase conflict matrix:
+       - identical triggers (>1 skill)
+       - substring containment (skill A's trigger is a substring of skill B's trigger)
+     and scores the 10 riskiest conflicts.
+  3. Parses the mode-based triggers in MODE_REGISTRY.md and finds cross-skill
+     mode-trigger conflicts.
+  4. Validates tools/evals/trigger-set.json (counts, id uniqueness,
+     expected_skill/expected_mode agreement with the registry).
+  5. Static simulation: for each prompt, which skill's description triggers produce
+     a substring match (DOES NOT REPLACE live behavior; see RUNBOOK.md).
 
-Kullanım:
-  python3 routing_conflicts.py                 # tam rapor (stdout)
-  python3 routing_conflicts.py --json out.json # makine-okur özet + tam rapor metni
-  python3 routing_conflicts.py --validate-only # yalnız trigger-set doğrulaması
+Usage:
+  python3 routing_conflicts.py                 # full report (stdout)
+  python3 routing_conflicts.py --json out.json # machine-readable summary + full report text
+  python3 routing_conflicts.py --validate-only # trigger-set.json validation only
 
-Standart kütüphane ve PyYAML kullanır. Salt-okunur analiz aracıdır:
-hiçbir dosyaya yazmaz (--json çıktısı dışında).
+Uses the standard library and PyYAML. A read-only analysis tool:
+it writes to no file (except the --json output).
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ TRIGGER_SET = EVALS_DIR / "trigger-set.json"
 SKILLS = ["academic-paper", "academic-paper-reviewer", "academic-pipeline",
           "deep-research", "sr-screener"]
 
-# Türkiye Türkçesine özgü harfler (tetikleyici dil tespiti için)
+# Turkish-specific letters (for trigger language detection)
 TR_CHARS = set("ığşçöİĞŞÇÖıüÜ")
 ARABIC = re.compile(r"[\u0600-\u06FF]")
 HANGUL = re.compile(r"[\uAC00-\uD7AF\u1100-\u11FF]")
@@ -56,24 +56,24 @@ COMMON_WORDS = {"research", "review", "paper", "screen", "screening", "pipeline"
 
 # ---------------------------------------------------------------- frontmatter
 def load_description(skill: str) -> tuple[str, str]:
-    """(description, raw_frontmatter) döndürür."""
+    """Returns (description, raw_frontmatter)."""
     path = ANTIGRAVITY / skill / "SKILL.md"
     text = path.read_text(encoding="utf-8")
     m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
     if not m:
-        raise SystemExit(f"HATA: frontmatter yok: {path}")
+        raise SystemExit(f"ERROR: no frontmatter: {path}")
     fm = m.group(1)
     description = yaml.safe_load(fm).get("description")
     if not isinstance(description, str) or not description.strip():
-        raise SystemExit(f"HATA: description satırı çözülemedi: {path}")
+        raise SystemExit(f"ERROR: description line could not be resolved: {path}")
     return description, fm
 
 
 def extract_triggers(description: str) -> list[str]:
-    """Description sonundaki 'Triggers on:' / 'Triggers:' listesini ayıklar."""
+    """Extracts the 'Triggers on:' / 'Triggers:' list at the end of the description."""
     m = None
     for m in re.finditer(r"Triggers(?: on)?:\s*(.+)$", description):
-        pass  # son eşleşmeyi al
+        pass  # take the last match
     if not m:
         return []
     tail = m.group(1).partition(". Don't use")[0].rstrip(".")
@@ -89,7 +89,7 @@ def lang_of(text: str) -> str:
     if HIRAGANA_KATAKANA.search(text):
         return "ja"
     if CJK.search(text):
-        return "zh-TW"  # geleneksel/kırpışma ayrımı aşağıda daraltılır
+        return "zh-TW"  # traditional/simplified split is narrowed below
     if any(ch in TR_CHARS for ch in text):
         return "tr"
     if re.search(r"[áéíóúñ¿¡]", text):
@@ -98,7 +98,7 @@ def lang_of(text: str) -> str:
 
 
 def zh_variant(text: str) -> str:
-    # Geleneksel'e özgü karakterler: 寫 學 術 導 審 見 修 訂 評 估 檢 獻 顧 後 設 歷 ...
+    # Traditional-specific characters: 寫 學 術 導 審 見 修 訂 評 估 檢 獻 顧 後 設 歷 ...
     trad = set("寫學術導審見修訂評估檢獻顧後設歷擬題")
     simp = set("写学术导审见修订评估检献顾后设历拟题")
     has_trad = any(ch in trad for ch in text)
@@ -112,7 +112,7 @@ def zh_variant(text: str) -> str:
 
 # ---------------------------------------------------------------- registry
 def parse_mode_registry() -> dict:
-    """MODE_REGISTRY.md tablolarını ayrıştırır: skill -> [(mode, [triggers])]."""
+    """Parses MODE_REGISTRY.md tables: skill -> [(mode, [triggers])]."""
     path = ANTIGRAVITY / "deep-research" / "MODE_REGISTRY.md"
     text = path.read_text(encoding="utf-8")
     registry: dict[str, list[dict]] = {}
@@ -155,7 +155,7 @@ def mode_names(registry: dict) -> dict[str, set[str]]:
 
 # ---------------------------------------------------------------- conflicts
 def containment_conflicts(trig: dict[str, list[str]]):
-    """(a_skill, a, b_skill, b) — a ⊂ b, farklı skill'ler, case-insensitive."""
+    """(a_skill, a, b_skill, b) — a ⊂ b, different skills, case-insensitive."""
     pairs = []
     items = [(s, t.lower(), t) for s, lst in trig.items() for t in lst]
     for sa, la, ta in items:
@@ -168,24 +168,24 @@ def containment_conflicts(trig: dict[str, list[str]]):
 
 
 def risk_score(short: str, long: str, exact: bool) -> tuple[int, str]:
-    """Neden-açıklamalı deterministik risk puanı."""
+    """Deterministic risk score with an explanation."""
     if exact:
-        return 6, "birebir aynı tetikleyici iki skill'de"
+        return 6, "identical trigger in two skills"
     s = short.lower()
     score = 0
     reasons = []
     if len(s) <= 12:
         score += 2
-        reasons.append(f"kısa/jenerik ({len(s)} karakter)")
+        reasons.append(f"short/generic ({len(s)} characters)")
     else:
         score += 1
     if s in COMMON_WORDS or s.rstrip("s") in COMMON_WORDS:
         score += 2
-        reasons.append("yaygın akademik terim")
+        reasons.append("common academic term")
     if " " not in s:
         score += 1
-        reasons.append("tek kelime")
-    return score, ", ".join(reasons) if reasons else "alt-dize kapsamı"
+        reasons.append("single word")
+    return score, ", ".join(reasons) if reasons else "substring containment"
 
 
 def top_conflicts(trig: dict[str, list[str]], n: int = 10):
@@ -202,7 +202,7 @@ def top_conflicts(trig: dict[str, list[str]], n: int = 10):
     ranked = []
     for sa, ta, sb, tb in exact:
         ranked.append({"kind": "exact", "a_skill": sa, "a": ta, "b_skill": sb, "b": tb,
-                       "score": 6, "why": "birebir aynı tetikleyici iki skill'de"})
+                       "score": 6, "why": "identical trigger in two skills"})
     for sa, ta, sb, tb in contains:
         sc, why = risk_score(ta, tb, exact=False)
         ranked.append({"kind": "substring", "a_skill": sa, "a": ta, "b_skill": sb, "b": tb,
@@ -212,8 +212,8 @@ def top_conflicts(trig: dict[str, list[str]], n: int = 10):
 
 
 def registry_cross_conflicts(registry: dict):
-    """MODE_REGISTRY'de farklı skill'lerin mod tetikleyicileri arasındaki
-    birebir/alt-dize kesişmeleri (mode etiketiyle)."""
+    """The exact/substring intersections between different skills' mode triggers
+    in MODE_REGISTRY (with the mode label)."""
     out = []
     rows = [(sk, r["mode"], t) for sk, rs in registry.items() for r in rs for t in r["triggers"]]
     for i, (sa, ma, ta) in enumerate(rows):
@@ -238,13 +238,13 @@ def registry_cross_conflicts(registry: dict):
 def validate_trigger_set(registry: dict) -> tuple[list[str], dict]:
     errs, info = [], {}
     if not TRIGGER_SET.exists():
-        return [f"HATA: {TRIGGER_SET} yok"], info
+        return [f"ERROR: {TRIGGER_SET} missing"], info
     data = json.loads(TRIGGER_SET.read_text(encoding="utf-8"))
     recs = data["records"]
     info["total"] = len(recs)
     ids = [r["id"] for r in recs]
     if len(ids) != len(set(ids)):
-        errs.append("id mükerrer")
+        errs.append("duplicate id")
     info["by_lang"] = {}
     info["by_skill"] = {}
     info["distractors"] = 0
@@ -256,47 +256,47 @@ def validate_trigger_set(registry: dict) -> tuple[list[str], dict]:
         if es is None:
             info["distractors"] += 1
             if em is not None:
-                errs.append(f"{r['id']}: çeldiricide expected_mode null olmalı")
+                errs.append(f"{r['id']}: expected_mode must be null in a distractor")
             continue
         info["by_skill"][es] = info["by_skill"].get(es, 0) + 1
         if es not in SKILLS:
-            errs.append(f"{r['id']}: bilinmeyen expected_skill {es!r}")
+            errs.append(f"{r['id']}: unknown expected_skill {es!r}")
         elif em not in mn.get(es, set()):
-            errs.append(f"{r['id']}: expected_mode {em!r} MODE_REGISTRY.{es} içinde yok")
+            errs.append(f"{r['id']}: expected_mode {em!r} not in MODE_REGISTRY.{es}")
     required = {(skill, mode) for skill, modes in mn.items() for mode in modes}
     actual = {(r["expected_skill"], r["expected_mode"]) for r in recs}
     info["covered_modes"] = len(required & actual)
     if len(required) != 35:
-        errs.append(f"MODE_REGISTRY: 35 mod bekleniyor, bulunan {len(required)}")
+        errs.append(f"MODE_REGISTRY: expected 35 modes, found {len(required)}")
     for skill, mode in sorted(required - actual):
-        errs.append(f"eksik mod testi: {skill}/{mode}")
+        errs.append(f"missing mode test: {skill}/{mode}")
     if len({r["text"].strip() for r in recs}) != len(recs) or any(not r["text"].strip() for r in recs):
-        errs.append("boş veya mükerrer istem")
+        errs.append("empty or duplicate prompt")
     if data["schema"]["extension_ids"] != ids[48:]:
-        errs.append("ek mod testi kimlikleri son 10 kayıtla eşleşmiyor")
+        errs.append("extra mode test ids do not match the last 10 records")
     with (EVALS_DIR / "results.template.csv").open(encoding="utf-8", newline="") as stream:
         header, *rows = csv.reader(stream)
     expected = [[r["id"], r["lang"], r["expected_skill"] or "", r["expected_mode"] or ""] for r in recs]
     if [row[:4] for row in rows[:-3]] != expected or any(len(row) != len(header) for row in rows):
-        errs.append("results.template.csv satırları test seti veya sütun sayısıyla uyuşmuyor")
+        errs.append("results.template.csv rows do not match the test set or the column count")
     for skill in SKILLS:
         desc, _ = load_description(skill)
         if not extract_triggers(desc):
-            errs.append(f"{skill}: tetikleyici listesi boş")
+            errs.append(f"{skill}: empty trigger list")
     exp = {"en": 25, "tr": 25, "zh-TW": 2, "ko": 2, "es": 2, "fa": 2}
     for k, v in exp.items():
         got = info["by_lang"].get(k, 0)
         if got != v:
-            errs.append(f"dil sayımı {k}: beklenen {v}, bulunan {got}")
+            errs.append(f"language count {k}: expected {v}, found {got}")
     if info["distractors"] != 8:
-        errs.append(f"çeldirici sayısı: beklenen 8, bulunan {info['distractors']}")
+        errs.append(f"distractor count: expected 8, found {info['distractors']}")
     if len(recs) != 58:
-        errs.append(f"toplam kayıt: beklenen 58, bulunan {len(recs)}")
+        errs.append(f"total records: expected 58, found {len(recs)}")
     return errs, info
 
 
 def simulate(trig: dict[str, list[str]], recs: list[dict]):
-    """Her istem için description tetikleyicilerinin case-insensitive alt-dize eşleşmesi."""
+    """Case-insensitive substring match of the description triggers for each prompt."""
     out = []
     for r in recs:
         hits = []
@@ -312,7 +312,7 @@ def simulate(trig: dict[str, list[str]], recs: list[dict]):
 
 
 def simulate_registry(registry: dict, recs: list[dict]):
-    """Description'da eşleşmeyen istemler için MODE_REGISTRY tetikleyici geçişi."""
+    """MODE_REGISTRY trigger fallback for prompts that do not match a description."""
     reg_trig = {sk: [(r["mode"], t) for r in rows for t in r["triggers"]]
                 for sk, rows in registry.items()}
     out = []
@@ -336,7 +336,7 @@ def build_report() -> dict:
     registry = parse_mode_registry()
     top, exact, contains = top_conflicts(trig)
     reg_conf = registry_cross_conflicts(registry)
-    # Birleşik havuz: description + registry çakışmaları; en riskli 10
+    # Combined pool: description + registry conflicts; the riskiest 10
     combined = list(top)
     seen_pairs = {(c["a"].lower(), c["b"].lower()) for c in combined}
     for c in reg_conf:
@@ -356,60 +356,60 @@ def build_report() -> dict:
 
     lines: list[str] = []
     add = lines.append
-    add("ARS Antigravity — Tetikleyici Çakışma Analizi (statik)")
+    add("ARS Antigravity — Trigger Conflict Analysis (static)")
     add("=" * 70)
     add("")
-    add("[1] Description tetikleyici envanteri")
+    add("[1] Description trigger inventory")
     for s in SKILLS:
-        add(f"  {s:26s} {len(trig[s]):2d} tetikleyici; diller: "
+        add(f"  {s:26s} {len(trig[s]):2d} triggers; languages: "
             f"{sorted({l for l, _ in trig_lang[s]})}")
     add("")
-    add("[2] Birebir aynı tetikleyici (iki skill'de)")
+    add("[2] Identical triggers (in two skills)")
     if exact:
         for sa, ta, sb, tb in exact:
             add(f"  '{ta}'  ({sa})  ==  '{tb}'  ({sb})")
     else:
-        add("  (yok)")
+        add("  (none)")
     add("")
-    add(f"[3] Alt-dize kapsamı çakışmaları: {len(contains)} çift")
+    add(f"[3] Substring containment conflicts: {len(contains)} pairs")
     for sa, ta, sb, tb in contains:
         add(f"  '{ta}' ({sa})  ⊂  '{tb}' ({sb})")
     add("")
-    add(f"[4] EN RİSKLİ ÇAKIŞMALAR (description + registry birleşik havuzdan en fazla 10)")
+    add(f"[4] RISKIEST CONFLICTS (at most 10 from the combined description + registry pool)")
     for i, c in enumerate(combined, 1):
         add(f"  {i:2d}. [{c['kind']}] '{c['a']}' ({c['a_skill']}) vs '{c['b']}' "
-            f"({c['b_skill']}) — puan {c['score']}: {c['why']}")
+            f"({c['b_skill']}) — score {c['score']}: {c['why']}")
     add("")
-    add("[5] MODE_REGISTRY mod-tetikleyici çakışmaları (skill'ler arası)")
+    add("[5] MODE_REGISTRY mode-trigger conflicts (cross-skill)")
     for c in reg_conf:
         add(f"  [{c['kind']}] '{c['a']}' ({c['a_skill']}.{c['a_mode']})  vs  "
             f"'{c['b']}' ({c['b_skill']}.{c['b_mode']})")
     if not reg_conf:
-        add("  (yok)")
+        add("  (none)")
     add("")
-    add("[6] Dil kapsamı boşlukları")
+    add("[6] Language coverage gaps")
     for s in SKILLS:
-        add(f"  {s:26s} TR tetikleyici sayısı: {len(tr_triggers[s])}")
+        add(f"  {s:26s} TR trigger count: {len(tr_triggers[s])}")
     add("")
-    add("[7] trigger-set.json doğrulaması")
+    add("[7] trigger-set.json validation")
     errs, info = validate_trigger_set(registry)
-    add(f"  toplam={info.get('total')}  dil dağılımı={info.get('by_lang')}  "
-        f"skill dağılımı={info.get('by_skill')}  çeldirici={info.get('distractors')}")
+    add(f"  total={info.get('total')}  language distribution={info.get('by_lang')}  "
+        f"skill distribution={info.get('by_skill')}  distractors={info.get('distractors')}")
     if errs:
         for e in errs:
-            add(f"  HATA: {e}")
+            add(f"  ERROR: {e}")
     else:
-        add("  SONUÇ: PASS")
+        add("  RESULT: PASS")
     add("")
-    add("[8] Statik tetikleyici simülasyonu (58 istem)")
+    add("[8] Static trigger simulation (58 prompts)")
     data = json.loads(TRIGGER_SET.read_text(encoding="utf-8")) if TRIGGER_SET.exists() else {"records": []}
     sim = simulate(trig, data.get("records", []))
     hit1 = miss = multi = 0
     for r in sim:
         skill_hits = sorted({s for s, _ in r["hits"]})
         tags = ", ".join(f"{s}'{t}'" for s, t in r["hits"]) or "—"
-        add(f"  {r['id']:11s} beklenen={str(r['expected_skill']):24s} "
-            f"eşleşme: {tags}")
+        add(f"  {r['id']:11s} expected={str(r['expected_skill']):24s} "
+            f"match: {tags}")
         if len(skill_hits) == 0:
             miss += 1
         elif len(skill_hits) == 1:
@@ -417,17 +417,17 @@ def build_report() -> dict:
         else:
             multi += 1
     add("")
-    add(f"  özet: tek-skill eşleşme={hit1}, çok-skill (belirsiz)={multi}, "
-        f"eşleşme-yok={miss} (toplam {len(sim)})")
+    add(f"  summary: single-skill match={hit1}, multi-skill (ambiguous)={multi}, "
+        f"no match={miss} (of {len(sim)})")
     wrong = [r for r in sim if r["expected_skill"] and
              {s for s, _ in r["hits"]} and r["expected_skill"] not in {s for s, _ in r["hits"]}]
     ds_fire = [r for r in sim if r["expected_skill"] is None and r["hits"]]
-    add(f"  uyarı: beklenen-skille hiç tetikle düşmeyen {len(wrong)} istem: "
+    add(f"  warning: {len(wrong)} prompts whose expected skill gets no trigger hit: "
         f"{[r['id'] for r in wrong]}")
-    add(f"  uyarı: tetik ateşleyen çeldirici {len(ds_fire)} istem: "
+    add(f"  warning: {len(ds_fire)} distractor prompts with a firing trigger: "
         f"{[(r['id'], r['hits']) for r in ds_fire]}")
     add("")
-    add("[9] Description'da eşleşmeyen pozitif istemler için MODE_REGISTRY geçişi")
+    add("[9] MODE_REGISTRY fallback for positive prompts unmatched in the description")
     no_desc = [r for r in sim if not r["hits"] and r["expected_skill"]]
     no_desc_ids = {r["id"] for r in no_desc}
     no_desc_orig = [x for x in data.get("records", []) if x["id"] in no_desc_ids]
@@ -437,12 +437,12 @@ def build_report() -> dict:
         sk == r["expected_skill"] and m.split("=")[0] == expected_modes[r["id"]]
         for sk, m, _ in r["hits"])]
     mismatched = [r["id"] for r in reg_result if r["hits"] and r not in reg_pass]
-    add(f"  yalnızca farklı skill/mod eşleşmesi: {mismatched}")
+    add(f"  matches to a different skill/mode only: {mismatched}")
     reg_fail = [r["id"] for r in reg_result if not r["hits"]]
     for r in reg_pass:
-        add(f"  {r['id']:11s} registry eşleşti: {r['hits']}")
-    add(f"  özet: registry hedefiyle eşleşen {len(reg_pass)}; iki düzeyde de tetikleyicisiz "
-        f"{len(reg_fail)} istem: {reg_fail}")
+        add(f"  {r['id']:11s} registry matched: {r['hits']}")
+    add(f"  summary: {len(reg_pass)} matched the registry target; {len(reg_fail)} prompts "
+        f"triggerless at both levels: {reg_fail}")
 
     json_out = {
         "triggers": trig,
@@ -465,9 +465,9 @@ def build_report() -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--json", metavar="PATH", help="makine-okur özeti bu dosyaya yaz")
+    ap.add_argument("--json", metavar="PATH", help="write the machine-readable summary to this file")
     ap.add_argument("--validate-only", action="store_true",
-                    help="yalnız trigger-set.json doğrulaması")
+                    help="validate trigger-set.json only")
     args = ap.parse_args()
 
     registry = parse_mode_registry()
@@ -481,7 +481,7 @@ def main() -> int:
     if args.json:
         Path(args.json).write_text(
             json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"\n[makine-okur özet yazıldı: {args.json}]")
+        print(f"\n[machine-readable summary written: {args.json}]")
     return 1 if out["trigger_set_validation"]["errors"] else 0
 
 

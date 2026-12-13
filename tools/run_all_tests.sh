@@ -1,25 +1,35 @@
 #!/usr/bin/env bash
-# run_all_tests.sh — Antigravity dağıtımı için uçtan uca test turu.
+# run_all_tests.sh — end-to-end test round for the Antigravity distribution.
 #
-# Katmanlar:
-#   1) Yeniden derleme (tools/build_antigravity.py, patched varyant)
-#   2) Paket doğrulama (tools/validate_package.py) — frontmatter, kapanış,
-#      parite (patch-manifest üzerinden), IPI fixture'ları, gövde bütçesi
-#   3) Upstream Agent Skills lint'i (description <= 1024)
-#   4) Tetik-seti doğrulama (tools/evals/routing_conflicts.py --validate-only)
-#   5) Zip paketleme + geri açma turu + açılan kopyanın yeniden doğrulanması
+# Layers:
+#   1) Rebuild (tools/build_antigravity.py, patched variant)
+#   2) Package validation (tools/validate_package.py) — frontmatter, closure,
+#      parity (via the patch manifest), IPI fixtures, body budget
+#   3) Upstream Agent Skills lint (description <= 1024)
+#   4) Trigger-set validation (tools/evals/routing_conflicts.py --validate-only)
+#   5) Zip packaging + unpack round + re-validation of the unpacked copy
 #
-# Not: Upstream pytest süiti (pytest scripts/ tests/) ayrı, uzun süren bir
-# turdur; bu betik onu kapsamaz. Opsiyonel flag:
-#   --with-upstream-pytest   upstream süitini de koştur (PATH ayarlı)
+# Note: the upstream pytest suite (pytest scripts/ tests/) is a separate, longer
+# round; this script does not cover it. Optional flag:
+#   --with-upstream-pytest   also run the upstream suite (PATH set up)
 set -euo pipefail
 export PYTHONDONTWRITEBYTECODE=1
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PY="${PYTHON:-$ROOT/.venv313/bin/python}"
+# Python resolution: $PYTHON wins; otherwise prefer the repo-local .venv313,
+# then the parent checkout's .venv313, then bare python3.
+if [ -n "${PYTHON:-}" ]; then
+  PY="$PYTHON"
+elif [ -x "$ROOT/.venv313/bin/python" ]; then
+  PY="$ROOT/.venv313/bin/python"
+elif [ -x "$ROOT/../.venv313/bin/python" ]; then
+  PY="$ROOT/../.venv313/bin/python"
+else
+  PY=python3
+fi
 [ -x "$PY" ] || PY=python3
 
-# tek sürüm kaynağı (tools/version.env)
+# single version source (tools/version.env)
 PORT_VERSION="$(grep -E '^PORT_VERSION=' "$ROOT/tools/version.env" | cut -d= -f2)"
 
 pin="$(sed -n 's/^UPSTREAM_COMMIT=//p' "$ROOT/tools/version.env")"

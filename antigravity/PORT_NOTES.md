@@ -1,66 +1,65 @@
 # Port Notes — Claude Code → Google Antigravity (v1.2.0, patched variant; upstream v3.24.5)
 
 *Technical notes on how this Antigravity distribution was produced and what
-differs from the upstream Claude Code plugin. Bilinçli sapmaların tam listesi:
-`PORT_PATCHES.md` + `manifest.patches.json`; sürüm geçmişi: `CHANGELOG-port.md`.*
+differs from the upstream Claude Code plugin. Full list of deliberate deviations:
+`PORT_PATCHES.md` + `manifest.patches.json`; version history: `CHANGELOG-port.md`.*
 
-## Kaynak / Source
+## Source
 
-- Upstream: <https://github.com/Imbad0202/academic-research-skills> — commit
-  kaydı `manifest.json` içinde (tam SHA) / full SHA recorded in `manifest.json`.
-- Upstream sürüm / version: **3.24.5** (5 skill, 35 mod).
-- Lisans / license: **CC-BY-NC-4.0** — © Cheng-I Wu ve katkıda bulunanlar.
-  Türkçe yönlendirme, izin denetimi ve yöntem düzeltmeleri PORT_PATCHES.md içinde açıklanır.
+- Upstream: <https://github.com/Imbad0202/academic-research-skills> — commit record
+  in `manifest.json` (full SHA).
+- Upstream version: **3.24.5** (5 skills, 35 modes).
+- License: **CC-BY-NC-4.0** — © Cheng-I Wu and contributors.
+  Turkish routing, consent checks and methodology corrections are documented in PORT_PATCHES.md.
 
-## Paketleme modeli / Packaging model
+## Packaging model
 
-Antigravity, Agent Skills standardını uygular: her skill **klasör başına**
-yüklenir ve `SKILL.md` içindeki kaynak yolları **skill klasörüne göre**
-çözülür. Upstream ise plugin biçimindedir: 5 skill klasörü repo kökünde durur
-ve kök seviyesindeki `scripts/`, `shared/`, `agents/` kaynaklarını kullanır.
+Antigravity implements the Agent Skills standard: each skill is loaded **per folder**
+and resource paths inside `SKILL.md` resolve **relative to the skill folder**.
+Upstream, by contrast, is plugin-shaped: the 5 skill folders sit at the repo root
+and use root-level `scripts/`, `shared/`, `agents/` resources.
 
-Bu nedenle her skill klasörü **kendi kendine yeterli** hale getirildi:
-`tools/build_antigravity.py`, her skill'in metinlerinde geçen her dosya
-referansının **transitif kapanışını** hesaplar ve aynı alt yol düzeniyle
-skill klasörüne kopyalar:
+Therefore every skill folder was made **self-contained**:
+`tools/build_antigravity.py` computes the **transitive closure** of every file
+reference appearing in a skill's texts and copies it into the skill folder under
+the same sub-path layout:
 
-- skill'in kendi içeriği (`SKILL.md`, `agents/`, `references/`, `templates/`,
-  `examples/`, `scripts/`) aynen korunur;
-- kök kaynakları (`scripts/…`, `shared/…`, kök `agents/…`) gerekli kesitiyle
-  `<skill>/scripts/…`, `<skill>/shared/…`, `<skill>/agents/…` altına kopyalanır;
-- çapraz-skill referansları (`deep-research` → `academic-paper/references/…`
-  gibi) `<skill>/academic-paper/references/…` altına gömülür;
-- `MODE_REGISTRY.md` her skill'e dahildir;
-- `docs/**` arka plan dokümanları yaprak olarak paketlenir (kapanış onların
-  referanslarını genişletmez — tarihi tasarım belgeleridir);
-- kayıt defterleri (`shared/contracts/capability/stage_capability_matrix.json`,
-  `degradation_registry.json`) da kapanışa dahildir — işaret ettikleri
-  doğrulama scriptleri pakete girer.
+- the skill's own content (`SKILL.md`, `agents/`, `references/`, `templates/`,
+  `examples/`, `scripts/`) is kept as-is;
+- root resources (`scripts/…`, `shared/…`, root `agents/…`) are copied in the
+  required slice under `<skill>/scripts/…`, `<skill>/shared/…`, `<skill>/agents/…`;
+- cross-skill references (such as `deep-research` → `academic-paper/references/…`)
+  are embedded under `<skill>/academic-paper/references/…`;
+- `MODE_REGISTRY.md` is included in every skill;
+- `docs/**` background documents are packaged as leaves (the closure does not
+  expand their references — they are historical design documents);
+- registries (`shared/contracts/capability/stage_capability_matrix.json`,
+  `degradation_registry.json`) are part of the closure too — the validation
+  scripts they point at enter the package.
 
-Sonuç: herhangi bir skill klasörünü tek başına skills dizinine koyarsanız
-çalışır. `manifest.json`, hangi upstream dosyasının hangi skill'e paketlendiğini
-listeler.
+Result: put any single skill folder alone into a skills directory and it works.
+`manifest.json` lists which upstream file was packaged into which skill.
 
-## Ne değişti? / What changed
+## What changed
 
-Beş SKILL.md girişinde kaynak bilgisi, çok dilli açıklama, yetki sınırları ve yönlendirme bulunur. İş akışı ayrıntıları aynı klasörün references dizinindedir. Yama kaydı manifest.patches.json içinde tutulur.
+The five SKILL.md entries carry source information, the multilingual description, authority boundaries and routing. Workflow details live in the same folder's references directory. The patch record is kept in manifest.patches.json.
 
-## Ne taşındı, ne etkinsizleşti? / Ported vs. degraded
+## What was ported vs. degraded
 
-| Upstream özelliği | Antigravity'deki karşılığı |
+| Upstream feature | Antigravity counterpart |
 |---|---|
-| 5 skill, 35 mod | ✅ Aynen; tetik ifadeleri + `/skill-adı` slash çağrısı |
-| Ajan kartları (`agents/*.md`) | ✅ Paket içinde; model dosyaları okuyup rolleri uygular |
-| Sözleşme-denetim scriptleri (`check_*.py`) | ✅ Paket içinde; `python3` varsa çalışır |
-| Opsiyonel çıktılar (DOCX via Pandoc, PDF via Tectonic) | ✅ Araç kuruluysa; yoksa Markdown + talimat |
-| Claude Code slash komutları (`/ars-abstract` vb.) | ♻️ Komut dosyaları Antigravity formatına çevrilmedi; her komutun karşılığı skill'in tetik ifadeleriyle ve mod adlarıyla verilir (örn. "abstract-only modunda özet yaz") |
-| `hooks/` — PreToolUse yazma-kapsamı koruması | Eklenti iki isteğe bağlı hook içerir. Ayrı beceri kurulumunda hooks/INSTALL-HOOKS.md izlenir. Ayrıştırma hatalarında işlem engellenmez. |
-| `${CLAUDE_PLUGIN_ROOT}` kaynak çözümü | ⚠️ Antigravity'de gerek yok; tüm yollar skill klasörüne göre çözülür |
-| Çapraz-model denetim transportları (Codex/Gemini doğrulayıcı CLI'ları) | ⚠️ İlgili CLI'lar makinede kuruluysa scriptler çalışır; kurulu değilse adım atlanır |
+| 5 skills, 35 modes | ✅ As-is; trigger phrases + `/skill-name` slash invocation |
+| Agent cards (`agents/*.md`) | ✅ In the package; model files read them and apply the roles |
+| Contract-audit scripts (`check_*.py`) | ✅ In the package; run when `python3` is available |
+| Optional outputs (DOCX via Pandoc, PDF via Tectonic) | ✅ When the tool is installed; otherwise Markdown + instructions |
+| Claude Code slash commands (`/ars-abstract` etc.) | ♻️ Command files were not translated to the Antigravity format; each command is served through the skill's trigger phrases and mode names (e.g. "write the abstract in abstract-only mode") |
+| `hooks/` — PreToolUse write-scope guard | The add-on ships two optional hooks. In a standalone skill install follow hooks/INSTALL-HOOKS.md. Parse failures never block an action. |
+| `${CLAUDE_PLUGIN_ROOT}` resource resolution | ⚠️ Not needed in Antigravity; all paths resolve relative to the skill folder |
+| Cross-model verification transports (Codex/Gemini verifier CLIs) | ⚠️ Scripts run when the respective CLIs are installed on the machine; the step is skipped otherwise |
 
-## Yeniden üretim
+## Reproducing the build
 
-Kaynak depoda Python 3.13 ile çalıştırın. ZIP dağıtımı derleme araçlarını içermez.
+Run from the source repository with Python 3.13. The ZIP distribution does not include the build tooling.
 
 ```bash
 git submodule update --init
@@ -68,4 +67,4 @@ python3 -m pip install -r requirements.txt
 REQUIRE_AGY=1 ./tools/run_all_tests.sh
 ```
 
-CLI testi çıkarılan eklentinin yapısını inceler. Canlı oturumlar için tools/evals/RUNBOOK.md dosyasını izleyin.
+The CLI test inspects the extracted plugin's structure. For live sessions follow tools/evals/RUNBOOK.md.

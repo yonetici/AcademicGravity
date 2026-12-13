@@ -37,8 +37,8 @@
 # --- decision helpers (each ends the script) ---------------------------------
 _allow() { printf '{"decision":"allow"}\n'; exit 0; }
 
-_DENY_REASON='ARS guard / ARS korumasi: skill klasorleri salt-okunurdur (read-only). Bu yola yazmak yerine degisikligi paket disinda yapin; guncelleme icin paketi yeniden kurun. / Skill folders are read-only assets; write outside the skills directories, or reinstall the package to update it.'
-_ASK_REASON='ARS guard / ARS korumasi: komut bir skill klasorune yaziyor gorunuyor; onay gerektirir. / This command appears to write into an ARS skill folder and needs explicit confirmation.'
+_DENY_REASON='ARS guard: skill folders are read-only assets. Instead of writing to this path, make your change outside the skills directories; to update, reinstall the package.'
+_ASK_REASON='ARS guard: this command appears to write into an ARS skill folder and needs explicit confirmation.'
 
 _deny()  { printf '{"decision":"deny","reason":"%s"}\n' "$_DENY_REASON"; exit 0; }
 _ask()   { printf '{"decision":"ask","reason":"%s"}\n' "$_ASK_REASON"; exit 0; }
