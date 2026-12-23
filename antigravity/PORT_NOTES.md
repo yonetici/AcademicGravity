@@ -1,4 +1,4 @@
-# Port Notes — Claude Code → Google Antigravity (v1.2.0, patched variant; upstream v3.24.5)
+# Port Notes — Claude Code → Google Antigravity (v1.3.0, patched variant; upstream v3.24.5)
 
 *Technical notes on how this Antigravity distribution was produced and what
 differs from the upstream Claude Code plugin. Full list of deliberate deviations:

@@ -10,21 +10,24 @@ Antigravity skills for academic research.
 | `antigravity/` | The delivered distribution: 5 skill folders + docs + hooks + manifests |
 | `tools/` | Build, validation, extraction, packaging and evals tooling |
 | `audit/` | Independent audit reports (evidence-backed findings) |
-| `upstream/` | NOT included — you clone it yourself (see below) |
+| `upstream/` | Pinned git submodule (`git submodule update --init`; never edited directly) |
 
 ## Development setup
 
 ```bash
-# 1. Clone this repo
-git clone https://github.com/yonetici/AcademicGravity.git
+# 1. Clone this repo with its pinned upstream submodule
+git clone --recurse-submodules https://github.com/yonetici/AcademicGravity.git
 cd AcademicGravity
 
-# 2. Clone the upstream reference (required by build/validate tools; never modified)
-git clone https://github.com/Imbad0202/academic-research-skills.git upstream
+# (Or, in an existing clone, initialize/update the submodule)
+git submodule update --init
 
-# 3. Python env for the tooling
-python3 -m venv .venv313
-.venv313/bin/pip install pyyaml jsonschema ruamel-yaml openpyxl pypdf defusedxml pytest
+# 2. Python env for the build & validation tooling
+python3.13 -m venv .venv313
+.venv313/bin/python -m pip install -r requirements.txt
+
+# Optional: only needed if you also run `--with-upstream-pytest`
+# .venv313/bin/python -m pip install ruamel-yaml openpyxl pypdf defusedxml pytest
 ```
 
 ## The one rule that matters
@@ -47,7 +50,10 @@ tools/run_all_tests.sh          # build → extract → 172 checks → lint → 
 Every divergence from upstream is recorded automatically in
 `antigravity/manifest.patches.json` and must be described in
 `antigravity/PORT_PATCHES.md` + `antigravity/CHANGELOG-port.md`.
-Bump `tools/version.env` for a release; `tools/check_release.py` guards consistency.
+Bump `tools/version.env` for a release and update the localized `README*.md`,
+`antigravity/INSTALL.md`, `antigravity/PORT_NOTES.md`, `antigravity/QUICKSTART.md`,
+and `antigravity/CHANGELOG-port.md` entries together; `tools/run_all_tests.sh`
+and `tools/validate_package.py` guard consistency.
 
 ## Pull requests
 

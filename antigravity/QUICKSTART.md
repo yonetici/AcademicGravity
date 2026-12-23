@@ -3,7 +3,7 @@
 > Before uploading a confidential peer-review file, verify the journal's AI consent and data-processing terms. Use synthetic text on your first attempt.
 
 **Install in five steps; the sixth is troubleshooting.**
-*Port v1.2.0 · upstream v3.24.5.*
+*Port v1.3.0 · upstream v3.24.5.*
 
 ---
 

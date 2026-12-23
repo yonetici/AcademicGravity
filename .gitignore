@@ -1,5 +1,3 @@
-# upstream reference clone (contributors fetch it themselves — see CONTRIBUTING.md)
-upstream/
 # build artifacts & archives (attached to GitHub Releases instead)
 plugin-build/
 *.zip

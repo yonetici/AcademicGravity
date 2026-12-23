@@ -6,7 +6,7 @@
 
 Empieza con una pregunta, un conjunto de registros o un borrador. Puedes resolver una tarea concreta o avanzar hasta la revisión del manuscrito con controles en cada etapa.
 
-[**v1.2.0**](https://github.com/yonetici/AcademicGravity/releases/tag/v1.2.0) · [Verificación](audit/release-v12.md) · [Ejemplos](antigravity/EXAMPLES-PROMPTS.md) · [Cambios](antigravity/CHANGELOG-port.md) · [Contribuir](CONTRIBUTING.md)
+[**v1.3.0**](https://github.com/yonetici/AcademicGravity/releases/tag/v1.3.0) · [Verificación](audit/release-v13.md) · [Ejemplos](antigravity/EXAMPLES-PROMPTS.md) · [Cambios](antigravity/CHANGELOG-port.md) · [Contribuir](CONTRIBUTING.md)
 
 | Habilidad|Cuándo usarla |
 |---|---|
@@ -20,14 +20,14 @@ Empieza con una pregunta, un conjunto de registros o un borrador. Puedes resolve
 
 Descarga y descomprime un solo ZIP. El complemento incluye un aviso de inicio de sesión y un control de escritura. Para un solo proyecto puedes usar las habilidades independientes. Ejecuta los comandos del complemento desde el directorio que contiene la carpeta extraída.
 
-### [Complemento · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.2.0/academic-research-skills-plugin-v1.2.0.zip)
+### [Complemento · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.3.0/academic-research-skills-plugin-v1.3.0.zip)
 
 ```bash
 agy plugin validate --strict ./academic-research-skills
 agy plugin install ./academic-research-skills
 ```
 
-### [Habilidades independientes · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.2.0/academic-research-skills-antigravity-v1.2.0.zip)
+### [Habilidades independientes · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.3.0/academic-research-skills-antigravity-v1.3.0.zip)
 
 Desde la raíz del proyecto, sustituye la ruta de ejemplo por la del instalador. Usa `--global` para todos los proyectos.
 

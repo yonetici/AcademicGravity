@@ -6,7 +6,7 @@
 
 Parti da una domanda di ricerca, da un elenco di riferimenti o da una bozza. Puoi svolgere una singola attività o seguire il manoscritto fino alla revisione, verificando ogni fase.
 
-[**v1.2.0**](https://github.com/yonetici/AcademicGravity/releases/tag/v1.2.0) · [Verifica](audit/release-v12.md) · [Esempi](antigravity/EXAMPLES-PROMPTS.md) · [Modifiche](antigravity/CHANGELOG-port.md) · [Contribuire](CONTRIBUTING.md)
+[**v1.3.0**](https://github.com/yonetici/AcademicGravity/releases/tag/v1.3.0) · [Verifica](audit/release-v13.md) · [Esempi](antigravity/EXAMPLES-PROMPTS.md) · [Modifiche](antigravity/CHANGELOG-port.md) · [Contribuire](CONTRIBUTING.md)
 
 | Competenza|Quando usarla |
 |---|---|
@@ -20,14 +20,14 @@ Parti da una domanda di ricerca, da un elenco di riferimenti o da una bozza. Puo
 
 Scarica ed estrai un solo ZIP. Il plugin include un avviso di inizio sessione e un controllo delle operazioni di scrittura. Per un singolo progetto puoi usare le competenze autonome. Esegui i comandi del plugin dalla directory che contiene la cartella estratta.
 
-### [Plugin · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.2.0/academic-research-skills-plugin-v1.2.0.zip)
+### [Plugin · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.3.0/academic-research-skills-plugin-v1.3.0.zip)
 
 ```bash
 agy plugin validate --strict ./academic-research-skills
 agy plugin install ./academic-research-skills
 ```
 
-### [Competenze autonome · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.2.0/academic-research-skills-antigravity-v1.2.0.zip)
+### [Competenze autonome · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.3.0/academic-research-skills-antigravity-v1.3.0.zip)
 
 Dalla radice del progetto sostituisci il percorso di esempio con quello dello script di installazione. Usa `--global` per tutti i progetti.
 

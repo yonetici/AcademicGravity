@@ -1,6 +1,27 @@
 # NOTICE
 
-## Personal Project Statement
+## Adaptation and Modifications (AcademicGravity)
+
+**AcademicGravity** is a Google Antigravity port and adaptation of
+[academic-research-skills](https://github.com/Imbad0202/academic-research-skills)
+by Cheng-I Wu (Imbad0202), licensed under **CC BY-NC 4.0** (see [LICENSE](LICENSE)).
+
+In accordance with CC BY-NC 4.0 Section 3(a)(1)(B), all modifications made in this
+port — including self-contained skill packaging, progressive-disclosure mode
+extraction, multilingual trigger additions, methodology and consent patches,
+Antigravity lifecycle hooks, and integrated upstream PRs — are documented in:
+
+- [antigravity/PORT_PATCHES.md](antigravity/PORT_PATCHES.md) and `antigravity/manifest.patches.json`
+- [antigravity/CHANGELOG-port.md](antigravity/CHANGELOG-port.md)
+- [audit/upstream-pr-triage.md](audit/upstream-pr-triage.md)
+
+The original upstream notice is preserved verbatim below.
+
+---
+
+## Original Upstream Notice
+
+### Personal Project Statement
 
 This project (academic-research-skills) is a personal project by Cheng-I Wu (Imbad0202).
 

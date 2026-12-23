@@ -6,7 +6,7 @@
 
 Bir araştırma sorusu, kayıt listesi veya taslakla başlayın. Tek bir görevi seçebilir ya da makalenizi her aşamada kontrol ederek revizyona kadar ilerleyebilirsiniz.
 
-[**v1.2.0**](https://github.com/yonetici/AcademicGravity/releases/tag/v1.2.0) · [Doğrulama](audit/release-v12.md) · [Örnekler](antigravity/EXAMPLES-PROMPTS.md) · [Değişiklikler](antigravity/CHANGELOG-port.md) · [Katkı](CONTRIBUTING.md)
+[**v1.3.0**](https://github.com/yonetici/AcademicGravity/releases/tag/v1.3.0) · [Doğrulama](audit/release-v13.md) · [Örnekler](antigravity/EXAMPLES-PROMPTS.md) · [Değişiklikler](antigravity/CHANGELOG-port.md) · [Katkı](CONTRIBUTING.md)
 
 | Beceri|Ne zaman kullanılır? |
 |---|---|
@@ -20,14 +20,14 @@ Bir araştırma sorusu, kayıt listesi veya taslakla başlayın. Tek bir görevi
 
 Tek bir ZIP indirip açın. Eklenti, oturum duyurusu ve yazma denetimi içerir. Tek proje için bağımsız becerileri seçebilirsiniz. Eklenti komutlarını açılan klasörün bulunduğu üst dizinde çalıştırın.
 
-### [Eklenti · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.2.0/academic-research-skills-plugin-v1.2.0.zip)
+### [Eklenti · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.3.0/academic-research-skills-plugin-v1.3.0.zip)
 
 ```bash
 agy plugin validate --strict ./academic-research-skills
 agy plugin install ./academic-research-skills
 ```
 
-### [Bağımsız beceriler · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.2.0/academic-research-skills-antigravity-v1.2.0.zip)
+### [Bağımsız beceriler · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.3.0/academic-research-skills-antigravity-v1.3.0.zip)
 
 Proje kökünde örnek yolu kurulum betiğinin gerçek yoluyla değiştirin. Tüm projeler için `--global` kullanın.
 

@@ -76,7 +76,7 @@ python3 -c "import yaml, jsonschema, ruamel.yaml, openpyxl, pypdf, defusedxml; p
 **Extracting from the zip:**
 
 ```bash
-unzip academic-research-skills-antigravity-v1.2.0.zip -d ars && cd ars
+unzip academic-research-skills-antigravity-v1.3.0.zip -d ars && cd ars
 ```
 
 > **Workspace scope warning:** `/full/path/to/package/install.sh --workspace`
