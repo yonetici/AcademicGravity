@@ -6,7 +6,7 @@
 
 Bir araştırma sorusu, kayıt listesi veya taslakla başlayın. Tek bir görevi seçebilir ya da makalenizi her aşamada kontrol ederek revizyona kadar ilerleyebilirsiniz.
 
-[**v1.3.0**](https://github.com/yonetici/AcademicGravity/releases/tag/v1.3.0) · [Doğrulama](audit/release-v13.md) · [Örnekler](antigravity/EXAMPLES-PROMPTS.md) · [Değişiklikler](antigravity/CHANGELOG-port.md) · [Katkı](CONTRIBUTING.md)
+[**v1.4.0**](https://github.com/yonetici/AcademicGravity/releases/tag/v1.4.0) · [Doğrulama](audit/release-v14.md) · [Canlı Kontrol](tools/evals/LIVE-QUICKCHECK.md) · [Örnekler](antigravity/EXAMPLES-PROMPTS.md) · [Değişiklikler](antigravity/CHANGELOG-port.md) · [Katkı](CONTRIBUTING.md)
 
 | Beceri|Ne zaman kullanılır? |
 |---|---|
@@ -16,18 +16,29 @@ Bir araştırma sorusu, kayıt listesi veya taslakla başlayın. Tek bir görevi
 | `academic-paper-reviewer` | Hakem değerlendirmesini simüle etmek ve revizyonları kontrol etmek için. |
 | `academic-pipeline` | Araştırma, yazım, değerlendirme ve revizyon aşamalarını birlikte yönetmek için. |
 
+## Neden upstream yerine AcademicGravity?
+
+| Özellik | Upstream (`academic-research-skills`) | AcademicGravity (v1.4.0) |
+|---|---|---|
+| Platform uyumu | Claude Code eklenti düzeni | 5 bağımsız Antigravity becerisi + katı `agy plugin validate` |
+| Güvenlik kancaları | Claude Code hooks | Antigravity `SessionStart` uyarısı + `PreToolUse` yazma koruması |
+| Giriş token yükü | 5 `SKILL.md` toplam ~30 bin kelime | Aşamalı yükleme ile ~13 bin kelime (tümü < 24 KB / 5 bin kelime) |
+| Metodoloji ve etik | Upstream tabanı | Literatür destekli ROBINS-I, REML/HK, GRADE, sıfır-hücre + GDPR/KVKK onay kapıları |
+| Çok dilli tetikleme | Ağırlıklı İngilizce | Yerleşik Türkçe tetikleyiciler + 5 dilde README + çakışma önleyici negatif tetikler |
+| Sürüm doğrulaması | Upstream pytest | 172 otomatik paket kontrolü + 58 istemli statik yönlendirme + SHA-256 özetleri |
+
 ## Bir paket seçip kurun
 
 Tek bir ZIP indirip açın. Eklenti, oturum duyurusu ve yazma denetimi içerir. Tek proje için bağımsız becerileri seçebilirsiniz. Eklenti komutlarını açılan klasörün bulunduğu üst dizinde çalıştırın.
 
-### [Eklenti · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.3.0/academic-research-skills-plugin-v1.3.0.zip)
+### [Eklenti · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.4.0/academic-research-skills-plugin-v1.4.0.zip)
 
 ```bash
 agy plugin validate --strict ./academic-research-skills
 agy plugin install ./academic-research-skills
 ```
 
-### [Bağımsız beceriler · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.3.0/academic-research-skills-antigravity-v1.3.0.zip)
+### [Bağımsız beceriler · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.4.0/academic-research-skills-antigravity-v1.4.0.zip)
 
 Proje kökünde örnek yolu kurulum betiğinin gerçek yoluyla değiştirin. Tüm projeler için `--global` kullanın.
 

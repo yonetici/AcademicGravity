@@ -1,7 +1,7 @@
 {
   "variant": "patched",
-  "port_version": "1.3.0",
-  "upstream_version": "3.24.5",
+  "port_version": "1.4.0",
+  "upstream_version": "3.24.7",
   "note": "files here intentionally differ from upstream; validator checks patched_md5",
   "patches": {
     "M1-robins-i-overall": "ROBINS-I overall judgment must follow the official Table 3 threshold rules across all domains (Sterne 2016, BMJ i4919), not a mechanical 'most severe domain' rule.",
@@ -132,8 +132,8 @@
       ]
     },
     "academic-paper-reviewer/SKILL.md": {
-      "upstream_md5": "25b18468c70b6fe20cb2c1593a454d64",
-      "patched_md5": "68840133f6399ed87c2328369bfcaccd",
+      "upstream_md5": "d1fdbe0b322b1e81ef417774093a3641",
+      "patched_md5": "cc8196ef1565ec874a801ffe2ee2c79c",
       "patches": [
         "AG12",
         "PD5",
@@ -157,8 +157,8 @@
       ]
     },
     "academic-paper/SKILL.md": {
-      "upstream_md5": "beb319c28075a07e07f252b7472f93ea",
-      "patched_md5": "d908cccff27105dce40b6494d343f53e",
+      "upstream_md5": "e85b8bffef4e04a44f70fc29a8db53b2",
+      "patched_md5": "f3217a608bf796627c6608903b665361",
       "patches": [
         "AG12",
         "PD1",
@@ -176,8 +176,8 @@
       "new_file": true
     },
     "academic-paper/references/mode_selection_guide.md": {
-      "upstream_md5": "32b82d240b6f7f971910b457fb32759c",
-      "patched_md5": "99a49ac7ad21be53373de4bdbbdbcd0d",
+      "upstream_md5": "52fc04a683417d48347c8dab317547c4",
+      "patched_md5": "103db2ad03fba8cc4fbbfee09a7e765c",
       "patches": [
         "PD4"
       ]
@@ -198,8 +198,8 @@
       ]
     },
     "academic-pipeline/SKILL.md": {
-      "upstream_md5": "24b6779101987a2fe1d18baecef571a7",
-      "patched_md5": "d6c71c69a0b0c36231526da3a8c8ab86",
+      "upstream_md5": "b39944005dde7f1c0cb7dadf745e399b",
+      "patched_md5": "1d57a77892e0fcf697d404c289688756",
       "patches": [
         "AG12",
         "PD7"
@@ -222,8 +222,8 @@
       ]
     },
     "deep-research/SKILL.md": {
-      "upstream_md5": "8e6d386e58e3b7a45e841d69170cd277",
-      "patched_md5": "094184e035575a6a2146dde0cfac2cc1",
+      "upstream_md5": "012abf5626f15fe4c1044d247490bc02",
+      "patched_md5": "1832e91ec7a81c744c5a9919635fcfdd",
       "patches": [
         "AG12",
         "PD3",
@@ -312,6 +312,14 @@
     "academic-paper-reviewer/references/ag-agent-team-7-agents.md": {
       "upstream_md5": null,
       "patched_md5": "3a56184e822ce1abb6e015b4b5271cf6",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-paper-reviewer/references/ag-anti-patterns.md": {
+      "upstream_md5": null,
+      "patched_md5": "4005d620d6369d62bbdf862c4da120ad",
       "patches": [
         "AG12"
       ],
@@ -508,6 +516,14 @@
       ],
       "new_file": true
     },
+    "academic-paper/references/ag-anti-patterns.md": {
+      "upstream_md5": null,
+      "patched_md5": "3dec260508d6a51d35910a94681a4393",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
     "academic-paper/references/ag-citation-check-mode.md": {
       "upstream_md5": null,
       "patched_md5": "ad1d90ea43fc126a9578c93c1b15c077",
@@ -566,7 +582,7 @@
     },
     "academic-paper/references/ag-orchestration-workflow-8-phases.md": {
       "upstream_md5": null,
-      "patched_md5": "3e4634ade068be7e47e2bf39596837e1",
+      "patched_md5": "e583bdb36559fc6d5748a6968d0a174c",
       "patches": [
         "AG12"
       ],
@@ -606,7 +622,7 @@
     },
     "academic-paper/references/ag-quality-standards.md": {
       "upstream_md5": null,
-      "patched_md5": "c96c578c14642613063e59c60fae5219",
+      "patched_md5": "3ede79547f8cb69d1e6e8e1ca7e4362c",
       "patches": [
         "AG12"
       ],
@@ -710,6 +726,14 @@
     "academic-pipeline/references/ag-agent-team-5-agents.md": {
       "upstream_md5": null,
       "patched_md5": "c2f1f995220c8b26398ca5a6134fed79",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "academic-pipeline/references/ag-anti-patterns.md": {
+      "upstream_md5": null,
+      "patched_md5": "d841466da85ff17027096a1be601a089",
       "patches": [
         "AG12"
       ],
@@ -885,7 +909,7 @@
     },
     "academic-pipeline/references/ag-version-info.md": {
       "upstream_md5": null,
-      "patched_md5": "5bb9a74fa505330095be4030e7146b64",
+      "patched_md5": "e2e7cf56c261369b09f60055f8a10a4f",
       "patches": [
         "AG12"
       ],
@@ -932,6 +956,14 @@
     "deep-research/references/ag-agent-team-13-agents.md": {
       "upstream_md5": null,
       "patched_md5": "deff5f8a767c01d22c16dc0ece80f492",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "deep-research/references/ag-anti-patterns.md": {
+      "upstream_md5": null,
+      "patched_md5": "73dd150ece3ab7112c469312054289c5",
       "patches": [
         "AG12"
       ],
@@ -1121,8 +1153,8 @@
       ]
     },
     "sr-screener/SKILL.md": {
-      "upstream_md5": "68c802abdcc346172760a7319f0a15d1",
-      "patched_md5": "419abbc5da220e6602c12337a0fa5f59",
+      "upstream_md5": "3cf8abefbf55d19bd2d87d9798cd6e1a",
+      "patched_md5": "0fb2ccc3110563277efdc9cf7c63b0a8",
       "patches": [
         "AG12"
       ]
@@ -1164,6 +1196,14 @@
     "sr-screener/references/ag-agent-team-4-agents.md": {
       "upstream_md5": null,
       "patched_md5": "bea60d80410fc55f52898c99e6e783e4",
+      "patches": [
+        "AG12"
+      ],
+      "new_file": true
+    },
+    "sr-screener/references/ag-anti-patterns.md": {
+      "upstream_md5": null,
+      "patched_md5": "cae453cfdb2d80dbf1d4e4e35c2dbab7",
       "patches": [
         "AG12"
       ],
@@ -1243,7 +1283,7 @@
     },
     "sr-screener/references/ag-running-the-scripts.md": {
       "upstream_md5": null,
-      "patched_md5": "acabc3848b57195c86514c95e5230c98",
+      "patched_md5": "310e44aaf54094864dfa8fec5047a730",
       "patches": [
         "AG12"
       ],

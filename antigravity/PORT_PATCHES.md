@@ -3,7 +3,7 @@
 *PORT_PATCHES.md — every point where the patched variant deliberately deviates from upstream.*
 *Machine-readable counterpart: `manifest.patches.json` (the validator verifies parity through it).*
 
-Upstream reference: v3.24.5, commit `8eb8669` + integration branch `integration-1.3.0` @ `fb49022cfb37` (PR merges below) · Port: **v1.3.0 (patched)** · License: CC-BY-NC-4.0 (© Cheng-I Wu)
+Upstream reference: v3.24.7, tag `1b5183b9` + integration branch `integration-1.4.0` @ `ecde10b9faa1` (only #1020 and #1004 remain outside upstream main) · Port: **v1.4.0 (patched)** · License: CC-BY-NC-4.0 (© Cheng-I Wu)
 
 ## A. Methodology corrections (literature-backed; team methodology-reviewer findings M1–M3, M5)
 

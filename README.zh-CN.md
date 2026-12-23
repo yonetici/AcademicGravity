@@ -6,7 +6,7 @@
 
 从一个研究问题、一批文献记录或一篇初稿开始。你可以只处理一项任务，也可以在每个阶段检查结果，逐步完成论文修订。
 
-[**v1.3.0**](https://github.com/yonetici/AcademicGravity/releases/tag/v1.3.0) · [验证报告](audit/release-v13.md) · [示例](antigravity/EXAMPLES-PROMPTS.md) · [更新日志](antigravity/CHANGELOG-port.md) · [参与贡献](CONTRIBUTING.md)
+[**v1.4.0**](https://github.com/yonetici/AcademicGravity/releases/tag/v1.4.0) · [验证报告](audit/release-v14.md) · [示例](antigravity/EXAMPLES-PROMPTS.md) · [更新日志](antigravity/CHANGELOG-port.md) · [参与贡献](CONTRIBUTING.md)
 
 | 技能|适用场景 |
 |---|---|
@@ -20,14 +20,14 @@
 
 只需下载并解压一个 ZIP 文件。插件包含会话启动提示和写入检查。若仅在单个项目中使用，可选择独立技能包。请在解压所得文件夹的上级目录运行插件命令。
 
-### [插件 · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.3.0/academic-research-skills-plugin-v1.3.0.zip)
+### [插件 · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.4.0/academic-research-skills-plugin-v1.4.0.zip)
 
 ```bash
 agy plugin validate --strict ./academic-research-skills
 agy plugin install ./academic-research-skills
 ```
 
-### [独立技能包 · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.3.0/academic-research-skills-antigravity-v1.3.0.zip)
+### [独立技能包 · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.4.0/academic-research-skills-antigravity-v1.4.0.zip)
 
 在项目根目录运行以下命令，将示例路径替换为安装脚本的实际路径。若要用于所有项目，请改用 `--global`。
 

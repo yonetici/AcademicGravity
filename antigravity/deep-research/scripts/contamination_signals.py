@@ -255,7 +255,9 @@ def _cached_verdict_detailed(
         and cached.get("decision_version") == RESOLVER_DECISION_VERSION
         and (
             not require_match_source or not cached["matched"]
-            or cached.get("matched_by") in ("doi", "title")
+            # A title match can follow a failed ID lookup.
+            or cached.get("matched_by") == "title"
+            or (cached.get("matched_by") == "doi" and cached.get("queried_by") == "id")
         )
         and (
             not require_queried_by
@@ -666,14 +668,19 @@ def resolve_arxiv_detailed(
 
 
 def _resolve_s2(entry: Mapping[str, Any], client) -> tuple[bool, str | None, str]:
-    # A subclass can override lookup to supply offline data. Honor the closest
-    # implementation unless it also supplies match provenance.
-    implementation = next(
-        (cls for cls in type(client).__mro__
-         if "lookup" in vars(cls) or "lookup_with_match_source" in vars(cls)),
-        None,
-    )
-    if implementation is not None and "lookup_with_match_source" in vars(implementation):
+    # Honor lookup overrides, preferring provenance when the closest
+    # implementation supplies it and the default adapter has not been replaced.
+    implementation = getattr(client, "__dict__", {})
+    if "lookup" not in implementation and "lookup_with_match_source" not in implementation:
+        implementation = next(
+            (vars(cls) for cls in type(client).__mro__
+             if "lookup" in vars(cls) or "lookup_with_match_source" in vars(cls)),
+            {},
+        )
+    if "lookup_with_match_source" in implementation and (
+        "_default_lookup" not in implementation
+        or implementation["lookup"] is implementation["_default_lookup"]
+    ):
         result, matched_by = client.lookup_with_match_source(entry)
     else:
         result, matched_by = client.lookup(entry), None

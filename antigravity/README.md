@@ -4,13 +4,13 @@
 
 **Google Antigravity skill package for academic research, writing, peer review and pipeline orchestration.**
 
-> This is a self-contained Antigravity port of [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) v3.24.5
+> This is a self-contained Antigravity port of [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) v3.24.7
 > (originally a Claude Code plugin), shipped as 5 self-contained skills.
 > The original work belongs to Cheng-I Wu; this distribution is published under the
 > **CC-BY-NC-4.0** license with attribution preserved.
 >
 > Upstream author: Cheng-I Wu. Distributed under CC-BY-NC-4.0 with attribution.
-> **Port v1.3.0 (patched variant)** — distribution with slimmed entry files.
+> **Port v1.4.0 (patched variant)** — distribution with slimmed entry files.
 > Change list: `CHANGELOG-port.md` · deviations from upstream: `PORT_PATCHES.md`.
 
 ---
@@ -22,7 +22,7 @@
 | `deep-research` | v2.12.1 | 13-agent deep-research team — 8 modes (full research, quick brief, literature review, fact-check, systematic review + meta-analysis, Socratic guidance…) |
 | `academic-paper` | v3.3.1 | 12-agent academic writing line — 11 modes (draft, plan, outline, revision, abstract, citation check, LaTeX/DOCX/PDF output…) |
 | `academic-paper-reviewer` | v1.11.1 | Role-separated 5-person review panel (Journal-Fit + 3 reviewers + Devil's Advocate) — 6 modes |
-| `academic-pipeline` | v3.24.5 | Research → writing → integrity check → review → revision → final: a 10-stage orchestrator |
+| `academic-pipeline` | v3.24.7 | Research → writing → integrity check → review → revision → final: a 10-stage orchestrator |
 | `sr-screener` | v1.0.0 | Protocol-driven screening (title/abstract/full-text), double-blind review + adjudication, PRISMA 2020, RIS/PubMed/WoS/CSV reading |
 
 Total: **5 skills · 35 modes · 40+ prompt roles (agent cards)**.

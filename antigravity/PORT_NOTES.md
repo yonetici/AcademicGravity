@@ -1,4 +1,4 @@
-# Port Notes — Claude Code → Google Antigravity (v1.3.0, patched variant; upstream v3.24.5)
+# Port Notes — Claude Code → Google Antigravity (v1.4.0, patched variant; upstream v3.24.7)
 
 *Technical notes on how this Antigravity distribution was produced and what
 differs from the upstream Claude Code plugin. Full list of deliberate deviations:
@@ -8,7 +8,7 @@ differs from the upstream Claude Code plugin. Full list of deliberate deviations
 
 - Upstream: <https://github.com/Imbad0202/academic-research-skills> — commit record
   in `manifest.json` (full SHA).
-- Upstream version: **3.24.5** (5 skills, 35 modes).
+- Upstream version: **3.24.7** (5 skills, 35 modes).
 - License: **CC-BY-NC-4.0** — © Cheng-I Wu and contributors.
   Turkish routing, consent checks and methodology corrections are documented in PORT_PATCHES.md.
 

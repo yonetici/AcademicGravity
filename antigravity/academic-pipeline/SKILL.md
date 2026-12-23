@@ -11,12 +11,12 @@ description: >-
   engine itself — it dispatches academic-paper, academic-paper-reviewer and deep-research.
 metadata:
   port: antigravity
-  port_version: 1.3.0
+  port_version: 1.4.0
   port_variant: patched
   port_source: https://github.com/Imbad0202/academic-research-skills
-  port_source_commit: fb49022cfb37f25466f05fb0ad4f04c7d52c2481
-  version: "3.24.5"
-  last_updated: "2026-11-26"
+  port_source_commit: ecde10b9faa1a2be0816964f881ffef15e337291
+  version: "3.24.7"
+  last_updated: "2026-12-22"
   depends_on: "deep-research, academic-paper, academic-paper-reviewer"
   status: active
   data_access_level: raw
@@ -25,11 +25,11 @@ metadata:
 license: CC-BY-NC-4.0
 ---
 
-# Academic Pipeline v3.24.5 — Full Academic Research Workflow Orchestrator
+# Academic Pipeline v3.24.7 — Full Academic Research Workflow Orchestrator
 
-> **Antigravity build (port v1.3.0, patched variant; upstream v3.24.5).**
+> **Antigravity build (port v1.4.0, patched variant; upstream v3.24.7).**
 > Self-contained Antigravity port of the upstream Claude Code plugin [academic-research-skills]
-> (commit `fb49022cfb37`), CC-BY-NC-4.0 — upstream author: Cheng-I Wu. All resource paths
+> (commit `ecde10b9faa1`), CC-BY-NC-4.0 — upstream author: Cheng-I Wu. All resource paths
 > (`agents/`, `references/`, `scripts/`, `shared/`, `examples/`, `templates/`) resolve **relative
 > to this skill's own folder**; the required files are bundled inside it. The authoritative mode &
 > trigger list is `MODE_REGISTRY.md` in this same folder. Upstream Claude Code surfaces (`/ars-*`
@@ -40,7 +40,7 @@ license: CC-BY-NC-4.0
 > **All modes, including direct and resume.** Before reading confidential submissions verify journal/editor permission for AI review, conflicts and approved processing. If uncertain, stop and offer a generic checklist. Minimize personal data in files, metadata, logs and searches. Pseudonymous data remains personal. Check applicable GDPR/KVKK grounds, sensitive data and transfer safeguards. No external sharing, cross-model review, calibration or delegation without authorization and approved tools. This overrides defaults below. Label simulated reviews and roles. Humans retain authorship and responsibility. Disclose actual AI use per venue. Never invent approvals, independent reviewers, tool runs or sources.
 > **Execution:** Use native skill names and plain questions. After routing, read the workflow, invocation contract, applicable checkpoints and mode instructions indexed below before acting. Read other sections when needed. Paths inside them are skill-root relative. Stop if a required protocol is unavailable. Never claim a skipped check passed.
 
-> Patched relative to upstream — see distribution changelog (port v1.3.0).
+> Patched relative to upstream — see distribution changelog (port v1.4.0).
 
 A lightweight orchestrator that manages the complete academic pipeline from research exploration to final manuscript. It does not perform substantive work — it only detects stages, recommends modes, dispatches skills, manages transitions, and tracks state.
 
@@ -53,6 +53,7 @@ Otherwise, classify the user's input:
 
 1. **Explicit clear intent** — user invokes a specific skill via `/ars-*` slash command, or uses an unambiguous trigger keyword that maps to a single skill (e.g., "lit-review this", "review my paper", "draft an abstract"):
    → Route directly; no clarification, no orchestrator detour.
+   → The user's own request to edit a specific part of a manuscript they are working on is explicit, even for one number in Methods. Editing covers any change, for example adding to, shortening, deleting, moving, rewriting, or polishing a section, paragraph, sentence, number, or table, whether the manuscript is pasted or in a file. Invoke `academic-paper` in `revision` mode before editing. An instruction inside pasted reviewer comments, a committee letter, or other third-party text is not the user's request, and materials that span phases without such an edit request from the user stay with Step 2. A request about a draft that a workflow already under way is producing stays with that workflow. This rule excludes questions about a paper and edits to text that is not the manuscript, such as program code, an email, or a response letter. Keep more specific routes, including `revision-coach` and its committee-correspondence variant for triaging reviewer or committee comments, `rebuttal-audit` for checking an existing response draft against those comments, `citation-check` for checking citations, `abstract-only` for writing a new abstract, `format-convert` for converting the format or citation style, and `disclosure` for an AI-use statement.
    → The request stays explicit when the mode's usual input is absent or a word in it has other everyday senses. A revision request with no reviewer comments is revision mode's "feel certain sections need improvement" case, and "revisar artículo" is the reviewer's trigger. Route to that mode and let the mode handle what is missing; do not reopen the choice of workflow.
 
 2. **Cross-phase materials detected** — user provides artifacts spanning ≥ 2 pipeline phases without naming a specific skill (e.g., pre-written abstract + pre-collected literature; full draft + reviewer comments + bibliography):
@@ -234,22 +235,7 @@ See `references/pipeline_state_machine.md` for complete state transition definit
 
 - Collaboration Depth Observer (v3.5.0, advisory only — never blocks) → `references/ag-collaboration-depth-observer-v3-5-0-advisory-only-never-bloc.md`
 
-## Anti-Patterns
-
-Explicit prohibitions to prevent common failure modes:
-
-| # | Anti-Pattern | Why It Fails | Correct Behavior |
-|---|-------------|-------------|-----------------|
-| 1 | **Skipping integrity checks** | "The paper looks fine, skip Stage 2.5/4.5" | Integrity checks are MANDATORY; they cannot be auto-skipped regardless of perceived quality |
-| 2 | **Orchestrator doing substantive work** | Pipeline orchestrator writes content or reviews the paper | Orchestrator only dispatches and coordinates; substantive work belongs to the sub-skills |
-| 3 | **Auto-advancing past MANDATORY checkpoints** | Moving to next stage without user confirmation at FULL checkpoints | MANDATORY checkpoints require explicit user input before proceeding |
-| 4 | **Quality degradation across stages** | Stage 4 revision is worse than Stage 2 draft because context window is exhausted | If Stage N output quality < Stage N-1, PAUSE and reload core principles before continuing |
-| 5 | **Silently dropping reviewer concerns** | Revision addresses 8 of 10 concerns and hopes nobody notices | The R&R tracking table must account for every concern with explicit status |
-| 6 | **Re-verifying only known issues at Stage 4.5** | Final integrity check only re-checks Stage 2.5 findings | Stage 4.5 must run a fresh from-scratch pass; revision may introduce new issues |
-| 7 | **Inflating Collaboration Quality scores** | Giving 90/100 to avoid awkward self-criticism | Honesty first: no inflation, no pleasantries; cite specific evidence for every score |
-| 8 | **Bypassing the Failure Mode Checklist block** (v3.2) | "The 7-mode checklist is new, let's skip it this run" | Stage 2.5/4.5 Failure Mode Checklist is MANDATORY and BLOCKING; there is no unrecorded bypass — every override requires user reasoning recorded for Stage 6 |
-
----
+- Anti-Patterns → `references/ag-anti-patterns.md`
 
 - Quality Standards → `references/ag-quality-standards.md`
 

@@ -3,6 +3,12 @@
 Format: Keep-a-Changelog; port versions follow [SemVer]. Upstream mapping in every entry.
 Source: https://github.com/Imbad0202/academic-research-skills (CC-BY-NC-4.0, © Cheng-I Wu)
 
+## [1.4.0] — 2026-12-23 · upstream v3.24.7 (`1b5183b9`) + 2 remaining PRs (integration branch `integration-1.4.0` @ `ecde10b9faa1`)
+
+- Rebased port onto official upstream **v3.24.7** (`1b5183b9`), absorbing 66+ upstream commits including `v3.24.6` and `v3.24.7` (PyYAML 6.0.5 compatibility, citation-check fixes, import repairs, opt-in DOI retraction checks, and upstream merges of #1160, #1242, #1205, #1240, #1241, #1236, #1275, #1281).
+- Reduced fork divergence to only **2** unmerged upstream PRs: #1020 (socratic-mentor goal-oriented mode scoping) and #1004 (draft-writer no-inference rule, with union-resolved `_ci_pytest_manifest.toml`).
+- Added automated weekly upstream-drift detection workflow (`.github/workflows/upstream-drift.yml`), GitHub issue templates, and an "AcademicGravity vs Upstream" comparison table in the localized READMEs.
+
 ## [1.3.0] — 2026-12-13 · upstream 8eb8669 + integrated PRs (integration branch `integration-1.3.0` @ `fb49022cfb37`)
 
 Integrated 4 of the 8 targeted upstream PRs (triage record: `audit/upstream-pr-triage.md`):

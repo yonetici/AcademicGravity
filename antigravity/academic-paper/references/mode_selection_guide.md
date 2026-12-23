@@ -24,7 +24,7 @@ User Input →
 │       ├── Yes ─────────────────────────→ plan mode ★ NEW
 │       └── No ──────────────────────────→ full mode (Phase 0 will conduct an interview)
 │
-├── Have an existing paper to revise? ──────────────────────→ revision mode
+├── Have an existing paper to revise, in full or one part (unless the task has its own mode in this chart)? → revision mode
 ├── Have comments that may come from a research ethics review (the protocol's Activation gate decides)?
 │   └── Need tracking, response preparation, or resubmission organization ─→ revision-coach committee-correspondence variant
 ├── Have reviewer comments to handle?
@@ -103,10 +103,13 @@ User Input →
 - Already have a completed paper draft
 - Received reviewer comments requiring revision
 - Feel certain sections need improvement
+- Want to edit one part of an existing paper draft (a section, paragraph, sentence, number, or table)
 
 **Not Applicable When**:
 - No existing paper draft (→ full mode)
 - Only need to check citation format (→ citation-check mode)
+- Need a new abstract (→ abstract-only mode), a format or citation-style conversion (→ format-convert mode), or an AI-use disclosure (→ disclosure mode)
+- Need to triage reviewer comments or audit a response draft (→ revision-coach or rebuttal-audit mode)
 
 **Expected Output**: Patch document + deterministically applied revised draft + apply report + revision log (#390) + Citation Audit Report with proposed citation fixes (#1068)
 **Expected Duration**: Medium
@@ -177,7 +180,7 @@ User Input →
 - No existing citation list (→ full mode)
 - Need to modify paper content (→ revision mode)
 
-**Expected Output**: Citation error report whose Summary starts with a Style row (the named or confirmed style, or `numbered, venue style unconfirmed: which style does the venue use?` when a numbered list's venue style is unconfirmed) + automatic correction suggestions
+**Expected Output**: Citation error report. Follow the [agent's Output Format note](../agents/citation_compliance_agent.md#output-format) and the [Citation-Check Mode rules](../SKILL.md#citation-check-mode) for what to include.
 **Expected Duration**: Short
 **Agents Used**: citation_compliance used standalone
 
@@ -313,6 +316,7 @@ academic-paper completed
 | deep-research results | Complete paper | full mode (auto-handoff) |
 | deep-research results | Guided planning | plan mode |
 | Completed paper | Revision | revision mode |
+| Existing paper draft | One part changed | revision mode |
 | Completed paper | Abstract | abstract-only mode |
 | Completed paper | Format conversion | format-convert mode |
 | Completed paper | Citation check | citation-check mode |
@@ -357,6 +361,7 @@ Before conversion, ALL of the following must be true:
 "Write a paper on SDGs in HEI"           -> full
 "Give me a paper outline for..."         -> outline-only
 "Revise this paper based on feedback"    -> revision
+"Change 24 to 22 in the Methods"         -> revision
 "Write an abstract for this paper"       -> abstract-only
 "Do a literature review on..."           -> lit-review
 "Convert this paper to LaTeX"            -> format-convert
@@ -407,23 +412,43 @@ The deliverable of this mode is the citation error report (the agent's Citation
 Audit Report): the errors found, the Corrected Reference List, and each in-text
 correction listed with its location and the exact replacement citation where
 one exists. A sentence that misstates what a correctly listed source says is an
-error and goes in the error list. If you have a remark that reports no error,
+attribution error and goes in the Attribution Errors (claim-source) section of
+the Citation Audit Report, counted on the Summary row `Attribution errors
+(claim-source)`, not among format items and not under Items Flagged for
+Review. A claim the check could not confirm stays under Items Flagged for Review and is not counted on `Attribution errors (claim-source)` or on either Format errors row.
+If you have a remark that reports no error,
 such as an optional wording suggestion for a sentence whose citation is
-accurate, keep it out of the errors, the corrections, and the Items Flagged for
-Review, and put it in a separate notes line. Leave the user's excerpt or draft text to the user: offer a
+accurate, keep it out of Attribution Errors (claim-source), the format items,
+the corrections, and the Items Flagged for Review, and put it in a separate
+notes line. Leave the user's excerpt or draft text to the user: offer a
 corrected version and produce it only when the user asks. In this mode the
 agent's Auto-correct principle covers the reference list and the listed
 replacements. The agent produces a Corrected Draft at initial Phase 5a and at
-the pre-Phase 7 re-check in `full` mode (#1062, #1068, #1071). For Chicago 17th, MLA 9th, IEEE, and Vancouver, the agent's Other Citation Styles: Report Only rule replaces the citation-check deliverable: the report lists findings only, with no Corrected Reference List or replacement citations. A corrected version of the user's text still comes only when the user asks, and it begins with a note that a correction for another style may be wrong (#1093).
+the pre-Phase 7 re-check in `full` mode (#1062, #1068, #1071). For Chicago 17th, MLA 9th, IEEE, and Vancouver, the agent's Other Citation Styles: Report Only rule replaces the corrections in the citation-check deliverable: the report lists findings only, with no Corrected Reference List or replacement citations, and Attribution Errors (claim-source) still lists a confirmed claim-source problem. A claim the check could not confirm stays under Items Flagged for Review and is not counted on `Attribution errors (claim-source)` or on either Format errors row. Report-only means change nothing; it does not decide which section a finding is listed in. A corrected version of the user's text still comes only when the user asks, and it begins with a note that a correction for another style may be wrong (#1093).
+
+While the style is unconfirmed (either unconfirmed Style row below), deliver
+the Citation Audit Report with the style-neutral findings and
+`### Reference List (unchanged; see Attribution Errors and Items Flagged for Review)`.
+Omit the corrections table and replacement citations. Defer a corrected
+version even if the user requests one, until the user names a style or, for
+the row that can take it, the APA 7th default applies.
 
 The report's Summary starts with a Style row. When a style is named or
-confirmed, the row names that style (for example APA 7th or IEEE). When no
-citation format is specified and the citations are numbered `[N]` and the
-reference list is not in order of first appearance, the row reads
-`numbered, venue style unconfirmed: which style does the venue use?`,
-and the report says which checks were not run because the style is unconfirmed,
-for example layout, ordering, or name form. When the format cannot otherwise
-be determined, the row reads `unconfirmed: which citation style should be checked?`.
+confirmed, the row names that style (for example APA 7th or IEEE).
+
+- When the format cannot otherwise be determined and the agent is waiting for
+  the user's answer, the row reads `unconfirmed: which citation style should be checked?`.
+- When the format cannot otherwise be determined and the user does not
+  respond, apply the APA 7th default. The row reads `APA 7th (default)`.
+  The report states that APA 7th was applied because the user did not respond
+  and gives the findings from its checks.
+- When no citation format is specified and the citations are numbered `[N]`
+  and the reference list is not in order of first appearance, the row reads
+  `numbered, venue style unconfirmed: which style does the venue use?`.
+  This case keeps that status until the user names a style.
+
+For either unconfirmed Style row, list each skipped check in the report as
+`Not run (style unconfirmed)` and use that status in corresponding Summary rows.
 
 <!-- Provenance: relocated byte-for-byte from academic-paper/SKILL.md § Rebuttal-Audit Mode — the "What it produces" output list (progressive-disclosure cut list, audit/2-prompt-auditor.md §1.3; Antigravity port v1.1.0, upstream v3.24.5). -->
 <!-- The SKILL.md body keeps the input gate, the integrity-boundary IRON RULE, and the re-review boundary; the relocated output list follows. -->

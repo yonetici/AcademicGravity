@@ -8,7 +8,7 @@ import method_patches
 DIST = Path(__file__).resolve().parents[1] / 'antigravity'
 KEEP = ('Quick Start', 'Pasted and retrieved', 'Trigger Conditions', 'Operational Modes',
         'Mode Selection Guide', 'Pipeline Stages', 'Pipeline State Machine', 'Output Language',
-        'Decision Rules', 'Failure Paths', 'Error Recovery', 'Anti-Patterns')
+        'Decision Rules', 'Failure Paths', 'Error Recovery')
 POLICY = """
 > **All modes, including direct and resume.** Before reading confidential submissions verify journal/editor permission for AI review, conflicts and approved processing. If uncertain, stop and offer a generic checklist. Minimize personal data in files, metadata, logs and searches. Pseudonymous data remains personal. Check applicable GDPR/KVKK grounds, sensitive data and transfer safeguards. No external sharing, cross-model review, calibration or delegation without authorization and approved tools. This overrides defaults below. Label simulated reviews and roles. Humans retain authorship and responsibility. Disclose actual AI use per venue. Never invent approvals, independent reviewers, tool runs or sources.
 > **Execution:** Use native skill names and plain questions. After routing, read the workflow, invocation contract, applicable checkpoints and mode instructions indexed below before acting. Read other sections when needed. Paths inside them are skill-root relative. Stop if a required protocol is unavailable. Never claim a skipped check passed.

@@ -22,12 +22,14 @@ the index and DOI authority clients that ``verify_passport.py`` builds, so the r
 citation gate (C-V6(a)):
 
   found           the gate verified the work;
-  id_not_found    the gate returned a negative verdict for the identifier,
-                  including a DOI that identifies a different work;
+  id_not_found    the gate returned a negative verdict for the identifier;
   title_not_found no identifier was given and at least one index answered
                   that it holds no title match;
   no_answer       the gate could not verify the identifier, no index answered
                   for a title-only item, or the lookup failed.
+
+Inconclusive DataCite or JaLC titles without a DOI match from an index
+yield ``unresolvable`` at the gate and appear here as ``no_answer``.
 
 ``found`` shows only that a record exists. It does not show that the work
 supports the recommendation, or that the given authors and year are right.
@@ -51,8 +53,14 @@ import re
 import sys
 from pathlib import Path
 from typing import Any, Callable
+from urllib.parse import unquote
 
 import yaml
+
+try:
+    from scripts._doi import fold_doi
+except ModuleNotFoundError:  # pragma: no cover - direct script path
+    from _doi import fold_doi
 
 try:
     from verification_gate import verify_citation
@@ -66,7 +74,7 @@ BLOCK_TAG = ("yaml", "suggested-references")
 LANGS = ("en", "zh-TW")
 _SEAT_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,19}$")
 _FENCE_RE = re.compile(r"^(?P<indent>[ \t]*)(?P<fence>`{3,}|~{3,})(?P<info>.*)$")
-_DOI_PREFIX_RE = re.compile(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", re.IGNORECASE)
+_DOI_PREFIX_RE = re.compile(r"^(?:(https?://(?:dx\.)?doi\.org/)|doi:\s*)", re.IGNORECASE)
 _ARXIV_PREFIX_RE = re.compile(r"^(?:https?://arxiv\.org/abs/|arxiv:\s*)", re.IGNORECASE)
 
 _TEXT = {
@@ -195,17 +203,36 @@ def _clean_id(value: Any, prefix_re: re.Pattern[str]) -> str | None:
     return (prefix_re.sub("", text).strip() or None) if text else None
 
 
+def _clean_doi(value: Any) -> str | None:
+    text = _scalar(value)
+    if not text:
+        return None
+    prefix = _DOI_PREFIX_RE.match(text)
+    if not prefix:
+        return text
+    doi = text[prefix.end():]
+    if prefix.group(1):
+        # In a DOI URL a raw "#" starts a fragment; "%23" is a "#" inside the DOI.
+        doi = doi.split("#", 1)[0]
+        try:
+            doi = unquote(doi, errors="strict")
+        except UnicodeDecodeError:
+            return None
+    return doi.strip() or None
+
+
 def _year(value: Any) -> int | None:
     text = _scalar(value)
     return int(text) if text and re.fullmatch(r"[0-9]{4}", text) else None
 
 
-def _authors(value: Any) -> list[str]:
+def _authors(value: Any) -> list[str | None]:
     if isinstance(value, str):
         value = [value]
     if not isinstance(value, list):
         return []
-    return [a for a in (_scalar(v) for v in value) if a]
+    # Keep the first author's position even when the value is unreadable.
+    return [_scalar(author) for author in value]
 
 
 def read_report(seat: str, path: Path) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:
@@ -253,7 +280,7 @@ def read_report(seat: str, path: Path) -> tuple[dict[str, Any], list[dict[str, A
                 "title": title,
                 "authors": _authors(entry.get("authors")),
                 "year": _year(entry.get("year")),
-                "doi": _clean_id(entry.get("doi"), _DOI_PREFIX_RE),
+                "doi": _clean_doi(entry.get("doi")),
                 "arxiv_id": _clean_id(entry.get("arxiv_id"), _ARXIV_PREFIX_RE),
             })
     return record, items, item_problems
@@ -281,26 +308,28 @@ def classify(summary: dict[str, Any], has_id: bool) -> str:
 def look_up(items: list[dict[str, Any]], clients: dict[str, Any]) -> None:
     """Add ``result`` and ``resolver_outcomes`` to each item, in place.
 
-    The index lookup key uses the title, DOI, arXiv ID, and year. When DOI
-    authority checks apply, keep the original title and include the first author's family.
+    The lookup key uses the title, DOI, arXiv ID, and year. DOI authority
+    checks keep the original title and also key on the first author's family
+    unless the result is index-managed.
     """
     done: dict[tuple, dict[str, Any]] = {}
     for item in items:
         title = item["title"]
         doi = item["doi"] or ""
         check_authority = bool(doi) and clients.get("doi_authority") is not None
-        key: tuple[Any, ...] = (title if check_authority else title.casefold(), doi.casefold(),
-                                (item["arxiv_id"] or "").casefold(), item["year"])
+        key = (title if check_authority else title.casefold(), fold_doi(doi),
+               (item["arxiv_id"] or "").casefold(), item["year"])
         family = ""
         if check_authority:
             authors = item.get("authors") or []
-            if authors:
+            if authors and isinstance(authors[0], str):
                 # The recommendation format supports "Family, Given".
                 name, separator, _ = authors[0].partition(",")
                 if separator:
                     family = name.strip()
-            key += (family.casefold(),)
-        if key not in done:
+        author_key = (*key, family.casefold()) if check_authority else key
+        result = done.get(key) or done.get(author_key)
+        if result is None:
             slug = f"panel-suggestion-{len(done) + 1}"
             entry: dict[str, Any] = {"citation_key": slug, "title": title, "year": item["year"],
                                      "doi": item["doi"], "arxiv_id": item["arxiv_id"],
@@ -311,13 +340,17 @@ def look_up(items: list[dict[str, Any]], clients: dict[str, Any]) -> None:
                 summary = verify_citation(entry, clients, ref_slug=slug,
                                           cache=None, revalidate_stale=False)
                 has_id = bool(item["doi"] or item["arxiv_id"])
-                done[key] = {"result": classify(summary, has_id),
-                             "resolver_outcomes": summary["resolver_outcomes"]}
+                result = {"result": classify(summary, has_id),
+                          "resolver_outcomes": summary["resolver_outcomes"]}
                 if "doi_authority" in summary:
-                    done[key]["doi_authority"] = summary["doi_authority"]
+                    result["doi_authority"] = summary["doi_authority"]
             except Exception:  # an advisory attachment must not stop on one lookup
-                done[key] = {"result": "no_answer", "resolver_outcomes": None}
-        item.update(done[key])
+                result = {"result": "no_answer", "resolver_outcomes": None}
+            index_managed = result.get("doi_authority", {}).get("reason") == "index_managed"
+            done[key if index_managed else author_key] = result
+        if "doi_authority" not in result:
+            item.pop("doi_authority", None)
+        item.update(result)
 
 
 # ---------------------------------------------------------------------------
@@ -360,8 +393,8 @@ def _cell(text: str) -> str:
 
 def _reference(item: dict[str, Any]) -> str:
     parts = []
-    if item["authors"]:
-        parts.append(item["authors"][0] + (" et al." if len(item["authors"]) > 1 else ""))
+    if item["authors"] and item["authors"][0]:
+        parts.append(item["authors"][0] + (" et al." if any(item["authors"][1:]) else ""))
     if item["year"]:
         parts.append(f"({item['year']})")
     parts.append(f"\"{item['title']}\"")

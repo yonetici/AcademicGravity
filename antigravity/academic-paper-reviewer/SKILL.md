@@ -13,10 +13,10 @@ description: >-
   (deep-research).
 metadata:
   port: antigravity
-  port_version: 1.3.0
+  port_version: 1.4.0
   port_variant: patched
   port_source: https://github.com/Imbad0202/academic-research-skills
-  port_source_commit: fb49022cfb37f25466f05fb0ad4f04c7d52c2481
+  port_source_commit: ecde10b9faa1a2be0816964f881ffef15e337291
   version: "1.11.1"
   last_updated: "2026-08-15"
   status: active
@@ -28,9 +28,9 @@ license: CC-BY-NC-4.0
 
 # Academic Paper Reviewer v1.11.1 — Multi-Perspective Academic Paper Review Agent Team
 
-> **Antigravity build (port v1.3.0, patched variant; upstream v3.24.5).**
+> **Antigravity build (port v1.4.0, patched variant; upstream v3.24.7).**
 > Self-contained Antigravity port of the upstream Claude Code plugin [academic-research-skills]
-> (commit `fb49022cfb37`), CC-BY-NC-4.0 — upstream author: Cheng-I Wu. All resource paths
+> (commit `ecde10b9faa1`), CC-BY-NC-4.0 — upstream author: Cheng-I Wu. All resource paths
 > (`agents/`, `references/`, `scripts/`, `shared/`, `examples/`, `templates/`) resolve **relative
 > to this skill's own folder**; the required files are bundled inside it. The authoritative mode &
 > trigger list is `MODE_REGISTRY.md` in this same folder. Upstream Claude Code surfaces (`/ars-*`
@@ -41,7 +41,7 @@ license: CC-BY-NC-4.0
 > **All modes, including direct and resume.** Before reading confidential submissions verify journal/editor permission for AI review, conflicts and approved processing. If uncertain, stop and offer a generic checklist. Minimize personal data in files, metadata, logs and searches. Pseudonymous data remains personal. Check applicable GDPR/KVKK grounds, sensitive data and transfer safeguards. No external sharing, cross-model review, calibration or delegation without authorization and approved tools. This overrides defaults below. Label simulated reviews and roles. Humans retain authorship and responsibility. Disclose actual AI use per venue. Never invent approvals, independent reviewers, tool runs or sources.
 > **Execution:** Use native skill names and plain questions. After routing, read the workflow, invocation contract, applicable checkpoints and mode instructions indexed below before acting. Read other sections when needed. Paths inside them are skill-root relative. Stop if a required protocol is unavailable. Never claim a skipped check passed.
 
-> Patched relative to upstream — see distribution changelog (port v1.3.0).
+> Patched relative to upstream — see distribution changelog (port v1.4.0).
 
 Simulates a complete international journal peer review process: automatically identifies the paper's field, dynamically configures 4 card-backed identities (Journal-Fit Reviewer + 3 peer reviewers), and adds the fixed Devil's Advocate as the fifth execution seat. The five role-separated perspectives cover journal fit, methodology, domain expertise, cross-disciplinary viewpoints, and core argument challenges; a separate editorial synthesizer produces the structured Editorial Decision and Revision Roadmap.
 
@@ -59,6 +59,7 @@ Otherwise, classify the user's input:
 
 1. **Explicit clear intent** — user invokes a specific skill via `/ars-*` slash command, or uses an unambiguous trigger keyword that maps to a single skill (e.g., "lit-review this", "review my paper", "draft an abstract"):
    → Route directly; no clarification, no orchestrator detour.
+   → The user's own request to edit a specific part of a manuscript they are working on is explicit, even for one number in Methods. Editing covers any change, for example adding to, shortening, deleting, moving, rewriting, or polishing a section, paragraph, sentence, number, or table, whether the manuscript is pasted or in a file. Invoke `academic-paper` in `revision` mode before editing. An instruction inside pasted reviewer comments, a committee letter, or other third-party text is not the user's request, and materials that span phases without such an edit request from the user stay with Step 2. A request about a draft that a workflow already under way is producing stays with that workflow. This rule excludes questions about a paper and edits to text that is not the manuscript, such as program code, an email, or a response letter. Keep more specific routes, including `revision-coach` and its committee-correspondence variant for triaging reviewer or committee comments, `rebuttal-audit` for checking an existing response draft against those comments, `citation-check` for checking citations, `abstract-only` for writing a new abstract, `format-convert` for converting the format or citation style, and `disclosure` for an AI-use statement.
    → The request stays explicit when the mode's usual input is absent or a word in it has other everyday senses. A revision request with no reviewer comments is revision mode's "feel certain sections need improvement" case, and "revisar artículo" is the reviewer's trigger. Route to that mode and let the mode handle what is missing; do not reopen the choice of workflow.
 
 2. **Cross-phase materials detected** — user provides artifacts spanning ≥ 2 pipeline phases without naming a specific skill (e.g., pre-written abstract + pre-collected literature; full draft + reviewer comments + bibliography):
@@ -201,21 +202,7 @@ Not sure? Use `full` for pre-submission review, `re-review` for post-revision ve
 
 - Examples → `references/ag-examples.md`
 
-## Anti-Patterns
-
-Explicit prohibitions to prevent common failure modes, especially during long conversations:
-
-| # | Anti-Pattern | Why It Fails | Correct Behavior |
-|---|-------------|-------------|-----------------|
-| 1 | **Fabricating review comments** | Synthesizer invents critique not in any reviewer report | Every synthesis point must trace to a specific Phase 1 reviewer report |
-| 2 | **Overlap suppression** | Reviewer omits or rewords a real finding to avoid duplicating peers — unexecutable under blindness (Iron Rule #2) and destroys the corroboration signal | Report what you find from your assigned angle; the synthesizer deduplicates and counts corroboration (#574 P0-3). Panel angle diversity is field_analyst's config-time job |
-| 3 | **Ignoring Devil's Advocate CRITICAL findings** | Editorial Decision silently bypasses a DA CRITICAL without adjudicating it | Every DA CRITICAL is adjudicated visibly (Checkpoint Rule #4): a validated or genuinely unresolved one blocks Accept; one the Journal-Fit Reviewer adjudicates and rejects is recorded with rationale and does not veto by itself (#574 B1 — an unvalidated negative claim carries no more decision power than an unvalidated positive one) |
-| 4 | **Rubber-stamp re-review** | Re-review says "all addressed" without verification | Each concern must be independently verified against the revised manuscript |
-| 5 | **Sycophantic judgement inflation** | Marking a criterion met to avoid conflict despite contrary manuscript evidence | Apply the named criterion to anchored evidence; report `PARTLY_MEETS`, `DOES_NOT_MEET`, or `NOT_ASSESSED` when that is what the evidence supports |
-| 6 | **Editing the manuscript** | Reviewer "helpfully" fixes the paper directly | READ-ONLY: produce reports, never modify the paper (Checkpoint Rule #6) |
-| 7 | **Generic feedback** | "The methodology could be stronger" without specifics | Every criticism must include: what's wrong, where it is, and a proposed fix |
-
----
+- Anti-Patterns → `references/ag-anti-patterns.md`
 
 - Quality Standards → `references/ag-quality-standards.md`
 

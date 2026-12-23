@@ -1,0 +1,62 @@
+name: Upstream drift check
+
+on:
+  schedule:
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Compare pinned upstream with Imbad0202/academic-research-skills
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          PINNED_VER="$(sed -n 's/^UPSTREAM_VERSION=//p' tools/version.env)"
+          PINNED_SHA="$(sed -n 's/^UPSTREAM_COMMIT=//p' tools/version.env)"
+          LATEST_TAG="$(gh api repos/Imbad0202/academic-research-skills/releases/latest --jq '.tag_name')"
+          LATEST_SHA="$(gh api repos/Imbad0202/academic-research-skills/commits/main --jq '.sha')"
+          LATEST_URL="$(gh api repos/Imbad0202/academic-research-skills/releases/latest --jq '.html_url')"
+          AHEAD_BY="$(gh api "repos/Imbad0202/academic-research-skills/compare/v${PINNED_VER}...main" --jq '.ahead_by' 2>/dev/null || echo '?')"
+
+          echo "Pinned: v${PINNED_VER} (${PINNED_SHA})"
+          echo "Latest upstream release: ${LATEST_TAG} (${LATEST_URL}), main ahead by ${AHEAD_BY} commits"
+
+          if [[ "${LATEST_TAG}" == "v${PINNED_VER}" && "${AHEAD_BY}" == "0" ]]; then
+            echo "No upstream drift detected."
+            exit 0
+          fi
+
+          TITLE="Upstream sync: ${LATEST_TAG} (${AHEAD_BY} commits ahead of v${PINNED_VER})"
+          BODY="$(cat <<EOF
+          Automated weekly drift check detected newer commits in \`Imbad0202/academic-research-skills\`.
+
+          - **Pinned in \`tools/version.env\`:** \`v${PINNED_VER}\` (\`${PINNED_SHA}\`)
+          - **Latest upstream release:** [${LATEST_TAG}](${LATEST_URL})
+          - **Upstream \`main\` head:** \`${LATEST_SHA}\` (**${AHEAD_BY}** commits ahead of \`v${PINNED_VER}\`)
+
+          ### Next steps
+          1. Fetch \`origin\` in \`upstream/\` and review commits between \`v${PINNED_VER}\` and \`${LATEST_TAG}\`.
+          2. Rebase remaining unmerged PRs onto \`${LATEST_TAG}\` on a new \`integration-*\` branch and push to \`yonetici/academic-research-skills\`.
+          3. Bump \`tools/version.env\`, run \`REQUIRE_AGY=1 tools/run_all_tests.sh\`, and update \`audit/SHA256SUMS\`.
+          EOF
+          )"
+
+          EXISTING="$(gh issue list --repo "${GITHUB_REPOSITORY}" --state open --search "Upstream sync:" --json number --jq '.[0].number // empty')"
+          if [[ -n "${EXISTING}" ]]; then
+            gh issue edit "${EXISTING}" --repo "${GITHUB_REPOSITORY}" --title "${TITLE}" --body "${BODY}"
+            echo "Updated existing drift issue #${EXISTING}."
+          else
+            gh issue create --repo "${GITHUB_REPOSITORY}" --title "${TITLE}" --body "${BODY}"
+            echo "Created new drift issue."
+          fi

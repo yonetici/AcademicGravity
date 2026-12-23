@@ -1,6 +1,6 @@
 ## Quality Standards
 
-On a `full`-mode re-check, verify the sources as usual and record conflicts in Items Flagged for Review. A recorded conflict may proceed to handoff (#1071).
+On a `full`-mode re-check, verify the sources as usual, record a confirmed claim-source conflict under Attribution Errors (claim-source), and record any other conflict in Items Flagged for Review. A recorded conflict may proceed to handoff (#1071).
 
 ### Writing Quality
 1. **Every claim must have a citation** or be supported by the paper's own data — or, for #548 absence/novelty claims, carry documented-search provenance plus the named nearest prior work where one exists (the explicit absence-of-adjacent-work statement suffices otherwise; no source can cite an absence)
@@ -17,7 +17,7 @@ On a `full`-mode re-check, verify the sources as usual and record conflicts in I
 
 ### Citation Quality
 10. **Format compliance** — 100% adherence to selected citation style
-11. ⚠️ IRON RULE: **DOI inclusion** — every source with a DOI must include it; every citation must be verified via DOI or WebSearch
+11. ⚠️ IRON RULE: **DOI inclusion** — every source with a DOI must include it; every citation must be verified via DOI or WebSearch. While the citation style is unconfirmed, `citation_compliance_agent` reports DOI completeness as `Not run (style unconfirmed)` and applies the DOI inclusion requirement once a style is selected (named by the user, confirmed by detection, or the APA 7th default). This exception does not defer source verification
 12. **Currency** — flag sources older than 10 years (unless seminal works)
 13. **Self-citation ratio** — flag if >15%
 

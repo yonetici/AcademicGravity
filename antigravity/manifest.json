@@ -1,16 +1,16 @@
 {
   "generator": "tools/build_antigravity.py",
-  "upstream_commit": "fb49022cfb37f25466f05fb0ad4f04c7d52c2481",
+  "upstream_commit": "ecde10b9faa1a2be0816964f881ffef15e337291",
   "upstream_repo": "https://github.com/Imbad0202/academic-research-skills",
-  "upstream_version": "3.24.5",
-  "port_version": "1.3.0",
+  "upstream_version": "3.24.7",
+  "port_version": "1.4.0",
   "variant": "patched",
-  "built_utc": "2026-12-13T01:12:34+01:00",
+  "built_utc": "2026-12-23T17:56:35+03:00",
   "license": "CC-BY-NC-4.0",
   "skills": {
     "academic-paper": {
-      "files": 679,
-      "bytes": 13001638,
+      "files": 680,
+      "bytes": 13091589,
       "bundled_repo_paths": [
         "MODE_REGISTRY.md",
         "academic-paper-reviewer/SKILL.md",
@@ -273,6 +273,7 @@
         "examples/passport_with_experiment_provenance.yaml",
         "scripts/_anchored_open.py",
         "scripts/_claim_audit_constants.py",
+        "scripts/_doi.py",
         "scripts/_markdown_lint_util.py",
         "scripts/_passport_yaml.py",
         "scripts/_skill_lint.py",
@@ -669,8 +670,8 @@
       ]
     },
     "academic-paper-reviewer": {
-      "files": 657,
-      "bytes": 12697889,
+      "files": 658,
+      "bytes": 12768186,
       "bundled_repo_paths": [
         "MODE_REGISTRY.md",
         "academic-paper-reviewer/SKILL.md",
@@ -913,6 +914,7 @@
         "examples/passport_with_experiment_provenance.yaml",
         "scripts/_anchored_open.py",
         "scripts/_claim_audit_constants.py",
+        "scripts/_doi.py",
         "scripts/_markdown_lint_util.py",
         "scripts/_passport_yaml.py",
         "scripts/_skill_lint.py",
@@ -1309,8 +1311,8 @@
       ]
     },
     "academic-pipeline": {
-      "files": 655,
-      "bytes": 12737515,
+      "files": 656,
+      "bytes": 12807812,
       "bundled_repo_paths": [
         "MODE_REGISTRY.md",
         "academic-paper-reviewer/SKILL.md",
@@ -1555,6 +1557,7 @@
         "examples/passport_with_experiment_provenance.yaml",
         "scripts/_anchored_open.py",
         "scripts/_claim_audit_constants.py",
+        "scripts/_doi.py",
         "scripts/_markdown_lint_util.py",
         "scripts/_passport_yaml.py",
         "scripts/_skill_lint.py",
@@ -1952,8 +1955,8 @@
       ]
     },
     "deep-research": {
-      "files": 669,
-      "bytes": 12697467,
+      "files": 670,
+      "bytes": 12771245,
       "bundled_repo_paths": [
         "MODE_REGISTRY.md",
         "academic-paper-reviewer/SKILL.md",
@@ -2191,6 +2194,7 @@
         "examples/passport_with_experiment_provenance.yaml",
         "scripts/_anchored_open.py",
         "scripts/_claim_audit_constants.py",
+        "scripts/_doi.py",
         "scripts/_markdown_lint_util.py",
         "scripts/_passport_yaml.py",
         "scripts/_skill_lint.py",
@@ -2587,8 +2591,8 @@
       ]
     },
     "sr-screener": {
-      "files": 641,
-      "bytes": 12189601,
+      "files": 642,
+      "bytes": 12259927,
       "bundled_repo_paths": [
         "MODE_REGISTRY.md",
         "academic-paper-reviewer/SKILL.md",
@@ -2829,6 +2833,7 @@
         "examples/passport_with_experiment_provenance.yaml",
         "scripts/_anchored_open.py",
         "scripts/_claim_audit_constants.py",
+        "scripts/_doi.py",
         "scripts/_markdown_lint_util.py",
         "scripts/_passport_yaml.py",
         "scripts/_skill_lint.py",

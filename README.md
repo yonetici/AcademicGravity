@@ -6,7 +6,7 @@
 
 Start with a research question, a set of records or a draft. Choose one task or follow the manuscript through revision with checkpoints at each stage.
 
-[**v1.3.0**](https://github.com/yonetici/AcademicGravity/releases/tag/v1.3.0) · [Verification](audit/release-v13.md) · [Examples](antigravity/EXAMPLES-PROMPTS.md) · [Changes](antigravity/CHANGELOG-port.md) · [Contribute](CONTRIBUTING.md)
+[**v1.4.0**](https://github.com/yonetici/AcademicGravity/releases/tag/v1.4.0) · [Verification](audit/release-v14.md) · [Live Quickcheck](tools/evals/LIVE-QUICKCHECK.md) · [Examples](antigravity/EXAMPLES-PROMPTS.md) · [Changes](antigravity/CHANGELOG-port.md) · [Contribute](CONTRIBUTING.md)
 
 | Skill|When to use it |
 |---|---|
@@ -16,18 +16,29 @@ Start with a research question, a set of records or a draft. Choose one task or 
 | `academic-paper-reviewer` | Simulate peer review and check whether revisions address each concern. |
 | `academic-pipeline` | Coordinate research, writing, review and revision. |
 
+## Why AcademicGravity vs upstream
+
+| Capability | Upstream (`academic-research-skills`) | AcademicGravity (v1.4.0) |
+|---|---|---|
+| Platform packaging | Claude Code plugin layout | 5 self-contained Antigravity skills + strict `agy plugin validate` |
+| Safety hooks | Claude Code hooks | Antigravity `SessionStart` notice + `PreToolUse` write-scope guard |
+| Entry-file token load | ~30k words across 5 `SKILL.md` files | ~13k words via progressive disclosure (all 5 under 24 KB / 5k words) |
+| Methodology & consent | Upstream baseline | Literature-backed ROBINS-I, REML/HK, GRADE, zero-cell + GDPR/KVKK consent gates |
+| Multilingual triggers | Primarily English | Native Turkish triggers + 5 localized READMEs + negative disambiguation triggers |
+| Release verification | Upstream pytest suite | 172 automated packaging checks + 58-prompt static routing + SHA-256 checksums |
+
 ## Install one package
 
 Download and extract one ZIP. The plugin includes a session announcement and a write guard. For a single project, use the standalone skills instead. Run the plugin commands from the directory containing the extracted folder.
 
-### [Plugin · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.3.0/academic-research-skills-plugin-v1.3.0.zip)
+### [Plugin · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.4.0/academic-research-skills-plugin-v1.4.0.zip)
 
 ```bash
 agy plugin validate --strict ./academic-research-skills
 agy plugin install ./academic-research-skills
 ```
 
-### [Standalone skills · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.3.0/academic-research-skills-antigravity-v1.3.0.zip)
+### [Standalone skills · ZIP](https://github.com/yonetici/AcademicGravity/releases/download/v1.4.0/academic-research-skills-antigravity-v1.4.0.zip)
 
 From your project root, replace the example path with the actual installer path. Use `--global` for all projects.
 
